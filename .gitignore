@@ -1,0 +1,11 @@
+# Secrets: API keys live in ~/.config/watch/.env, never in this repo
+.env
+.env.*
+
+# Video analysis output (frames, audio, transcripts)
+watch-runs/
+
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc
