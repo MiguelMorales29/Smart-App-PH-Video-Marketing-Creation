@@ -70,3 +70,4 @@ and the skill's author has not tested it on Intel Macs.
 - Before using an optional tool, test it on a short clip on that machine; use it only if it works, never on the only copy of a project, and fall back to Remotion and FFmpeg if it fails.
 - Never do heavy 4K renders on this Mac (2017 Intel MacBook Air); keep local previews at 720p and send full/4K renders to the cloud or Modal.
 - Never commit videos, API keys, or `.env` files.
+- Check [docs/FUTURE_SETUP.md](docs/FUTURE_SETUP.md) before suggesting a new tool, and keep it up to date.
