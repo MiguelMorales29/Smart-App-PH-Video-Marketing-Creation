@@ -5,6 +5,19 @@
 # Video analysis output (frames, audio, transcripts)
 watch-runs/
 
+# Rendered videos and exports
+renders/
+
+# Node / Remotion dependencies and caches
+node_modules/
+remotion/node_modules/
+.remotion/
+remotion/.remotion/
+remotion/out/
+remotion/build/
+remotion/dist/
+.cache/
+
 # OS / Python
 .DS_Store
 __pycache__/

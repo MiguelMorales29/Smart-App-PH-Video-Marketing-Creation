@@ -63,3 +63,10 @@ python3 .agents/skills/watch/scripts/setup.py --engine gemini
 
 Skip local WhisperX on that laptop: it needs about 8 GB RAM and 1.5 GB of models,
 and the skill's author has not tested it on Intel Macs.
+
+## Video toolkit rules
+
+- Use the core tools by default (see [docs/TOOLS.md](docs/TOOLS.md)).
+- Before using an optional tool, test it on a short clip on that machine; use it only if it works, never on the only copy of a project, and fall back to Remotion and FFmpeg if it fails.
+- Never do heavy 4K renders on this Mac (2017 Intel MacBook Air); keep local previews at 720p and send full/4K renders to the cloud or Modal.
+- Never commit videos, API keys, or `.env` files.
