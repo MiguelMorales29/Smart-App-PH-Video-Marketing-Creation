@@ -71,3 +71,4 @@ and the skill's author has not tested it on Intel Macs.
 - Never do heavy 4K renders on this Mac (2017 Intel MacBook Air); keep local previews at 720p and send full/4K renders to the cloud or Modal.
 - Never commit videos, API keys, or `.env` files.
 - Check [docs/FUTURE_SETUP.md](docs/FUTURE_SETUP.md) before suggesting a new tool, and keep it up to date.
+- For reference videos, use `watch --engine local` for visuals and transcript and the `audio-scan` skill for sound; Gemini is used for audio only.
