@@ -750,7 +750,7 @@ const BarScene: React.FC<SceneProps> = ({beatStart}) => {
         <Tag at={0} bg={BRAND.dark} color={BRAND.cream}>
           ILAN ANG NAKATAPOS?
         </Tag>
-        <div style={{transform: 'scale(1.75)', margin: '150px 0'}}>
+        <div style={{transform: 'scale(1.6)', margin: '230px 0 150px'}}>
           <BarCompare leftLabel="Card A" leftPct={19} rightLabel="Card B (2 libre)" rightPct={34} startFrame={f19} durationFrames={70} />
         </div>
         <Headline at={fDoble} size={120} color={BRAND.stampRed} rotate={-4}>
@@ -1056,7 +1056,6 @@ const OwnerScene: React.FC<SceneProps> = ({beatStart}) => {
 /** B15: call to action with the real shop on an iPhone. */
 const CTAScene: React.FC<SceneProps> = ({beatStart}) => {
   const fComment = cueFrame('comment', beatStart);
-  const f14 = cueFrame('days14', beatStart);
   return (
     <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
       <Drift file="cutouts/fx/sparkle_01.png" y={560} width={100} speed={0.3} startX={60} />
@@ -1073,11 +1072,6 @@ const CTAScene: React.FC<SceneProps> = ({beatStart}) => {
         <div style={{transform: 'scale(1.1)'}}>
           <CommentCTA startFrame={Math.max(0, fComment - 4)} />
         </div>
-      </div>
-      <div style={{position: 'absolute', top: 1060, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <Headline at={f14} size={72} color={BRAND.tealLight}>
-          14 DAYS FREE
-        </Headline>
       </div>
     </AbsoluteFill>
   );
