@@ -72,3 +72,25 @@ and the skill's author has not tested it on Intel Macs.
 - Never commit videos, API keys, or `.env` files.
 - Check [docs/FUTURE_SETUP.md](docs/FUTURE_SETUP.md) before suggesting a new tool, and keep it up to date.
 - For reference videos, use `watch --engine local` for visuals and transcript and the `audio-scan` skill for sound; Gemini is used for audio only.
+
+## Branches: one branch per video
+
+Juan's Mac (Antigravity) and Claude's cloud side both work on this repo, so each
+video gets its own branch.
+
+- `main` holds the shared toolkit only: skills, templates, docs, style guide.
+  Never build a video directly on `main`.
+- Start every new video from an up-to-date `main`:
+  `git switch main && git pull && git switch -c video/<short-name>`
+  (lowercase, dashes, e.g. `video/pilot-shop-promo`).
+- Do all work for that video on its branch: compositions, scripts, captions,
+  per-video assets. Commit and push the branch often (`git push -u origin video/<short-name>`)
+  so the other side can pull it.
+- Before starting, run `git branch -a` and `git pull`; if a branch for that
+  video already exists, continue on it instead of making a new one.
+- Final renders run in the cloud (Remotion export needs macOS 15+; this Mac
+  only previews in Remotion Studio). The cloud side pulls the video's branch to render.
+- Finished MP4s go to Google Drive, never into git (`renders/` stays ignored).
+- When the video is done, merge into `main` only reusable parts (a new template,
+  component, skill or style-guide rule), then delete the video branch if Juan agrees.
+- Never force-push `main` or rewrite its history.
