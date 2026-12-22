@@ -392,8 +392,8 @@ const Actor: React.FC<{
   );
 };
 
-/** iPhone-style frame around a real 486x992 Smart App PH screenshot. */
-const SHOT_RATIO = 992 / 486;
+/** iPhone-style frame around a real 1170x2532 (3x) Smart App PH screenshot. */
+const SHOT_RATIO = 2532 / 1170;
 const IPhone: React.FC<{
   screen: string;
   width: number;
@@ -566,6 +566,275 @@ const ClipInsert: React.FC<{file: string; from: number; to: number; label?: stri
   );
 };
 
+
+/* ------------------------------------------------- animated explainer panels */
+
+const PANEL = {x: 488, y: 392, w: 392};
+const COFFEE = '#6F4E37';
+
+/** Panel shell that slides in from the right beside the phone. */
+const ExplainerPanel: React.FC<{at?: number; children: React.ReactNode; title: string; sub: string}> = ({
+  at = 0,
+  children,
+  title,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (frame < at) return null;
+  const s = spring({frame: frame - at, fps, config: {damping: 14, stiffness: 140}});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: PANEL.x,
+        top: PANEL.y,
+        width: PANEL.w,
+        backgroundColor: BRAND.cream,
+        borderRadius: 34,
+        padding: '22px 22px 24px',
+        boxSizing: 'border-box',
+        boxShadow: '0 30px 60px rgba(0,0,0,0.4), inset 0 0 0 4px rgba(11,19,21,0.08)',
+        transform: `translateX(${((1 - s) * 520).toFixed(1)}px) rotate(${((1 - s) * 6).toFixed(2)}deg)`,
+        fontFamily: FONTS.ui,
+        color: BRAND.dark,
+      }}
+    >
+      <div style={{fontFamily: FONTS.display, fontWeight: 800, fontSize: 44, lineHeight: 1, letterSpacing: -1}}>{title}</div>
+      <div style={{fontWeight: 800, fontSize: 21, color: '#7A6650', marginTop: 6, letterSpacing: 0.5}}>{sub}</div>
+      <div style={{marginTop: 16}}>{children}</div>
+    </div>
+  );
+};
+
+interface TableStep {
+  at: number;
+  count: number;
+  /** 0 = join, 1 = order, 2 = reward */
+  rule?: number;
+}
+
+const RULES: {k: string; v: string}[] = [
+  {k: 'JOIN', v: '+1 welcome stamp'},
+  {k: 'ORDER ₱150+', v: '+1 stamp'},
+  {k: '10 STAMPS', v: 'Libreng Suki Tumbler'},
+];
+
+/** Animated stamp table: stamps slam into a 2x5 grid, counter and bar follow, the active rule lights up. */
+const StampTable: React.FC<{
+  steps: TableStep[];
+  at?: number;
+  giftPulseFrom?: number;
+  glowFirstFrom?: number;
+  note?: {at: number; text: string; bg?: string};
+}> = ({steps, at = 0, giftPulseFrom, glowFirstFrom, note}) => {
+  const frame = useCurrentFrame();
+  const cur = [...steps].reverse().find((st) => frame >= st.at) ?? steps[0];
+  // frame at which stamp i lands
+  const landAt = (i: number) => {
+    let prev = 0;
+    for (const st of steps) {
+      if (st.count > i) return i < prev ? -1000 : st.at + (i - prev) * 6;
+      prev = Math.max(prev, st.count);
+    }
+    return Infinity;
+  };
+  const shown = Array.from({length: 10}, (_, i) => frame >= landAt(i)).filter(Boolean).length;
+  const lastChange = [...steps].reverse().find((st) => frame >= st.at)?.at ?? 0;
+  const pop = 1 + 0.18 * (1 - easeOutCubic(clampedProgress(frame, lastChange + 2, 10)));
+  const barT = easeOutCubic(clampedProgress(frame, lastChange, 14));
+  const prevCount = (() => {
+    const idx = steps.indexOf(cur);
+    return idx > 0 ? steps[idx - 1].count : cur.count;
+  })();
+  const barW = (prevCount + (cur.count - prevCount) * barT) / 10;
+  const cell = 58;
+  const gap = 11;
+  return (
+    <ExplainerPanel at={at} title="STAMP CARD" sub="KAPÉ JUAN · 10 = 1 LIBRE">
+      <div style={{display: 'grid', gridTemplateColumns: `repeat(5, ${cell}px)`, gap, justifyContent: 'center'}}>
+        {Array.from({length: 10}, (_, i) => {
+          const la = landAt(i);
+          const filled = frame >= la;
+          const t = filled ? clampedProgress(frame, la, 7) : 0;
+          const sc = filled ? 1.9 - 0.9 * easeOutBack(t, 1.7) : 1;
+          const isGift = i === 9;
+          const giftPulse = isGift && giftPulseFrom !== undefined && frame >= giftPulseFrom && !filled;
+          const pulse = giftPulse ? 1 + 0.12 * Math.abs(Math.sin((frame - giftPulseFrom) / 5)) : 1;
+          const glow = i === 0 && glowFirstFrom !== undefined && frame >= glowFirstFrom;
+          return (
+            <div
+              key={i}
+              style={{
+                position: 'relative',
+                width: cell,
+                height: cell,
+                borderRadius: '50%',
+                border: filled ? 'none' : `4px dashed ${giftPulse ? BRAND.amber : BRAND.creamLine}`,
+                backgroundColor: giftPulse ? 'rgba(245,158,11,0.18)' : 'rgba(255,255,255,0.6)',
+                boxSizing: 'border-box',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transform: `scale(${pulse.toFixed(3)})`,
+                boxShadow: glow ? `0 0 0 6px ${BRAND.amber}, 0 0 26px ${BRAND.amber}` : undefined,
+              }}
+            >
+              {!filled && (
+                <span style={{fontWeight: 800, fontSize: isGift ? 17 : 22, color: giftPulse ? '#B45309' : '#B9A88C'}}>
+                  {isGift ? 'LIBRE' : i + 1}
+                </span>
+              )}
+              {filled && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '50%',
+                    backgroundColor: COFFEE,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: Math.min(1, t * 2.5),
+                    transform: `scale(${sc.toFixed(3)}) rotate(${((i * 37) % 24) - 12}deg)`,
+                    boxShadow: '0 5px 0 rgba(0,0,0,0.25)',
+                  }}
+                >
+                  <Img src={src(`cutouts/props/cup_stamp_0${(i % 3) + 1}.png`)} style={{width: cell * 0.78, filter: 'brightness(0) invert(1)'}} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 10, marginTop: 14}}>
+        <span
+          style={{
+            fontFamily: FONTS.display,
+            fontWeight: 800,
+            fontSize: 92,
+            lineHeight: 1,
+            color: COFFEE,
+            display: 'inline-block',
+            transform: `scale(${pop.toFixed(3)})`,
+          }}
+        >
+          {shown}
+        </span>
+        <span style={{fontFamily: FONTS.display, fontWeight: 800, fontSize: 48, color: '#7A6650'}}>/ 10</span>
+      </div>
+      <div style={{height: 20, borderRadius: 999, backgroundColor: BRAND.creamLine, overflow: 'hidden', margin: '6px 4px 16px'}}>
+        <div style={{width: `${(barW * 100).toFixed(2)}%`, height: '100%', borderRadius: 999, background: `linear-gradient(90deg, ${BRAND.amber}, ${COFFEE})`}} />
+      </div>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 9}}>
+        {RULES.map((r, i) => {
+          const rowAt = at + 10 + i * 7;
+          if (frame < rowAt) return <div key={r.k} style={{height: 58}} />;
+          const rt = easeOutBack(clampedProgress(frame, rowAt, 8), 1.4);
+          const on = cur.rule === i && frame >= cur.at;
+          return (
+            <div
+              key={r.k}
+              style={{
+                height: 58,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '0 14px',
+                borderRadius: 16,
+                backgroundColor: on ? BRAND.amber : '#EFE3CC',
+                opacity: on || cur.rule === undefined ? 1 : 0.55,
+                transform: `translateX(${((1 - rt) * 60).toFixed(1)}px) scale(${on ? 1.04 : 1})`,
+                boxShadow: on ? '0 6px 0 rgba(0,0,0,0.2)' : undefined,
+              }}
+            >
+              <span style={{fontWeight: 800, fontSize: 21, whiteSpace: 'nowrap'}}>{r.k}</span>
+              <span style={{fontWeight: 800, fontSize: 21, color: on ? BRAND.dark : '#7A6650'}}>→</span>
+              <span style={{fontWeight: 700, fontSize: 20, lineHeight: 1.1}}>{r.v}</span>
+            </div>
+          );
+        })}
+      </div>
+      {note && frame >= note.at && (
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: -64, display: 'flex', justifyContent: 'center'}}>
+          <Tag at={note.at} bg={note.bg ?? BRAND.amber} size={30}>
+            {note.text}
+          </Tag>
+        </div>
+      )}
+    </ExplainerPanel>
+  );
+};
+
+/** Owner explainer: the two member groups the dashboard sorts for you. */
+const BucketPanel: React.FC<{fAlmost: number; fQuiet: number}> = ({fAlmost, fQuiet}) => {
+  const frame = useCurrentFrame();
+  const active = frame >= fQuiet ? 1 : frame >= fAlmost ? 0 : -1;
+  const buckets = [
+    {name: 'ALMOST', n: 6, sub: '1 o 2 stamp na lang', filled: 9, color: BRAND.amber, chip: 'Paalala: malapit na!'},
+    {name: 'QUIET', n: 9, sub: '30 araw nang walang order', filled: 5, color: BRAND.tealLight, chip: 'Send news: balik ka!'},
+  ];
+  return (
+    <ExplainerPanel title="MEMBERS" sub="36 SUKI · AUTO-SORTED">
+      <div style={{display: 'flex', flexDirection: 'column', gap: 16}}>
+        {buckets.map((b, i) => {
+          const on = active === i;
+          const at = 8 + i * 8;
+          if (frame < at) return <div key={b.name} style={{height: 250}} />;
+          const t = easeOutBack(clampedProgress(frame, at, 9), 1.4);
+          const onAt = i === 0 ? fAlmost : fQuiet;
+          const onT = on ? easeOutBack(clampedProgress(frame, onAt, 8), 1.6) : 0;
+          return (
+            <div
+              key={b.name}
+              style={{
+                height: 250,
+                boxSizing: 'border-box',
+                borderRadius: 24,
+                padding: '16px 18px',
+                backgroundColor: on ? '#FFFFFF' : '#EFE3CC',
+                border: `5px solid ${on ? b.color : 'transparent'}`,
+                opacity: active === -1 || on ? 1 : 0.5,
+                transform: `translateX(${((1 - t) * 60).toFixed(1)}px) scale(${(1 + 0.05 * onT).toFixed(3)})`,
+                boxShadow: on ? '0 14px 30px rgba(0,0,0,0.25)' : undefined,
+              }}
+            >
+              <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+                <span style={{fontWeight: 800, fontSize: 26, backgroundColor: b.color, color: BRAND.dark, borderRadius: 999, padding: '4px 16px'}}>{b.name}</span>
+                <span style={{fontFamily: FONTS.display, fontWeight: 800, fontSize: 64, lineHeight: 1, color: BRAND.dark}}>
+                  {b.n}
+                  <span style={{fontSize: 26, color: '#7A6650'}}> suki</span>
+                </span>
+              </div>
+              <div style={{fontWeight: 800, fontSize: 22, marginTop: 6, color: '#5B4A38'}}>{b.sub}</div>
+              <div style={{display: 'flex', gap: 6, marginTop: 12}}>
+                {Array.from({length: 10}, (_, k) => (
+                  <span
+                    key={k}
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: '50%',
+                      backgroundColor: k < b.filled ? COFFEE : 'transparent',
+                      border: k < b.filled ? 'none' : `3px dashed ${BRAND.creamLine}`,
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                ))}
+              </div>
+              {on && (
+                <div style={{marginTop: 12, display: 'inline-block', fontWeight: 800, fontSize: 21, color: BRAND.text, backgroundColor: BRAND.dark, borderRadius: 999, padding: '6px 14px', opacity: Math.min(1, onT)}}>
+                  {b.chip}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </ExplainerPanel>
+  );
+};
+
 /* ------------------------------------------------------------------- scenes */
 
 /** B01 + B16: a hand slaps the card down and lifts off to show two free stamps. Frame 0 is the loop frame. */
@@ -645,7 +914,7 @@ const TeaserScene: React.FC<SceneProps> = () => (
         SA DULO: PARA SA TINDAHAN MO
       </Tag>
     </div>
-    <IPhone screen="ui/kj_member_9of10.png" width={470} x={305} y={390} tilt={-3} />
+    <IPhone screen="ui/kj_member_9of10.png" width={420} x={330} y={380} tilt={-3} />
   </AbsoluteFill>
 );
 
@@ -941,57 +1210,84 @@ const PaperProblemsScene: React.FC<SceneProps> = ({beatStart}) => {
 const PHONE_W = 430;
 const phoneScreenW = (w: number) => w - Math.round(w * 0.04) * 2;
 
-/** B11: the real stamp card on the phone: join, welcome stamp, then stamps already on the card. */
+/** Split layout: the real app on the left, the animated explainer on the right. */
+const SPLIT = {w: 400, x: 62, y: 380};
+
+const TopTag: React.FC<{children: React.ReactNode; at?: number; bg?: string}> = ({children, at = 0, bg}) => (
+  <div style={{position: 'absolute', top: SAFE.top - 10, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+    <Tag at={at} bg={bg}>
+      {children}
+    </Tag>
+  </div>
+);
+
+/** Small honesty chip under the phone. */
+const UnderPhone: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <div style={{position: 'absolute', top: 1262, left: SPLIT.x, width: SPLIT.w, display: 'flex', justifyContent: 'center'}}>
+    <Tag at={6} bg={BRAND.cream} size={24}>
+      {children}
+    </Tag>
+  </div>
+);
+
+/** B11: the real stamp card on the phone (join, welcome stamp), explained by the stamp table. */
 const AppScreensScene: React.FC<SceneProps> = ({beatStart}) => {
   const frame = useCurrentFrame();
   const fWelcome = cueFrame('welcome', beatStart);
   const fTrick = cueFrame('trick', beatStart);
-  const sw = phoneScreenW(PHONE_W);
+  const sw = phoneScreenW(SPLIT.w);
   const screen = frame < fWelcome + 18 ? 'ui/kj_guest_join.png' : 'ui/kj_member_3of10.png';
   return (
     <AbsoluteFill style={{background: `linear-gradient(170deg, ${BRAND.tealDark} 0%, ${BRAND.dark} 100%)`}}>
-      <Drift file="cutouts/fx/sparkle_03.png" y={520} width={90} speed={0.3} startX={60} />
-      <Drift file="cutouts/fx/sparkle_04.png" y={980} width={90} speed={-0.25} startX={900} />
-      <div style={{position: 'absolute', top: SAFE.top - 10, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
-        <Tag at={0}>NASA PHONE NA NG SUKI</Tag>
-        <DemoTag at={4} />
-      </div>
-      <IPhone screen={screen} width={PHONE_W} x={300} y={410}>
-        <Tap at={fWelcome} fx={0.5} fy={0.704} w={sw} />
+      <Drift file="cutouts/fx/sparkle_03.png" y={330} width={80} speed={0.3} startX={40} />
+      <TopTag>NASA PHONE NA NG SUKI</TopTag>
+      <IPhone screen={screen} width={SPLIT.w} x={SPLIT.x} y={SPLIT.y}>
+        <Tap at={fWelcome} fx={0.5} fy={0.793} w={sw} />
       </IPhone>
-      {frame >= fWelcome + 18 && frame < fTrick + 10 && (
-        <div style={{position: 'absolute', top: 1140, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
-          <Tag at={fWelcome + 18} bg={BRAND.amber} size={44}>
-            +1 WELCOME STAMP!
-          </Tag>
-        </div>
-      )}
-      {frame >= fTrick && (
-        <div style={{position: 'absolute', top: 1140, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
-          <Tag at={fTrick} bg={BRAND.cream} size={40}>
-            ENDOWED PROGRESS: BUILT-IN
-          </Tag>
-        </div>
-      )}
+      <UnderPhone>REAL APP · DEMO SHOP</UnderPhone>
+      <StampTable
+        at={6}
+        steps={[
+          {at: 0, count: 0},
+          {at: fWelcome, count: 1, rule: 0},
+          {at: fWelcome + 30, count: 3, rule: 1},
+        ]}
+        glowFirstFrom={fTrick}
+        note={{at: fTrick, text: 'HINDI NA SA ZERO!'}}
+      />
     </AbsoluteFill>
   );
 };
 
-/** B12: the real card at 9 of 10 and the push the customer gets. */
+/** B12: the real card at 9 of 10 and the push the customer gets, explained by the stamp table. */
 const PushScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
   const fPush = cueFrame('push', beatStart);
   const fIsa = cueFrame('isa', beatStart);
-  const sw = phoneScreenW(PHONE_W);
+  const sw = phoneScreenW(SPLIT.w);
   return (
     <AbsoluteFill style={{background: `linear-gradient(170deg, ${BRAND.surface} 0%, ${BRAND.dark} 100%)`}}>
-      <div style={{position: 'absolute', top: SAFE.top - 10, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <Headline at={fIsa} size={104} color={BRAND.amber} rotate={-3}>
-          ISA NA LANG!
-        </Headline>
-      </div>
-      <IPhone screen="ui/kj_member_9of10.png" width={PHONE_W} x={300} y={410}>
+      {frame < fIsa ? (
+        <TopTag bg={BRAND.tealLight}>BAWAT ORDER, MAY STAMP</TopTag>
+      ) : (
+        <div style={{position: 'absolute', top: SAFE.top - 16, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+          <Headline at={fIsa} size={96} color={BRAND.amber} rotate={-3}>
+            ISA NA LANG!
+          </Headline>
+        </div>
+      )}
+      <IPhone screen="ui/kj_member_9of10.png" width={SPLIT.w} x={SPLIT.x} y={SPLIT.y}>
         <Notice at={fPush} w={sw} title="Order #058 is done" body="+1 stamp, 9 of 10" />
       </IPhone>
+      <UnderPhone>REAL APP · DEMO SHOP</UnderPhone>
+      <StampTable
+        steps={[
+          {at: 0, count: 8, rule: 1},
+          {at: fPush, count: 9, rule: 1},
+          {at: fIsa, count: 9, rule: 2},
+        ]}
+        giftPulseFrom={fIsa}
+      />
     </AbsoluteFill>
   );
 };
@@ -1032,23 +1328,18 @@ const PayoffScene: React.FC<SceneProps> = ({beatStart, lines, durationFrames}) =
   );
 };
 
-/** B14: the real owner dashboard: who is almost there and who went quiet. */
+/** B14: the real owner dashboard: who is almost there and who went quiet, sorted on the right. */
 const OwnerScene: React.FC<SceneProps> = ({beatStart}) => {
   const frame = useCurrentFrame();
+  const fAlmost = cueFrame('almost', beatStart);
   const fQuiet = cueFrame('quiet', beatStart);
   const quiet = frame >= fQuiet;
   return (
     <AbsoluteFill style={{background: `linear-gradient(170deg, ${BRAND.tealDark} 0%, ${BRAND.dark} 100%)`}}>
-      <div style={{position: 'absolute', top: SAFE.top - 10, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
-        <Tag at={0} bg={BRAND.tealLight}>
-          {quiet ? 'QUIET: MATAGAL NANG WALA' : 'ALMOST: MALAPIT NA SA REWARD'}
-        </Tag>
-        <Tag at={4} bg={BRAND.cream} size={30}>
-          REAL APP · OWNER DASHBOARD (DEMO)
-        </Tag>
-      </div>
-      <IPhone screen={quiet ? 'ui/kj_owner_quiet.png' : 'ui/kj_owner_almost.png'} width={PHONE_W} x={300} y={410} statusBg="#F9FAFD" />
-      <Cutout file="cutouts/joy/face_smile.png" at={6} width={240} x={40} y={720} rotate={-6} />
+      <TopTag bg={BRAND.tealLight}>IKAW, ANG MAY-ARI</TopTag>
+      <IPhone screen={quiet ? 'ui/kj_owner_quiet.png' : 'ui/kj_owner_almost.png'} width={SPLIT.w} x={SPLIT.x} y={SPLIT.y} statusBg="#FFFFFF" />
+      <UnderPhone>REAL APP · OWNER VIEW (DEMO)</UnderPhone>
+      <BucketPanel fAlmost={fAlmost} fQuiet={fQuiet} />
     </AbsoluteFill>
   );
 };

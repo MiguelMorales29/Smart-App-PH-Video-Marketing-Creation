@@ -1293,40 +1293,6 @@
      "end": 80.6
     }
    ]
-  },
-  {
-   "id": "L27",
-   "speaker": "narrator",
-   "text": "Libre ang first 14 days.",
-   "start": 80.87,
-   "end": 82.44,
-   "words": [
-    {
-     "w": "Libre",
-     "start": 80.87,
-     "end": 81.318
-    },
-    {
-     "w": "ang",
-     "start": 81.318,
-     "end": 81.505
-    },
-    {
-     "w": "first",
-     "start": 81.505,
-     "end": 81.786
-    },
-    {
-     "w": "14",
-     "start": 81.786,
-     "end": 82.197
-    },
-    {
-     "w": "days.",
-     "start": 82.197,
-     "end": 82.44
-    }
-   ]
   }
  ],
  "beats": [
@@ -1599,7 +1565,7 @@
   {
    "id": "B15",
    "start": 76.27,
-   "end": 82.89,
+   "end": 81.6,
    "scene": "cta",
    "transitionIn": "punchZoom",
    "sfx": [
@@ -1619,8 +1585,8 @@
   },
   {
    "id": "B16",
-   "start": 82.89,
-   "end": 84.05,
+   "start": 81.6,
+   "end": 82.76,
    "scene": "loop_end",
    "transitionIn": "matchCut",
    "sfx": [

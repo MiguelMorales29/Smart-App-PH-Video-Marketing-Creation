@@ -36,7 +36,7 @@ SEG=[
 ('L24','n',55.56,60.22,'narrator','B14',0.30,"At ikaw, kita mo kung sino'ng malapit na sa reward, at sino'ng matagal nang hindi bumabalik."),
 ('L25','n',60.54,62.40,'narrator','B15',0.25,"Gusto mo ng ganitong stamp card sa tindahan mo?"),
 ('L26','n',62.60,65.24,'narrator','B15',0.12,"I-comment ang SMART APP at isesend namin ang link."),
-('L27','n',65.42,67.40,'narrator','B15',0.12,"Libre ang first 14 days."),
+# removed Dec 22 (no 14-days-free mention): ('L27','n',65.42,67.40,'narrator','B15',0.12,"Libre ang first 14 days."),
 ]
 out=[]; t=0.0; lines=[]
 def fade(x,n=240):

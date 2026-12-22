@@ -14,12 +14,12 @@ export interface CommentCTAProps {
 
 /**
  * Generic unbranded comment bubble (not Facebook's UI) typing "SMART APP",
- * arrow to "I-DM namin ang link", sub-line "14 araw libre · ₱399/buwan pagkatapos".
+ * arrow to "I-DM namin ang link". Optional sub-line (empty by default: no offer text).
  */
 export const CommentCTA: React.FC<CommentCTAProps> = ({
   keyword = 'SMART APP',
   dmText = 'I-DM namin ang link',
-  subLine = '14 araw libre · ₱399/buwan pagkatapos',
+  subLine = '',
   startFrame = 0,
   style,
 }) => {
@@ -146,7 +146,8 @@ export const CommentCTA: React.FC<CommentCTAProps> = ({
         </div>
       </div>
 
-      {/* Pricing sub-line (always held >=1.5 s) */}
+      {/* Optional sub-line (always held >=1.5 s when used) */}
+      {subLine && (
       <div
         style={{
           fontFamily: FONTS.ui,
@@ -162,6 +163,7 @@ export const CommentCTA: React.FC<CommentCTAProps> = ({
       >
         {subLine}
       </div>
+      )}
     </div>
   );
 };

@@ -96,7 +96,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({lines}) => {
         style={{
           position: 'absolute',
           left: SAFE.left,
-          width: SAFE.iconRail.x - SAFE.left - 32, // 756px: clears Facebook (860) and TikTok (842) icon rails
+          right: 1080 - SAFE.right, // centred in the frame; this low band sits under the icon rail
           bottom: 1920 - CAPTION_BOTTOM, // low, above the FB profile/description band
           display: 'flex',
           flexDirection: 'column',
@@ -106,7 +106,8 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({lines}) => {
           opacity: enterOpacity,
         }}
       >
-        {/* Compact speaker tag pill */}
+        {/* Speaker pill for the skit voices only (the narrator needs no tag) */}
+        {active.speaker !== 'narrator' && (
         <div
           style={{
             display: 'inline-flex',
@@ -139,6 +140,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({lines}) => {
             {SPEAKER_LABEL[active.speaker]}
           </span>
         </div>
+        )}
 
         {/* Word-level caption box */}
         <div
