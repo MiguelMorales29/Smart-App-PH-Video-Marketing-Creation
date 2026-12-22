@@ -18,6 +18,9 @@ remotion/build/
 remotion/dist/
 .cache/
 
+# Local-only reference docs (CC BY-NC 4.0 — do not redistribute publicly)
+references/lemo-opuscar/
+
 # OS / Python
 .DS_Store
 __pycache__/

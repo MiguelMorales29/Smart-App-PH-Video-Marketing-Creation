@@ -14,16 +14,22 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/rapier": "^2.2.0",
     "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
     "@remotion/zod-types": "4.0.551",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remotion": "4.0.551",
+    "three": "^0.188.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
     "typescript": "^5.7.2"
   }
 }
