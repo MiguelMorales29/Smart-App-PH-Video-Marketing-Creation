@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {LineTiming, Speaker, WordTiming} from '../data/schema';
 import {BRAND} from '../lib/brand';
 import {clampedProgress, easeOutBack} from '../lib/easing';
-import {SAFE} from '../lib/safeZone';
+import {CAPTION_BOTTOM, SAFE} from '../lib/safeZone';
 import {TYPE, contrastBoxStyle, strokeShadowStyle} from '../lib/typography';
 
 export interface CaptionChunk {
@@ -97,7 +97,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({lines}) => {
           position: 'absolute',
           left: SAFE.left,
           width: SAFE.iconRail.x - SAFE.left - 32, // 756px: clears Facebook (860) and TikTok (842) icon rails
-          bottom: 1920 - SAFE.bottom, // bottom edge anchored at y = 1248
+          bottom: 1920 - CAPTION_BOTTOM, // low, above the FB profile/description band
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',

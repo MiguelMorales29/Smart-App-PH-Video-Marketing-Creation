@@ -77,6 +77,12 @@ export const AVAILABLE_ASSETS = new Set<string>([
   'sfx/typing.wav',
   'sfx/whoosh.wav',
   'sfx/zoom.wav',
+  'ui/kj_guest_join.png',
+  'ui/kj_member_3of10.png',
+  'ui/kj_member_9of10.png',
+  'ui/kj_owner_almost.png',
+  'ui/kj_owner_quiet.png',
+  'ui/kj_reward_ready.png',
 ]);
 
 export const hasAsset = (relativePath: string): boolean => AVAILABLE_ASSETS.has(relativePath);

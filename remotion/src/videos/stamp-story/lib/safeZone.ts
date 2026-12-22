@@ -64,3 +64,9 @@ export const SAFE_CONTENT = {
   leftOfRailWidth: SAFE.iconRail.x - SAFE.left - 16, // 772
 } as const;
 
+
+/**
+ * Captions sit low, just above Facebook Reels' profile name and description band
+ * (about the bottom 20% of the frame), and left of the like/comment/share rail.
+ */
+export const CAPTION_BOTTOM = 1500;

@@ -51,3 +51,4 @@ Every missing file automatically renders as a labelled brand-colored placeholder
 - `plates/street_golden.jpg`, `plates/carwash_sepia.jpg`.
 - `clips/wash.mp4`, `clips/handoff.mp4` and `audio/vo.wav` are git-ignored; originals are in Drive "04 Stamp Story" (voices: Gemini TTS Sadaltager narrator, Laomedeia Bea, Sulafat Ate Joy).
 - Fonts load from `remotion/public/fonts` (OFL) so renders don't need network access.
+- `ui/kj_*.png`: real screens from the public demo shop Kapé Juan Coffee (smartapp-demo-storefront / -dashboard preview builds, `?clean=1`, `?as=guest|member|member-pending|member-ready`, dashboard `/members?filter=almost|quiet` after `/login?sample=kape-juan`). Captured at 500px wide, scrollbar cropped.
