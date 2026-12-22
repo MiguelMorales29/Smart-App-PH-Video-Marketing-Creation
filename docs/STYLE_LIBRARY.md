@@ -114,3 +114,4 @@
 - **Best Smart App PH videos:** Episodic social series set inside one recurring original Smart App PH corner store / cafe (fast to iterate per episode without rebuilding the world).
 - **Starter brief:**
   > Build Episode 1 (15s, 9:16) of a **Voxel Shop Series** for Smart App PH. Original reusable voxel corner store ("Tindahan ni Tita Luz") with teal awning `#0F766E`, amber signage `#F59E0B`, and stacked shelf props. Camera orbits in from the street to the counter as Rapier-simulated gold coins drop neatly onto the mat during a morning rush. Leave world geometry modular so Episode 2 reuses the same set with a new camera angle and Taglish hook.
+

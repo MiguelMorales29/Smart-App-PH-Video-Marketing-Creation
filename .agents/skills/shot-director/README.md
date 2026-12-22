@@ -8,3 +8,4 @@ Sparse copy of `skills/shot-director/` (MIT license, see [LICENSE](LICENSE)). No
 - **`video-shotcraft` (`.agents/skills/video-shotcraft/`):** **UI and product-promo shot recipes** — card spotlights, dashboard reveals, deck deals, list entrances, and Remotion promo pacing.
 
 Use **Shot Director** when planning a story or 3D scene (`@remotion/three`), and **ShotCraft** when assembling product UI/feature promo shots in Remotion.
+
