@@ -1,23 +1,37 @@
-import {loadFont as loadBricolage} from '@remotion/google-fonts/BricolageGrotesque';
-import {loadFont as loadAnton} from '@remotion/google-fonts/Anton';
-import {loadFont as loadPlusJakarta} from '@remotion/google-fonts/PlusJakartaSans';
+import {continueRender, delayRender, staticFile} from 'remotion';
 import type {CSSProperties} from 'react';
 import {BRAND} from './brand';
 
-const bricolage = loadBricolage('normal', {
-  weights: ['800'],
-  subsets: ['latin'],
-});
+/**
+ * Fonts are served from remotion/public/fonts (OFL-licensed woff2 files) so
+ * renders never depend on a network fetch from inside the headless browser.
+ */
+const LOCAL_FONTS: {family: string; file: string; weight: string}[] = [
+  {family: 'Bricolage Grotesque', file: 'fonts/BricolageGrotesque-800.woff2', weight: '800'},
+  {family: 'Anton', file: 'fonts/Anton-400.woff2', weight: '400'},
+  {family: 'Plus Jakarta Sans', file: 'fonts/PlusJakartaSans-700.woff2', weight: '700'},
+  {family: 'Plus Jakarta Sans', file: 'fonts/PlusJakartaSans-800.woff2', weight: '800'},
+];
 
-const anton = loadAnton('normal', {
-  weights: ['400'],
-  subsets: ['latin'],
-});
+if (typeof document !== 'undefined' && typeof FontFace !== 'undefined') {
+  const handle = delayRender('Loading local fonts');
+  Promise.all(
+    LOCAL_FONTS.map(async (f) => {
+      const face = new FontFace(f.family, `url(${staticFile(f.file)}) format('woff2')`, {weight: f.weight});
+      await face.load();
+      document.fonts.add(face);
+    }),
+  )
+    .then(() => continueRender(handle))
+    .catch((err) => {
+      console.error('Font load failed', err);
+      continueRender(handle);
+    });
+}
 
-const jakarta = loadPlusJakarta('normal', {
-  weights: ['700', '800'],
-  subsets: ['latin'],
-});
+const bricolage = {fontFamily: "'Bricolage Grotesque'"};
+const anton = {fontFamily: "'Anton'"};
+const jakarta = {fontFamily: "'Plus Jakarta Sans'"};
 
 export const FONTS = {
   display: `${bricolage.fontFamily}, ${anton.fontFamily}, sans-serif`,

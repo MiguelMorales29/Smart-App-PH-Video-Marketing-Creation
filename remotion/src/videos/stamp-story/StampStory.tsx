@@ -1,24 +1,32 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
+import {
+  AbsoluteFill,
+  Img,
+  OffthreadVideo,
+  Sequence,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import {SfxTrack} from './audio/SfxTrack';
 import {AppStampCard} from './components/AppStampCard';
-import {SafeClip, SafeImage} from './components/AssetPlaceholder';
 import {CaptionTrack} from './components/CaptionTrack';
 import {CommentCTA} from './components/CommentCTA';
-import {BarCompare, CitationTag, CountUp} from './components/DataBits';
+import {BarCompare, CitationTag} from './components/DataBits';
 import {MarkerSweep, SlamIn, StampIn} from './components/KineticText';
-import {PaperStampCard} from './components/PaperStampCard';
-import {ParallaxRig} from './components/ParallaxRig';
 import {PhoneFrame} from './components/PhoneFrame';
-import {PuppetRig} from './components/PuppetRig';
 import {SafeZoneOverlay} from './components/SafeZoneOverlay';
 import {TransitionEnvelope} from './components/TransitionKit';
+import {hasAsset} from './data/availableAssets';
+import cuesRaw from './data/cues.json';
 import type {BeatTiming, LineTiming, StampStoryProps} from './data/schema';
 import timingsRaw from './data/timings.json';
 import {BRAND, VIDEO} from './lib/brand';
 import {clampedProgress, easeInOutCubic, easeOutBack, easeOutCubic} from './lib/easing';
 import {SAFE, SAFE_CONTENT} from './lib/safeZone';
-import {FONTS, TYPE, contrastBoxStyle, strokeShadowStyle} from './lib/typography';
+import {FONTS, contrastBoxStyle, strokeShadowStyle} from './lib/typography';
 import {PaperGridBackdrop} from './scenes/PaperGridBackdrop';
 
 export const defaultStampStoryTimings = timingsRaw as StampStoryProps['timings'];
@@ -29,21 +37,32 @@ export const defaultStampStoryProps: StampStoryProps = {
   timings: defaultStampStoryTimings,
 };
 
-/**
- * Shared layout container anchored strictly inside SAFE bounds so text, faces,
- * and key cards never slip under the top bar, caption zone, or right icon rail.
- */
-const SafeStage: React.FC<{
-  children: React.ReactNode;
-  style?: React.CSSProperties;
-}> = ({children, style}) => (
+/** Named moments in the voice track (absolute seconds), generated together with timings.json. */
+type CueName = keyof typeof cuesRaw;
+const CUES = cuesRaw as Record<CueName, number>;
+
+const FPS = 30;
+const src = (p: string) => staticFile(`stamp-story/${p}`);
+
+/** Frame inside the current beat at which a named cue happens. */
+const cueFrame = (name: CueName, beatStart: number) => Math.round((CUES[name] - beatStart) * FPS);
+
+interface SceneProps {
+  beatStart: number;
+  durationFrames: number;
+  lines: LineTiming[];
+}
+
+/* ------------------------------------------------------------------ helpers */
+
+const SafeStage: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div
     style={{
       position: 'absolute',
       top: SAFE.top,
       left: SAFE.left,
       width: SAFE_CONTENT.width,
-      height: SAFE_CONTENT.height - 230, // leaves clean headroom for bottom-anchored CaptionTrack
+      height: SAFE_CONTENT.height - 230,
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -56,112 +75,407 @@ const SafeStage: React.FC<{
   </div>
 );
 
-/**
- * B01 / B15 shared visual frame so B15 loops seamlessly into B01 frame 0.
- * Frame 0 is composed & crisp (poster frame — never black).
- */
-const HookSlapScene: React.FC<{isLoopEnd?: boolean; durationFrames: number}> = ({
-  isLoopEnd = false,
-  durationFrames,
-}) => {
+/** Cut-out PNG that enters with a springy overshoot and idles with a gentle float. */
+const Cutout: React.FC<{
+  file: string;
+  at?: number;
+  width: number;
+  x: number;
+  y: number;
+  rotate?: number;
+  float?: number;
+  from?: 'pop' | 'drop' | 'left' | 'right';
+}> = ({file, at = 0, width, x, y, rotate = 0, float = 6, from = 'pop'}) => {
   const frame = useCurrentFrame();
-  // On B01, card lands briskly with eased back-overshoot; on B15, settles to exact B01 pose
-  const slapT = clampedProgress(frame, 0, isLoopEnd ? 18 : 8);
-  const slapY = isLoopEnd
-    ? -60 * (1 - easeOutBack(slapT, 1.3))
-    : 22 * (1 - easeOutCubic(slapT));
-  const subtlePulse = isLoopEnd
-    ? 1 + 0.02 * Math.sin(easeInOutCubic(clampedProgress(frame, Math.max(0, durationFrames - 20), 20)) * Math.PI)
-    : 1 + 0.025 * Math.sin(easeInOutCubic(clampedProgress(frame, 20, Math.max(1, durationFrames - 20))) * Math.PI);
-
+  const {fps} = useVideoConfig();
+  if (frame < at || !hasAsset(file)) return null;
+  const s = spring({frame: frame - at, fps, config: {damping: 11, stiffness: 160, mass: 0.7}});
+  const bob = Math.sin((frame - at) / 14) * float;
+  let tx = 0;
+  let ty = 0;
+  let sc = 1;
+  if (from === 'pop') sc = interpolate(s, [0, 1], [0.2, 1]);
+  if (from === 'drop') ty = interpolate(s, [0, 1], [-700, 0]);
+  if (from === 'left') tx = interpolate(s, [0, 1], [-900, 0]);
+  if (from === 'right') tx = interpolate(s, [0, 1], [900, 0]);
   return (
-    <PaperGridBackdrop>
-      <SafeStage style={{gap: 28, justifyContent: 'flex-start', paddingTop: 20}}>
-        <div
-          style={{
-            transform: `translateY(${slapY.toFixed(1)}px) rotate(${isLoopEnd ? -1.5 : -2}deg) scale(${subtlePulse.toFixed(4)})`,
-          }}
-        >
-          <PaperStampCard
-            initialStamped={0}
-            stampAtFrames={isLoopEnd ? [6, 21] : [6, 21]}
-            title="KAPE CARD"
-            subtitle="2 FREE STAMPS"
-            seed={11}
-            style={{width: 680}}
-          />
-        </div>
-
-        {/* Hand cutout placeholder at upper-right card corner (clear of LIBRE? & ICONS) */}
-        <div
-          style={{
-            position: 'absolute',
-            right: 40,
-            top: 280,
-            width: 220,
-            height: 130,
-            transform: `translateY(${(slapY * 1.4).toFixed(1)}px) rotate(12deg)`,
-            pointerEvents: 'none',
-          }}
-        >
-          <SafeImage
-            src="cutouts/hand_card_slam.png"
-            label="HAND CUTOUT"
-            accent={BRAND.teal}
-            transparent
-            style={{width: '100%', height: '100%'}}
-          />
-        </div>
-
-        <SlamIn startFrame={isLoopEnd ? 18 : 12} variant="hook" color={BRAND.amber}>
-          LIBRE?
-        </SlamIn>
-      </SafeStage>
-    </PaperGridBackdrop>
+    <Img
+      src={src(file)}
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        width,
+        transform: `translate(${tx.toFixed(1)}px, ${(ty + bob).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rotate}deg)`,
+        transformOrigin: 'center bottom',
+        filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.28))',
+      }}
+    />
   );
 };
 
-const PsychologyScene: React.FC = () => {
+/** Full-bleed plate with a slow Ken Burns push. */
+const Plate: React.FC<{file: string; zoomTo?: number; panX?: number; panY?: number; filter?: string; dim?: number}> = ({
+  file,
+  zoomTo = 1.1,
+  panX = 0,
+  panY = -20,
+  filter,
+  dim = 0,
+}) => {
   const frame = useCurrentFrame();
-  const scale = 1 + 0.03 * Math.sin(easeInOutCubic(clampedProgress(frame, 10, 44)) * Math.PI);
+  const {durationInFrames} = useVideoConfig();
+  const t = easeInOutCubic(clampedProgress(frame, 0, Math.max(30, Math.min(durationInFrames, 300))));
+  const z = 1.02 + (zoomTo - 1.02) * t;
   return (
-    <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
-      <SafeStage style={{gap: 24, transform: `scale(${scale.toFixed(4)})`}}>
-        <SlamIn startFrame={0} variant="keyword" color={BRAND.cream}>
-          <MarkerSweep startFrame={6} durationFrames={12} barColor={BRAND.amber} textColor={BRAND.dark}>
-            PSYCHOLOGY
-          </MarkerSweep>
-        </SlamIn>
-        <SlamIn startFrame={14} variant="hook" color={BRAND.amber}>
-          &apos;YAN.
-        </SlamIn>
-      </SafeStage>
+    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: BRAND.dark}}>
+      <Img
+        src={src(file)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform: `translate(${(panX * t).toFixed(1)}px, ${(panY * t).toFixed(1)}px) scale(${z.toFixed(4)})`,
+          filter,
+        }}
+      />
+      {dim > 0 && <AbsoluteFill style={{backgroundColor: `rgba(11,19,21,${dim})`}} />}
     </AbsoluteFill>
   );
 };
 
-const TeaserScene: React.FC = () => {
+/** Drifting clouds, steam or sparkles from the effects sheet. */
+const Drift: React.FC<{file: string; y: number; width: number; speed: number; startX: number; opacity?: number}> = ({
+  file,
+  y,
+  width,
+  speed,
+  startX,
+  opacity = 0.9,
+}) => {
   const frame = useCurrentFrame();
-  // Quick zoom nudge inside teaser window so nothing sits still
-  const camScale = 0.96 + 0.06 * easeInOutCubic(clampedProgress(frame, 0, 90));
-  const showTeaserCard = frame < 36 || frame >= 52;
+  return (
+    <Img
+      src={src(file)}
+      style={{
+        position: 'absolute',
+        top: y + Math.sin(frame / 25) * 6,
+        left: startX + frame * speed,
+        width,
+        opacity,
+      }}
+    />
+  );
+};
+
+/** Paper stamp card from the real Tasa ni Joy card art, with ink stamps placed on its circles. */
+const CIRCLES_X = [0.162, 0.331, 0.501, 0.67, 0.839];
+const CIRCLES_Y = [0.505, 0.76];
+const PaperCard: React.FC<{
+  width: number;
+  stamped?: number;
+  stampAt?: number[];
+  hideFrom?: number;
+  soggy?: boolean;
+}> = ({width, stamped = 0, stampAt = [], hideFrom, soggy = false}) => {
+  const frame = useCurrentFrame();
+  const aspect = soggy ? 604 / 944 : 592 / 940;
+  const d = width * 0.134;
+  const slots = Array.from({length: 10}, (_, i) => ({x: CIRCLES_X[i % 5], y: CIRCLES_Y[Math.floor(i / 5)]}));
+  return (
+    <div style={{position: 'relative', width, height: width * aspect}}>
+      <Img
+        src={src(soggy ? 'cutouts/props/card_paper_soggy.png' : 'cutouts/props/card_paper_clean.png')}
+        style={{width: '100%', height: '100%', filter: 'drop-shadow(0 16px 22px rgba(0,0,0,0.3))'}}
+      />
+      {hideFrom !== undefined &&
+        slots.slice(hideFrom).map((p, i) => (
+          <div
+            key={`h${i}`}
+            style={{
+              position: 'absolute',
+              left: p.x * width - d * 0.7,
+              top: p.y * width * aspect - d * 0.7,
+              width: d * 1.4,
+              height: d * 1.4,
+              borderRadius: '50%',
+              backgroundColor: '#F7ECD8',
+            }}
+          />
+        ))}
+      {slots.map((p, i) => {
+        const at = i < stamped ? -100 : stampAt[i - stamped];
+        if (at === undefined || frame < at) return null;
+        const t = clampedProgress(frame, at, 6);
+        const sc = 1.6 - 0.6 * easeOutBack(t, 1.6);
+        return (
+          <Img
+            key={i}
+            src={src(`cutouts/props/cup_stamp_0${(i % 3) + 1}.png`)}
+            style={{
+              position: 'absolute',
+              left: p.x * width - d * 0.62,
+              top: p.y * width * aspect - d * 0.62,
+              width: d * 1.24,
+              opacity: Math.min(1, t * 2),
+              transform: `scale(${sc.toFixed(3)}) rotate(${((i * 37) % 20) - 10}deg)`,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
+/** Big headline that slams in on a cue frame. */
+const Headline: React.FC<{at: number; children: React.ReactNode; size?: number; color?: string; rotate?: number}> = ({
+  at,
+  children,
+  size = 120,
+  color = BRAND.cream,
+  rotate = -2,
+}) => {
+  const frame = useCurrentFrame();
+  if (frame < at) return null;
+  const t = clampedProgress(frame, at, 7);
+  const sc = 1.5 - 0.5 * easeOutBack(t, 1.8);
+  return (
+    <div
+      style={{
+        fontFamily: FONTS.display,
+        fontWeight: 800,
+        fontSize: size,
+        lineHeight: 1.02,
+        letterSpacing: -2,
+        color,
+        textAlign: 'center',
+        transform: `scale(${sc.toFixed(3)}) rotate(${rotate}deg)`,
+        opacity: Math.min(1, t * 3),
+        ...strokeShadowStyle(BRAND.dark, 12),
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+/** Small label chip in the UI font. */
+const Tag: React.FC<{at: number; children: React.ReactNode; color?: string; bg?: string; size?: number}> = ({
+  at,
+  children,
+  color = BRAND.dark,
+  bg = BRAND.amber,
+  size = 40,
+}) => {
+  const frame = useCurrentFrame();
+  if (frame < at) return null;
+  const t = easeOutBack(clampedProgress(frame, at, 8), 1.6);
+  return (
+    <div
+      style={{
+        fontFamily: FONTS.ui,
+        fontWeight: 800,
+        fontSize: size,
+        color,
+        backgroundColor: bg,
+        padding: '10px 24px',
+        borderRadius: 16,
+        transform: `scale(${t.toFixed(3)}) rotate(-2deg)`,
+        boxShadow: '0 8px 0 rgba(0,0,0,0.25)',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+/* ----------------------------------------------------------- talking busts */
+
+type Who = 'bea' | 'joy';
+const MOUTHS = ['A', 'E', 'O', 'A', 'MB'];
+
+/** Character bust: lip flaps through mouth heads while their line plays, expression faces otherwise. */
+const Bust: React.FC<{
+  who: Who;
+  lines: LineTiming[];
+  beatStart: number;
+  faces: {from: number; face: string}[];
+  x: number;
+  y: number;
+  width: number;
+  flip?: boolean;
+  enterAt?: number;
+}> = ({who, lines, beatStart, faces, x, y, width, flip = false, enterAt = 0}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = beatStart + frame / fps;
+  const line = lines.find((l) => l.speaker === who && t >= l.start - 0.05 && t <= l.end + 0.05);
+  let file: string;
+  if (line) {
+    const wi = line.words.findIndex((w) => t >= w.start && t < w.end);
+    file =
+      wi >= 0
+        ? `cutouts/${who}/head_mouth_${MOUTHS[(wi + Math.floor(frame / 3)) % MOUTHS.length]}.png`
+        : `cutouts/${who}/head_mouth_closed.png`;
+  } else {
+    const active = [...faces].reverse().find((f) => t >= f.from) ?? faces[0];
+    file = `cutouts/${who}/${active.face}.png`;
+  }
+  const talking = Boolean(line);
+  const s = spring({frame: frame - enterAt, fps, config: {damping: 12, stiffness: 140}});
+  const enterX = interpolate(s, [0, 1], [flip ? 700 : -700, 0]);
+  const bob = talking ? Math.sin(frame / 2.2) * 5 : Math.sin(frame / 16) * 3;
+  const scale = talking ? 1.05 : 0.97;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        width,
+        height: width * 1.2,
+        transform: `translate(${enterX.toFixed(1)}px, ${bob.toFixed(1)}px) scale(${scale})`,
+        transformOrigin: 'center bottom',
+        filter: talking ? 'drop-shadow(0 18px 20px rgba(0,0,0,0.35))' : 'brightness(0.9) drop-shadow(0 10px 14px rgba(0,0,0,0.25))',
+      }}
+    >
+      <Img
+        src={src(file)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          objectPosition: 'center bottom',
+          transform: flip ? 'scaleX(-1)' : undefined,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          bottom: -22,
+          transform: 'translateX(-50%)',
+          fontFamily: FONTS.ui,
+          fontWeight: 800,
+          fontSize: 30,
+          letterSpacing: 1.5,
+          color: BRAND.dark,
+          backgroundColor: who === 'bea' ? BRAND.amber : BRAND.tealLight,
+          padding: '4px 16px',
+          borderRadius: 999,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {who === 'bea' ? 'BEA' : 'ATE JOY'}
+      </div>
+    </div>
+  );
+};
+
+/** Full-screen generated video insert with a quick flash in. */
+const ClipInsert: React.FC<{file: string; from: number; to: number; label?: string}> = ({file, from, to, label}) => {
+  const frame = useCurrentFrame();
+  if (frame < from || frame >= to || !hasAsset(file)) return null;
+  return (
+    <AbsoluteFill style={{zIndex: 40}}>
+      <Sequence from={from} durationInFrames={Math.max(1, to - from)} layout="none">
+        <OffthreadVideo src={src(file)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </Sequence>
+      {frame - from < 2 && <AbsoluteFill style={{backgroundColor: BRAND.cream}} />}
+      {label && (
+        <div style={{position: 'absolute', top: SAFE.top + 20, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+          <Tag at={from + 3}>{label}</Tag>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------------- scenes */
+
+/** B01 + B16: a hand slaps the card down and lifts off to show two free stamps. Frame 0 is the loop frame. */
+const HookScene: React.FC<SceneProps & {loopEnd?: boolean}> = ({durationFrames, loopEnd = false}) => {
+  const frame = useCurrentFrame();
+  const handY = loopEnd
+    ? interpolate(frame, [Math.max(0, durationFrames - 14), Math.max(1, durationFrames - 4)], [-1500, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : interpolate(frame, [9, 20], [0, -1500], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const shake = !loopEnd && frame < 9 ? Math.sin(frame * 2.5) * 6 : 0;
+  const handOnCard = loopEnd ? frame >= durationFrames - 5 : frame < 11;
+  return (
+    <AbsoluteFill>
+      <Plate file="plates/street_golden.jpg" zoomTo={1.08} dim={0.45} filter="blur(6px)" />
+      <SafeStage style={{paddingTop: 180}}>
+        <div style={{transform: `translateX(${shake.toFixed(1)}px) rotate(-3deg)`, opacity: handOnCard ? 0 : 1}}>
+          <PaperCard width={760} stamped={loopEnd ? 2 : 0} stampAt={loopEnd ? [] : [10, 16]} />
+        </div>
+      </SafeStage>
+      <Img
+        src={src('cutouts/hand_card_slam.png')}
+        style={{
+          position: 'absolute',
+          left: 170,
+          top: 420,
+          width: 760,
+          transform: `translateY(${handY.toFixed(1)}px) rotate(-4deg)`,
+          filter: 'drop-shadow(0 30px 30px rgba(0,0,0,0.45))',
+        }}
+      />
+      <div style={{position: 'absolute', top: SAFE.top + 10, left: SAFE.left, right: 1080 - SAFE.right, display: 'flex', justifyContent: 'center'}}>
+        <Headline at={-8} size={128} color={BRAND.amber}>
+          2 LIBRENG
+          <br />
+          STAMP?
+        </Headline>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** B02: "Hindi 'yan bait. Psychology 'yan." */
+const PsychologyScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const fPsy = cueFrame('psychology', beatStart);
+  const z = 1 + 0.04 * easeInOutCubic(clampedProgress(frame, 0, 110));
+  return (
+    <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
+      <Drift file="cutouts/fx/sparkle_01.png" y={360} width={110} speed={0.4} startX={120} opacity={0.8} />
+      <Drift file="cutouts/fx/sparkle_02.png" y={980} width={130} speed={-0.3} startX={760} opacity={0.8} />
+      <SafeStage style={{gap: 30, transform: `scale(${z.toFixed(4)})`}}>
+        <Headline at={2} size={104} color={BRAND.cream} rotate={-3}>
+          HINDI &apos;YAN
+          <br />
+          <span style={{color: BRAND.stampRed}}>BAIT.</span>
+        </Headline>
+        {frame >= fPsy && (
+          <SlamIn startFrame={fPsy} variant="keyword" color={BRAND.cream}>
+            <MarkerSweep startFrame={fPsy + 4} durationFrames={10} barColor={BRAND.amber} textColor={BRAND.dark}>
+              PSYCHOLOGY
+            </MarkerSweep>
+          </SlamIn>
+        )}
+      </SafeStage>
+      <Cutout file="cutouts/bea/face_determined.png" at={fPsy + 6} width={250} x={640} y={900} rotate={6} />
+    </AbsoluteFill>
+  );
+};
+
+/** B03: preview of the payoff: the app card fills up. */
+const TeaserScene: React.FC<SceneProps> = () => {
+  const frame = useCurrentFrame();
+  const stamps = frame < 20 ? 2 : Math.min(9, 2 + Math.floor((frame - 20) / 7));
   return (
     <AbsoluteFill style={{backgroundColor: BRAND.surface}}>
-      <SafeStage style={{transform: `scale(${camScale.toFixed(4)})`, justifyContent: 'flex-start', paddingTop: 10, paddingRight: 80}}>
-        <div
-          style={{
-            ...contrastBoxStyle('10px 24px'),
-            marginBottom: 18,
-            border: `2px solid ${BRAND.tealLight}`,
-          }}
-        >
-          <span style={{...TYPE.label, fontSize: 38, color: BRAND.amber}}>
-            {showTeaserCard ? 'PREVIEW: SMART APP PH' : 'REWINDING...'}
-          </span>
-        </div>
-        <PhoneFrame startFrame={0} width={440} height={630}>
-          <div style={{padding: 20, width: '100%'}}>
-            <AppStampCard stamps={frame < 18 ? 2 : frame < 52 ? 9 : 10} total={10} />
+      <SafeStage style={{justifyContent: 'flex-start', paddingTop: 10, gap: 22, paddingRight: 60}}>
+        <Tag at={0} bg={BRAND.tealLight}>
+          SA DULO: PARA SA TINDAHAN MO
+        </Tag>
+        <PhoneFrame startFrame={0} width={580} height={780}>
+          <div style={{padding: 26, width: '100%'}}>
+            <AppStampCard stamps={stamps} total={10} shopName="Tasa ni Joy" rewardLabel="Free Iced Latte" />
           </div>
         </PhoneFrame>
       </SafeStage>
@@ -169,588 +483,514 @@ const TeaserScene: React.FC = () => {
   );
 };
 
-const CarwashStudyScene: React.FC = () => {
+/** B04: 2006 car wash study, sepia documentary look with a 300-dot grid. */
+const CarwashScene: React.FC<SceneProps> = ({beatStart}) => {
   const frame = useCurrentFrame();
-  const dotReveal = Math.floor(easeOutCubic(clampedProgress(frame, 30, 155)) * 300);
-
+  const fCust = cueFrame('customers', beatStart);
+  const dots = Math.floor(easeOutCubic(clampedProgress(frame, fCust, 40)) * 300);
   return (
-    <ParallaxRig
-      backgroundColor={BRAND.sepiaBg}
-      filter="sepia(0.55) contrast(1.06)"
-      layers={[
-        {src: 'plates/carwash_sky_sepia.png', z: 4.0, label: 'CARWASH SKY (SEPIA)', tint: '#33281C', accent: BRAND.sepiaLight, transparent: false},
-        {src: 'plates/carwash_street_sepia.png', z: 2.0, label: '2006 CAR WASH STREET', tint: 'rgba(62,49,35,0.55)', accent: BRAND.sepiaLight},
-        {src: 'plates/carwash_sign_sepia.png', z: 1.15, label: 'FG SIGN / CURB', tint: 'rgba(42,33,23,0.45)', accent: BRAND.amber},
-      ]}
-      keyframes={[
-        {frame: 0, x: 0, y: 0, zoom: 1.0},
-        {frame: 105, x: 26, y: -12, zoom: 1.08},
-        {frame: 210, x: -18, y: -22, zoom: 1.16},
-      ]}
-    >
-      <SafeStage style={{justifyContent: 'space-between', paddingTop: 18, paddingBottom: 16, paddingRight: 80}}>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
-          <CitationTag text="Nunes & Drèze, 2006" />
-          <SlamIn startFrame={12} variant="keyword" color={BRAND.cream}>
-            300 CUSTOMERS
-          </SlamIn>
+    <AbsoluteFill>
+      <Plate file="plates/carwash_sepia.jpg" zoomTo={1.14} panX={-30} panY={-40} filter="contrast(1.05)" />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(42,33,23,0) 40%, rgba(42,33,23,0.75) 100%)'}} />
+      <SafeStage style={{justifyContent: 'space-between', paddingTop: 10, paddingRight: 70}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+          <CitationTag text="Nunes & Drèze, 2006 · car wash study" />
+          <Headline at={4} size={150} color={BRAND.cream}>
+            2006
+          </Headline>
         </div>
-
-        {/* 300-dot grid (20 × 15) representing study participants */}
-        <div
-          style={{
-            ...contrastBoxStyle('18px 20px'),
-            border: `3px solid ${BRAND.amber}`,
-            display: 'grid',
-            gridTemplateColumns: 'repeat(20, 1fr)',
-            gap: 9,
-            width: 640,
-          }}
-        >
-          {Array.from({length: 300}).map((_, i) => {
-            const lit = i < dotReveal;
-            const highlight = i < Math.round(dotReveal * 0.34);
-            return (
-              <div
-                key={i}
-                style={{
-                  width: 18,
-                  height: 18,
-                  borderRadius: '50%',
-                  backgroundColor: lit
-                    ? highlight
-                      ? BRAND.amber
-                      : BRAND.sepiaLight
-                    : 'rgba(216, 197, 165, 0.2)',
-                }}
-              />
-            );
-          })}
-        </div>
+        {frame >= fCust && (
+          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
+            <div style={{...contrastBoxStyle('14px 20px'), display: 'grid', gridTemplateColumns: 'repeat(20, 22px)', gap: 7}}>
+              {Array.from({length: 300}, (_, i) => (
+                <div
+                  key={i}
+                  style={{width: 22, height: 22, borderRadius: '50%', backgroundColor: i < dots ? BRAND.amberLight : 'rgba(216,197,165,0.18)'}}
+                />
+              ))}
+            </div>
+            <Tag at={fCust + 6}>300 CUSTOMERS</Tag>
+          </div>
+        )}
       </SafeStage>
-    </ParallaxRig>
+    </AbsoluteFill>
   );
 };
 
-const TwoCardsScene: React.FC = () => {
+const CardRow: React.FC<{at: number; label: string; sub: string; accent?: string; children: React.ReactNode}> = ({
+  at,
+  label,
+  sub,
+  accent = BRAND.stampRed,
+  children,
+}) => {
   const frame = useCurrentFrame();
-  const topX = -80 * (1 - easeOutBack(clampedProgress(frame, 0, 12), 1.2));
-  const botX = 80 * (1 - easeOutBack(clampedProgress(frame, 18, 12), 1.2));
-  const badgeT = easeOutBack(clampedProgress(frame, 60, 12), 1.5);
-  const pulse = 1 + 0.015 * Math.sin(easeInOutCubic(clampedProgress(frame, 80, 90)) * Math.PI);
+  if (frame < at) return <div style={{width: 440, height: 340}} />;
+  const s = easeOutBack(clampedProgress(frame, at, 10), 1.4);
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 6,
+        transform: `translateX(${((1 - s) * -600).toFixed(1)}px)`,
+      }}
+    >
+      <div style={{display: 'flex', gap: 14, alignItems: 'baseline'}}>
+        <span style={{fontFamily: FONTS.display, fontWeight: 800, fontSize: 64, color: accent}}>{label}</span>
+        <span style={{fontFamily: FONTS.ui, fontWeight: 800, fontSize: 30, color: BRAND.dark}}>{sub}</span>
+      </div>
+      {children}
+    </div>
+  );
+};
 
+/** B05: two cards, same 8 washes; card B starts with 2 free stamps. */
+const TwoCardsScene: React.FC<SceneProps> = ({beatStart}) => {
+  const fA = cueFrame('cardA', beatStart);
+  const fB = cueFrame('cardB', beatStart);
+  const f2 = cueFrame('twoStamps', beatStart);
+  const f8 = cueFrame('same8', beatStart);
   return (
     <PaperGridBackdrop>
-      <SafeStage style={{gap: 12, justifyContent: 'flex-start', paddingTop: 8, paddingRight: 80}}>
-        {/* Explicit fixed-height wrapper avoids unscaled flex box overflow */}
-        <div style={{width: 450, height: 290, display: 'flex', justifyContent: 'center', alignItems: 'flex-start'}}>
-          <div style={{transform: `translateX(${topX.toFixed(1)}px) scale(0.60)`, transformOrigin: 'center top'}}>
-            <PaperStampCard
-              totalSlots={8}
-              initialStamped={0}
-              title="GROUP A"
-              subtitle="8 EMPTY SLOTS"
-              seed={22}
-            />
-          </div>
+      <SafeStage style={{gap: 40, paddingRight: 20}}>
+        <Headline at={0} size={84} color={BRAND.stampRed} rotate={-1}>
+          2 LOYALTY CARDS
+        </Headline>
+        <div style={{display: 'flex', gap: 24, alignItems: 'flex-start'}}>
+          <CardRow at={fA} label="A" sub="8 slots · 0 stamps">
+            <PaperCard width={440} hideFrom={8} />
+          </CardRow>
+          <CardRow at={fB} label="B" sub="10 slots · 2 libre" accent={BRAND.teal}>
+            <PaperCard width={440} stampAt={[f2, f2 + 5]} />
+          </CardRow>
         </div>
-
-        {/* Center reveal badge */}
-        <div
-          style={{
-            transform: `scale(${((0.5 + 0.5 * badgeT) * pulse).toFixed(4)})`,
-            opacity: badgeT,
-            backgroundColor: BRAND.dark,
-            color: BRAND.amber,
-            fontFamily: FONTS.display,
-            fontSize: 70,
-            fontWeight: 800,
-            padding: '8px 34px',
-            borderRadius: 22,
-            border: `4px solid ${BRAND.amber}`,
-            zIndex: 5,
-          }}
-        >
-          8 = 8
-        </div>
-
-        {/* Card B: 10 slots with 2 already stamped */}
-        <div style={{width: 450, height: 255, display: 'flex', justifyContent: 'center', alignItems: 'flex-start'}}>
-          <div style={{transform: `translateX(${botX.toFixed(1)}px) scale(0.60)`, transformOrigin: 'center top'}}>
-            <PaperStampCard
-              totalSlots={10}
-              initialStamped={2}
-              stampAtFrames={[]}
-              title="GROUP B"
-              subtitle="2 PRE-STAMPED"
-              seed={33}
-            />
-          </div>
-        </div>
+        <Tag at={f8} bg={BRAND.dark} color={BRAND.amber} size={52}>
+          PAREHO: 8 HUGAS PA
+        </Tag>
       </SafeStage>
     </PaperGridBackdrop>
   );
 };
 
-const BarCompareScene: React.FC = () => (
-  <PaperGridBackdrop>
-    <SafeStage style={{gap: 18, justifyContent: 'flex-start', paddingTop: 14, paddingRight: 100}}>
-      <CitationTag text="Nunes & Drèze, 2006" />
-      <BarCompare leftLabel="8 EMPTY" leftPct={19} rightLabel="10 (2 FREE)" rightPct={34} startFrame={12} durationFrames={30} />
-      <div style={{marginTop: -12}}>
-        <SlamIn startFrame={64} variant="keyword" color={BRAND.teal}>
-          <MarkerSweep startFrame={68} durationFrames={12} barColor={BRAND.amber} textColor={BRAND.dark}>
-            HALOS DOBLE!
-          </MarkerSweep>
-        </SlamIn>
-      </div>
-    </SafeStage>
-  </PaperGridBackdrop>
-);
-
-const EndowedProgressScene: React.FC<{lines: LineTiming[]}> = ({lines}) => {
-  const frame = useCurrentFrame();
-  // Progress starts at 20%, eases all the way to 100%
-  const runT = easeInOutCubic(clampedProgress(frame, 18, 86));
-  const pct = 20 + 80 * runT;
-  const trackWidth = 650;
-  const runnerX = (pct / 100) * (trackWidth - 130);
-
+/** B06: 19% vs 34%. */
+const BarScene: React.FC<SceneProps> = ({beatStart}) => {
+  const f19 = cueFrame('pct19', beatStart);
+  const fDoble = cueFrame('doble', beatStart);
   return (
-    <PaperGridBackdrop>
-      <SafeStage style={{gap: 20, justifyContent: 'center', paddingRight: 96}}>
-        <SlamIn startFrame={0} variant="keyword" color={BRAND.dark} strokeColor={BRAND.cream}>
-          <MarkerSweep startFrame={4} durationFrames={12} barColor={BRAND.amber} textColor={BRAND.dark}>
-            ENDOWED
-          </MarkerSweep>{' '}
-          PROGRESS
-        </SlamIn>
-
-        {/* Clean stacked runner lane directly atop the progress track */}
-        <div style={{position: 'relative', width: trackWidth, height: 250}}>
-          <div
-            style={{
-              position: 'absolute',
-              left: runnerX - 55,
-              bottom: -10 - Math.abs(Math.sin(frame * 0.38)) * 18,
-              transform: 'scale(0.55)',
-              transformOrigin: 'center bottom',
-            }}
-          >
-            <PuppetRig character="bea" name="BEA" lines={lines} expression="excited" />
-          </div>
+    <PaperGridBackdrop tint={BRAND.creamPaper}>
+      <SafeStage style={{gap: 30, paddingRight: 60}}>
+        <Tag at={0} bg={BRAND.dark} color={BRAND.cream}>
+          ILAN ANG NAKATAPOS?
+        </Tag>
+        <div style={{transform: 'scale(1.75)', margin: '150px 0'}}>
+          <BarCompare leftLabel="Card A" leftPct={19} rightLabel="Card B (2 libre)" rightPct={34} startFrame={f19} durationFrames={70} />
         </div>
+        <Headline at={fDoble} size={120} color={BRAND.stampRed} rotate={-4}>
+          HALOS DOBLE!
+        </Headline>
+      </SafeStage>
+    </PaperGridBackdrop>
+  );
+};
 
-        {/* Progress track */}
+/** B07: endowed progress. */
+const EndowedScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const fEnd = cueFrame('endowed', beatStart);
+  const fTap = cueFrame('tapusin', beatStart);
+  const fill = 0.2 + 0.7 * easeInOutCubic(clampedProgress(frame, fTap, 50));
+  return (
+    <AbsoluteFill style={{backgroundColor: BRAND.tealDark}}>
+      <Drift file="cutouts/fx/cloud_01.png" y={330} width={360} speed={0.6} startX={-120} opacity={0.35} />
+      <Drift file="cutouts/fx/cloud_03.png" y={760} width={240} speed={-0.5} startX={820} opacity={0.35} />
+      <SafeStage style={{gap: 34, paddingRight: 60}}>
+        <Headline at={0} size={96} color={BRAND.cream}>
+          PAG FEEL MO
+          <br />
+          NAGSIMULA KA NA...
+        </Headline>
         <div
           style={{
-            position: 'relative',
-            width: trackWidth,
-            height: 76,
-            backgroundColor: BRAND.surface,
+            width: 820,
+            height: 90,
             borderRadius: 999,
-            border: `5px solid ${BRAND.dark}`,
+            backgroundColor: 'rgba(0,0,0,0.35)',
+            border: `5px solid ${BRAND.cream}`,
             overflow: 'hidden',
           }}
         >
-          <div
-            style={{
-              height: '100%',
-              width: `${pct.toFixed(1)}%`,
-              backgroundColor: BRAND.teal,
-              borderRadius: 999,
-              borderRight: `6px solid ${BRAND.amber}`,
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontFamily: FONTS.display,
-              fontSize: 42,
-              fontWeight: 800,
-              color: BRAND.text,
-            }}
-          >
-            {Math.round(pct)}%
-          </div>
+          <div style={{width: `${(fill * 100).toFixed(1)}%`, height: '100%', backgroundColor: BRAND.amber}} />
         </div>
-
-        {/* Progress readout */}
-        <div style={{...TYPE.label, fontSize: 38, color: BRAND.tealDark}}>
-          {pct >= 99 ? 'DONE!' : '20% HEAD START'}
-        </div>
-      </SafeStage>
-    </PaperGridBackdrop>
-  );
-};
-
-const StreetRevealScene: React.FC = () => (
-  <ParallaxRig
-    backgroundColor={BRAND.tealDark}
-    layers={[
-      {src: 'plates/coffee_sky_color.png', z: 4.0, label: 'SUNLIT SKY (COLOR)', tint: '#0F4C5C', accent: BRAND.amber, transparent: false},
-      {src: 'plates/coffee_cart_mid.png', z: 1.6, label: "ATE JOY'S COFFEE CART", tint: 'rgba(15,118,110,0.45)', accent: BRAND.cream},
-      {src: 'plates/coffee_street_fg.png', z: 1.1, label: 'FG STREET CURB / CUPS', tint: 'rgba(11,19,21,0.35)', accent: BRAND.amber},
-    ]}
-    drifting={[
-      {src: 'cutouts/steam_01.png', label: 'STEAM 1', speedX: 1.2, y: 640, width: 220, height: 150, opacity: 0.5},
-      {src: 'cutouts/cloud_01.png', label: 'CLOUD 1', speedX: 0.65, y: 310, width: 320, height: 130, opacity: 0.55},
-    ]}
-    keyframes={[
-      {frame: 0, x: -30, y: 0, zoom: 1.0},
-      {frame: 90, x: 24, y: -16, zoom: 1.09},
-    ]}
-  >
-    <SafeStage>
-      <SlamIn startFrame={10} variant="keyword" color={BRAND.cream}>
-        KAPE CART NI ATE JOY
-      </SlamIn>
-    </SafeStage>
-  </ParallaxRig>
-);
-
-const ShopSkitScene: React.FC<{lines: LineTiming[]}> = ({lines}) => {
-  const frame = useCurrentFrame();
-  // MatchCut 1.5 s (45 frames) B-roll insert at ~39.5 s (local frame 165..210)
-  const showWashClip = frame >= 165 && frame < 210;
-
-  return (
-    <ParallaxRig
-      backgroundColor={BRAND.tealDark}
-      layers={[
-        {src: 'plates/coffee_sky_color.png', z: 4.0, label: 'COFFEE SKY', tint: '#123A42', accent: BRAND.amber, transparent: false},
-        {src: 'plates/coffee_cart_mid.png', z: 1.8, label: 'COFFEE CART', tint: 'rgba(15,118,110,0.42)', accent: BRAND.cream},
-      ]}
-      drifting={[
-        {src: 'cutouts/steam_01.png', label: 'STEAM', speedX: 0.9, y: 580, width: 210, height: 140, opacity: 0.45},
-      ]}
-      keyframes={[
-        {frame: 0, x: 0, y: 0, zoom: 1.0},
-        {frame: 180, x: 18, y: -10, zoom: 1.06},
-        {frame: 360, x: -12, y: -14, zoom: 1.03},
-      ]}
-    >
-      <SafeStage style={{justifyContent: 'space-between', paddingTop: 12}}>
-        {/* Top counter badge */}
-        <div
-          style={{
-            ...contrastBoxStyle('12px 26px'),
-            border: `3px solid ${frame > 240 ? BRAND.stampRed : BRAND.amber}`,
-          }}
-        >
-          <span
-            style={{
-              fontFamily: FONTS.display,
-              fontSize: 64,
-              fontWeight: 800,
-              color: frame > 240 ? BRAND.amber : BRAND.cream,
-              fontVariantNumeric: 'tabular-nums',
-            }}
-          >
-            {frame > 240 ? '9/10 → 0/10' : '9/10 STAMPS'}
-          </span>
-        </div>
-
-        {/* Two talking puppets positioned clear of right icon rail */}
-        <div
-          style={{
-            width: '100%',
-            display: 'flex',
-            justifyContent: 'space-around',
-            alignItems: 'flex-end',
-            paddingRight: 110, // stay clear of iconRail x=860
-          }}
-        >
-          <PuppetRig
-            character="bea"
-            name="BEA"
-            lines={lines}
-            expression={frame > 210 ? 'worried' : 'happy'}
-            scale={0.76}
-            emphasisFrames={[18, 250]}
-          />
-          <PuppetRig
-            character="joy"
-            name="ATE JOY"
-            lines={lines}
-            expression={frame > 180 ? 'shocked' : 'neutral'}
-            flipX
-            scale={0.76}
-            emphasisFrames={[180, 290]}
-          />
-        </div>
-      </SafeStage>
-
-      {showWashClip && (
-        <AbsoluteFill style={{backgroundColor: 'rgba(11,19,21,0.55)', alignItems: 'center', justifyContent: 'center', zIndex: 40}}>
-          <SafeClip
-            src="clips/wash.mp4"
-            label="CUP WASH · MATCH CUT"
-            style={{width: 720, height: 680, marginBottom: 320}}
-          />
-        </AbsoluteFill>
-      )}
-    </ParallaxRig>
-  );
-};
-
-const ThreeCardsScene: React.FC = () => {
-  const frame = useCurrentFrame();
-  // 5 s total (150 frames): 3 cards ~1.67 s (50 frames) each with whip-pan offset
-  const idx = frame < 50 ? 0 : frame < 100 ? 1 : 2;
-  const local = frame % 50;
-  const panT = easeOutBack(clampedProgress(local, 0, 8), 1.35);
-  const items = [
-    {word: 'NAWALA', sub: 'Naiwan sa ibang bag', color: BRAND.amber},
-    {word: 'NABASA', sub: 'Ulan o natapon kape', color: BRAND.tealLight},
-    {word: 'NAPEKE', sub: 'Pareho ang stamp ink', color: BRAND.cream},
-  ];
-  const cur = items[idx];
-  const tx = (1 - panT) * 380;
-
-  return (
-    <PaperGridBackdrop>
-      <SafeStage style={{gap: 24, paddingRight: 110}}>
-        <div
-          style={{
-            transform: `translateX(${tx.toFixed(1)}px) rotate(${idx % 2 === 0 ? -3 : 3}deg)`,
-            backgroundColor: BRAND.dark,
-            border: `6px solid ${cur.color}`,
-            borderRadius: 32,
-            padding: '48px 36px',
-            width: 600,
-            textAlign: 'center',
-            boxShadow: '0 22px 0 rgba(11, 19, 21, 0.25)',
-          }}
-        >
-          <StampIn startFrame={idx * 50 + 4} color={BRAND.stampRed} borderColor={BRAND.stampRed}>
-            {cur.word}
-          </StampIn>
-          <div style={{...TYPE.label, fontSize: 44, color: BRAND.text, marginTop: 28}}>
-            {cur.sub}
-          </div>
-        </div>
-      </SafeStage>
-    </PaperGridBackdrop>
-  );
-};
-
-const AppScreensScene: React.FC = () => {
-  const frame = useCurrentFrame();
-  // 13 s (390 frames) cycling 3 real screens
-  const stage = frame < 130 ? 0 : frame < 260 ? 1 : 2;
-  const screens = [
-    {src: 'ui/stamp_card.png', label: 'REAL UI:\nSTAMP CARD'},
-    {src: 'ui/welcome_stamp.png', label: 'REAL UI:\nWELCOME STAMP'},
-    {src: 'ui/push_9_of_10.png', label: 'PUSH:\n"+1 stamp, 9 of 10"'},
-  ];
-  const cur = screens[stage];
-  const screenZoom = 1 + 0.045 * easeInOutCubic(clampedProgress(frame % 130, 0, 125));
-
-  return (
-    <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
-      <SafeStage style={{justifyContent: 'flex-start', paddingTop: 6, gap: 14, paddingRight: 96}}>
-        <div style={{...TYPE.label, fontSize: 40, color: BRAND.amber, textAlign: 'center'}}>
-          {stage === 0 ? 'DIGITAL STAMP CARD' : stage === 1 ? '2 WELCOME STAMPS' : '+1 STAMP · 9 OF 10'}
-        </div>
-        <div style={{transform: `scale(${screenZoom.toFixed(4)})`}}>
-          <PhoneFrame
-            src={cur.src}
-            label={cur.label}
-            startFrame={stage * 130}
-            width={430}
-            height={630}
-            tap={{x: 0.5, y: 0.62, atFrame: stage * 130 + 36}}
-          />
-        </div>
+        {frame >= fEnd && (
+          <SlamIn startFrame={fEnd} variant="keyword" color={BRAND.cream}>
+            <MarkerSweep startFrame={fEnd + 3} durationFrames={10} barColor={BRAND.amber} textColor={BRAND.dark}>
+              ENDOWED PROGRESS
+            </MarkerSweep>
+          </SlamIn>
+        )}
       </SafeStage>
     </AbsoluteFill>
   );
 };
 
-const OwnerDashboardScene: React.FC = () => {
-  const frame = useCurrentFrame();
-  const stage = frame < 90 ? 0 : frame < 165 ? 1 : 2;
-  const screens = [
-    {src: 'ui/owner_dashboard.png', label: 'REAL UI:\nOWNER DASHBOARD', chip: 'DASHBOARD'},
-    {src: 'ui/members_almost.png', label: 'FILTER:\nALMOST (8–9/10)', chip: 'ALMOST'},
-    {src: 'ui/members_quiet.png', label: 'FILTER:\nQUIET (INACTIVE)', chip: 'QUIET'},
-  ];
-  const cur = screens[stage];
-  const localSpan = stage === 0 ? 90 : 75;
-  const localStart = stage === 0 ? 0 : stage === 1 ? 90 : 165;
-  const screenZoom = 1 + 0.04 * easeInOutCubic(clampedProgress(frame, localStart, localSpan));
-
-  return (
-    <AbsoluteFill style={{backgroundColor: BRAND.surface}}>
-      <SafeStage style={{justifyContent: 'flex-start', paddingTop: 6, gap: 16, paddingRight: 96}}>
-        <div style={{display: 'flex', gap: 14}}>
-          {['DASHBOARD', 'ALMOST', 'QUIET'].map((chip, i) => (
-            <div
-              key={chip}
-              style={{
-                fontFamily: FONTS.ui,
-                fontSize: 30,
-                fontWeight: 800,
-                padding: '8px 20px',
-                borderRadius: 999,
-                backgroundColor: i === stage ? BRAND.amber : BRAND.dark,
-                color: i === stage ? BRAND.dark : BRAND.textMuted,
-                border: `2px solid ${i === stage ? BRAND.amber : BRAND.teal}`,
-              }}
-            >
-              {chip}
-            </div>
-          ))}
-        </div>
-        <div style={{transform: `scale(${screenZoom.toFixed(4)})`}}>
-          <PhoneFrame
-            src={cur.src}
-            label={cur.label}
-            startFrame={0}
-            width={430}
-            height={610}
-            tap={{x: iToTapX(stage), y: 0.24, atFrame: stage === 0 ? 30 : stage === 1 ? 105 : 180}}
-          />
-        </div>
-      </SafeStage>
-    </AbsoluteFill>
-  );
-};
-
-const iToTapX = (stage: number) => (stage === 0 ? 0.5 : stage === 1 ? 0.35 : 0.7);
-
-const SkitCallbackScene: React.FC<{lines: LineTiming[]}> = ({lines}) => {
-  const frame = useCurrentFrame();
-  // 7 s (210 frames): callback skit + push + 1.5 s handoff clip
-  const showPush = frame >= 60 && frame < 145;
-  const showHandoff = frame >= 150 && frame < 195;
-
-  return (
-    <ParallaxRig
-      backgroundColor={BRAND.tealDark}
-      layers={[
-        {src: 'plates/coffee_sky_color.png', z: 4.0, label: 'COFFEE SKY', tint: '#0F4C5C', accent: BRAND.amber, transparent: false},
-        {src: 'plates/coffee_cart_mid.png', z: 1.6, label: 'COFFEE CART', tint: 'rgba(15,118,110,0.45)', accent: BRAND.cream},
-      ]}
-      keyframes={[
-        {frame: 0, x: 0, y: 0, zoom: 1.0},
-        {frame: 210, x: 16, y: -14, zoom: 1.07},
-      ]}
-    >
-      <SafeStage style={{justifyContent: 'space-between', paddingTop: 12}}>
-        <SlamIn startFrame={4} variant="keyword" color={BRAND.amber}>
-          10/10!
-        </SlamIn>
-
-        <div
-          style={{
-            width: '100%',
-            display: 'flex',
-            justifyContent: 'space-around',
-            alignItems: 'flex-end',
-            paddingRight: 110,
-          }}
-        >
-          <PuppetRig character="bea" name="BEA" lines={lines} expression="excited" scale={0.76} emphasisFrames={[10, 70]} />
-          <PuppetRig character="joy" name="ATE JOY" lines={lines} expression="happy" flipX scale={0.76} emphasisFrames={[16, 120]} />
-        </div>
-      </SafeStage>
-
-      {showPush && (
-        <div
-          style={{
-            position: 'absolute',
-            top: SAFE.top + 104,
-            left: SAFE.left + 12,
-            width: 680,
-            ...contrastBoxStyle('14px 22px'),
-            border: `4px solid ${BRAND.amber}`,
-            zIndex: 50,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 16,
-          }}
-        >
-          <span style={{fontSize: 48}}>☕</span>
-          <div>
-            <div style={{fontFamily: FONTS.ui, fontSize: 28, fontWeight: 800, color: BRAND.amber}}>
-              SMART APP PH
-            </div>
-            <div style={{fontFamily: FONTS.ui, fontSize: 38, fontWeight: 800, color: BRAND.text}}>
-              Your free Iced Latte is ready
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showHandoff && (
-        <AbsoluteFill style={{backgroundColor: 'rgba(11,19,21,0.5)', alignItems: 'center', justifyContent: 'center', zIndex: 60}}>
-          <SafeClip
-            src="clips/handoff.mp4"
-            label="ICED LATTE HANDOFF · 1.5s"
-            style={{width: 720, height: 640, marginBottom: 320}}
-          />
-        </AbsoluteFill>
-      )}
-    </ParallaxRig>
-  );
-};
-
-const CTAScene: React.FC = () => (
-  <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
-    <SafeStage style={{gap: 18, justifyContent: 'center', paddingRight: 100}}>
-      <div style={{width: 320, height: 90}}>
-        <SafeImage
-          src="cutouts/smartapp_logo.png"
-          label="SMART APP PH LOGO"
-          accent={BRAND.amber}
-          tint={BRAND.surface}
-          style={{width: '100%', height: '100%', borderRadius: 24}}
-        />
-      </div>
-      <CommentCTA startFrame={8} />
-      <CountUp to={14} suffix=" DAYS FREE" startFrame={30} durationFrames={20} fontSize={58} color={BRAND.tealLight} />
-    </SafeStage>
+/** Coffee street set: golden plate, the cart, clouds and steam. */
+const StreetSet: React.FC<{cartAt?: number; children?: React.ReactNode; dim?: number}> = ({cartAt = 0, children, dim = 0}) => (
+  <AbsoluteFill>
+    <Plate file="plates/street_golden.jpg" zoomTo={1.06} panY={-10} dim={dim} />
+    <Drift file="cutouts/fx/cloud_02.png" y={300} width={300} speed={0.35} startX={-80} opacity={0.85} />
+    <Drift file="cutouts/fx/cloud_04.png" y={420} width={170} speed={0.25} startX={640} opacity={0.85} />
+    <Cutout file="cutouts/coffee_cart.png" at={cartAt} width={720} x={200} y={560} from="right" float={0} />
+    <Drift file="cutouts/fx/steam_02.png" y={700} width={60} speed={0} startX={620} opacity={0.75} />
+    {children}
   </AbsoluteFill>
 );
 
+/** B08: we move to the street corner. */
+const StreetRevealScene: React.FC<SceneProps> = () => (
+  <StreetSet cartAt={6}>
+    <SafeStage style={{justifyContent: 'flex-start', paddingTop: 30, gap: 16}}>
+      <Headline at={4} size={110} color={BRAND.cream}>
+        SA KANTO
+      </Headline>
+      <Tag at={14} bg={BRAND.tealLight}>
+        TASA NI JOY · COFFEE CART
+      </Tag>
+    </SafeStage>
+  </StreetSet>
+);
+
+/** B09: the laundry skit. */
+const ShopSkitScene: React.FC<SceneProps> = ({beatStart, lines, durationFrames}) => {
+  const frame = useCurrentFrame();
+  const fWash = cueFrame('nilabhan', beatStart) - 6;
+  const fWashEnd = Math.min(durationFrames, fWash + 60);
+  const fZero = cueFrame('zero', beatStart);
+  const fBulsa = cueFrame('bulsa', beatStart);
+  return (
+    <AbsoluteFill>
+      <StreetSet dim={0.15}>
+        <Cutout file="cutouts/props/card_paper_soggy.png" at={fBulsa} width={300} x={70} y={430} rotate={-10} />
+        <Bust
+          who="bea"
+          lines={lines}
+          beatStart={beatStart}
+          x={40}
+          y={640}
+          width={440}
+          faces={[
+            {from: 0, face: 'face_laugh'},
+            {from: CUES.bulsa - 0.2, face: 'face_worried'},
+            {from: CUES.washEnd, face: 'face_tired'},
+          ]}
+        />
+        <Bust
+          who="joy"
+          lines={lines}
+          beatStart={beatStart}
+          x={420}
+          y={640}
+          width={420}
+          flip
+          enterAt={4}
+          faces={[
+            {from: 0, face: 'face_smile'},
+            {from: CUES.washEnd, face: 'face_laugh'},
+            {from: CUES.zero + 0.6, face: 'face_sympathetic'},
+          ]}
+        />
+        <SafeStage style={{justifyContent: 'flex-start', paddingTop: 0}}>
+          <Tag at={0}>9/10 NA SI BEA</Tag>
+        </SafeStage>
+        {frame >= fZero && (
+          <div style={{position: 'absolute', top: SAFE.top + 90, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+            <StampIn startFrame={fZero} color={BRAND.stampRed} borderColor={BRAND.stampRed}>
+              BALIK SA ZERO
+            </StampIn>
+          </div>
+        )}
+      </StreetSet>
+      <ClipInsert file="clips/wash.mp4" from={fWash} to={fWashEnd} label="NILABHAN NI MAMA" />
+    </AbsoluteFill>
+  );
+};
+
+/** B10: paper problems. */
+const PaperProblemsScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const words: {cue: CueName; text: string; bg: string}[] = [
+    {cue: 'nawawala', text: 'NAWAWALA', bg: BRAND.stampRed},
+    {cue: 'nababasa', text: 'NABABASA', bg: BRAND.teal},
+    {cue: 'napepeke', text: 'NAPEPEKE', bg: BRAND.stampRed},
+  ];
+  const shake = Math.sin(frame * 1.3) * 3;
+  return (
+    <PaperGridBackdrop tint={BRAND.creamPaper}>
+      <SafeStage style={{gap: 26, paddingRight: 60}}>
+        <div style={{transform: `rotate(${(-6 + shake).toFixed(2)}deg)`}}>
+          <PaperCard width={760} soggy stamped={4} />
+        </div>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+          {words.map((w) => (
+            <Tag key={w.text} at={cueFrame(w.cue, beatStart)} bg={w.bg} color={BRAND.cream} size={56}>
+              {w.text}
+            </Tag>
+          ))}
+        </div>
+      </SafeStage>
+    </PaperGridBackdrop>
+  );
+};
+
+/** B11: the card lives on the phone, welcome stamp, endowed progress built in. */
+const AppScreensScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const fWelcome = cueFrame('welcome', beatStart);
+  const fTrick = cueFrame('trick', beatStart);
+  const stamps = frame < fWelcome ? 0 : frame < fTrick ? 1 : 2;
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(170deg, ${BRAND.tealDark} 0%, ${BRAND.dark} 100%)`}}>
+      <Drift file="cutouts/fx/sparkle_03.png" y={420} width={90} speed={0.3} startX={90} />
+      <Drift file="cutouts/fx/sparkle_04.png" y={900} width={90} speed={-0.25} startX={780} />
+      <SafeStage style={{justifyContent: 'flex-start', paddingTop: 4, gap: 18, paddingRight: 60}}>
+        <Tag at={0}>SMART APP PH</Tag>
+        <PhoneFrame startFrame={0} width={570} height={720}>
+          <div style={{padding: 22, width: '100%', display: 'flex', flexDirection: 'column', gap: 18}}>
+            <AppStampCard stamps={stamps} total={10} shopName="Tasa ni Joy" rewardLabel="Free Iced Latte" />
+            {frame >= fWelcome && (
+              <div
+                style={{
+                  ...contrastBoxStyle('12px 16px'),
+                  border: `3px solid ${BRAND.amber}`,
+                  fontFamily: FONTS.ui,
+                  fontWeight: 800,
+                  fontSize: 28,
+                  color: BRAND.amber,
+                  textAlign: 'center',
+                }}
+              >
+                Welcome stamp! +1
+              </div>
+            )}
+          </div>
+        </PhoneFrame>
+        <Tag at={fTrick} bg={BRAND.cream}>
+          ENDOWED PROGRESS: BUILT-IN
+        </Tag>
+      </SafeStage>
+    </AbsoluteFill>
+  );
+};
+
+/** B12: push notification, 9 of 10. */
+const PushScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const fPush = cueFrame('push', beatStart);
+  const fIsa = cueFrame('isa', beatStart);
+  const drop = easeOutBack(clampedProgress(frame, fPush, 10), 1.4);
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(170deg, ${BRAND.surface} 0%, ${BRAND.dark} 100%)`}}>
+      <SafeStage style={{justifyContent: 'flex-start', paddingTop: 0, gap: 20, paddingRight: 40}}>
+        <div style={{height: 150, width: 800, position: 'relative'}}>
+          {frame >= fPush && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                ...contrastBoxStyle('18px 24px'),
+                border: `4px solid ${BRAND.amber}`,
+                transform: `translateY(${((1 - drop) * -260).toFixed(1)}px)`,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 18,
+              }}
+            >
+              <Img src={src('cutouts/props/cup_stamp_01.png')} style={{width: 90}} />
+              <div>
+                <div style={{fontFamily: FONTS.ui, fontSize: 28, fontWeight: 800, color: BRAND.amber}}>SMART APP PH · Tasa ni Joy</div>
+                <div style={{fontFamily: FONTS.ui, fontSize: 38, fontWeight: 800, color: BRAND.text}}>Order done · +1 stamp, 9 of 10</div>
+              </div>
+            </div>
+          )}
+        </div>
+        <PhoneFrame startFrame={0} width={520} height={560}>
+          <div style={{padding: 20, width: '100%'}}>
+            <AppStampCard stamps={frame < fPush ? 8 : 9} total={10} shopName="Tasa ni Joy" rewardLabel="Free Iced Latte" />
+          </div>
+        </PhoneFrame>
+        <Headline at={fIsa} size={110} color={BRAND.amber} rotate={-3}>
+          ISA NA LANG!
+        </Headline>
+      </SafeStage>
+    </AbsoluteFill>
+  );
+};
+
+/** B13: payoff, 10/10 and the free latte. */
+const CONFETTI = ['confetti_01', 'confetti_02', 'confetti_03', 'confetti_04', 'confetti_05', 'confetti_06'];
+const PayoffScene: React.FC<SceneProps> = ({beatStart, lines, durationFrames}) => {
+  const fTen = cueFrame('ten', beatStart);
+  const fHand = cueFrame('handoff', beatStart);
+  const fHandEnd = Math.min(durationFrames, cueFrame('handoffEnd', beatStart));
+  return (
+    <AbsoluteFill>
+      <StreetSet>
+        <Bust who="bea" lines={lines} beatStart={beatStart} x={40} y={640} width={440} faces={[{from: 0, face: 'face_laugh'}]} />
+        <Bust who="joy" lines={lines} beatStart={beatStart} x={420} y={640} width={420} flip faces={[{from: 0, face: 'face_laugh'}]} />
+        {CONFETTI.map((c, i) => (
+          <Cutout
+            key={c}
+            file={`cutouts/fx/${c}.png`}
+            at={fTen + i * 2}
+            width={90 + (i % 3) * 20}
+            x={80 + i * 130}
+            y={450 + (i % 2) * 110}
+            from="drop"
+            rotate={i * 23}
+          />
+        ))}
+        <SafeStage style={{justifyContent: 'flex-start', paddingTop: 20}}>
+          <Headline at={fTen} size={150} color={BRAND.amber}>
+            10/10!
+          </Headline>
+        </SafeStage>
+      </StreetSet>
+      <ClipInsert file="clips/handoff.mp4" from={fHand} to={fHandEnd} label="LIBRENG ICED LATTE" />
+    </AbsoluteFill>
+  );
+};
+
+/** B14: owner view: who is almost there and who went quiet. */
+const MEMBERS = [
+  {name: 'Bea', stamps: 9, group: 'almost'},
+  {name: 'Marco', stamps: 8, group: 'almost'},
+  {name: 'Liza', stamps: 9, group: 'almost'},
+  {name: 'Paolo', stamps: 3, group: 'quiet'},
+  {name: 'Jen', stamps: 5, group: 'quiet'},
+];
+const OwnerScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const fAlmost = cueFrame('almost', beatStart);
+  const fQuiet = cueFrame('quiet', beatStart);
+  const tab = frame < fQuiet ? 'almost' : 'quiet';
+  const shown = frame >= fAlmost;
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(170deg, ${BRAND.tealDark} 0%, ${BRAND.dark} 100%)`}}>
+      <Cutout file="cutouts/joy/face_smile.png" at={2} width={220} x={700} y={330} rotate={5} />
+      <SafeStage style={{justifyContent: 'flex-start', paddingTop: 10, gap: 18, paddingRight: 60}}>
+        <Tag at={0} bg={BRAND.tealLight}>
+          VIEW NI ATE JOY: MEMBERS
+        </Tag>
+        <PhoneFrame startFrame={0} width={570} height={760}>
+          <div style={{padding: 24, width: '100%', display: 'flex', flexDirection: 'column', gap: 16}}>
+            <div style={{display: 'flex', gap: 10}}>
+              {(['almost', 'quiet'] as const).map((k) => (
+                <div
+                  key={k}
+                  style={{
+                    fontFamily: FONTS.ui,
+                    fontWeight: 800,
+                    fontSize: 26,
+                    padding: '8px 18px',
+                    borderRadius: 999,
+                    backgroundColor: tab === k && shown ? BRAND.amber : BRAND.surfaceAlt,
+                    color: tab === k && shown ? BRAND.dark : BRAND.textMuted,
+                  }}
+                >
+                  {k === 'almost' ? 'Almost' : 'Quiet'}
+                </div>
+              ))}
+            </div>
+            {MEMBERS.filter((m) => m.group === tab).map((m, i) => (
+              <div
+                key={m.name}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  backgroundColor: BRAND.surfaceAlt,
+                  borderRadius: 18,
+                  padding: '14px 18px',
+                  opacity: clampedProgress(frame, (tab === 'almost' ? 4 : fQuiet) + i * 4, 6),
+                }}
+              >
+                <span style={{fontFamily: FONTS.ui, fontWeight: 800, fontSize: 30, color: BRAND.text}}>{m.name}</span>
+                <span style={{fontFamily: FONTS.ui, fontWeight: 800, fontSize: 24, color: tab === 'almost' ? BRAND.amber : BRAND.textMuted}}>
+                  {tab === 'almost' ? `${m.stamps}/10` : 'No order in 30 days'}
+                </span>
+              </div>
+            ))}
+          </div>
+        </PhoneFrame>
+      </SafeStage>
+    </AbsoluteFill>
+  );
+};
+
+/** B15: call to action. */
+const CTAScene: React.FC<SceneProps> = ({beatStart}) => {
+  const frame = useCurrentFrame();
+  const fComment = cueFrame('comment', beatStart);
+  const f14 = cueFrame('days14', beatStart);
+  return (
+    <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
+      <Drift file="cutouts/fx/sparkle_01.png" y={1020} width={100} speed={0.3} startX={90} />
+      <Drift file="cutouts/fx/sparkle_02.png" y={1000} width={110} speed={-0.2} startX={700} />
+      <SafeStage style={{gap: 18, paddingRight: 90, justifyContent: 'flex-start', paddingTop: 20}}>
+        <Headline at={0} size={92} color={BRAND.cream}>
+          GUSTO MO NITO
+          <br />
+          SA TINDAHAN MO?
+        </Headline>
+        <div style={{transform: 'scale(1.15)', margin: '20px 0'}}>
+          <CommentCTA startFrame={Math.max(0, fComment - 4)} />
+        </div>
+        <Headline at={f14} size={84} color={BRAND.tealLight}>
+          14 DAYS FREE
+        </Headline>
+      </SafeStage>
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------- composition */
+
 const renderBeat = (beat: BeatTiming, durationFrames: number, lines: LineTiming[]) => {
+  const p: SceneProps = {beatStart: beat.start, durationFrames, lines};
   switch (beat.scene) {
     case 'hook':
-      return <HookSlapScene durationFrames={durationFrames} />;
+      return <HookScene {...p} />;
     case 'psychology':
-      return <PsychologyScene />;
+      return <PsychologyScene {...p} />;
     case 'teaser':
-      return <TeaserScene />;
+      return <TeaserScene {...p} />;
     case 'carwash_study':
-      return <CarwashStudyScene />;
+      return <CarwashScene {...p} />;
     case 'two_cards':
-      return <TwoCardsScene />;
+      return <TwoCardsScene {...p} />;
     case 'bar_compare':
-      return <BarCompareScene />;
+      return <BarScene {...p} />;
     case 'endowed_progress':
-      return <EndowedProgressScene lines={lines} />;
+      return <EndowedScene {...p} />;
     case 'street_reveal':
-      return <StreetRevealScene />;
+      return <StreetRevealScene {...p} />;
     case 'shop_skit':
-      return <ShopSkitScene lines={lines} />;
-    case 'three_cards':
-      return <ThreeCardsScene />;
+      return <ShopSkitScene {...p} />;
+    case 'paper_problems':
+      return <PaperProblemsScene {...p} />;
     case 'app_screens':
-      return <AppScreensScene />;
+      return <AppScreensScene {...p} />;
+    case 'push_notice':
+      return <PushScene {...p} />;
+    case 'skit_payoff':
+      return <PayoffScene {...p} />;
     case 'owner_dashboard':
-      return <OwnerDashboardScene />;
-    case 'skit_callback':
-      return <SkitCallbackScene lines={lines} />;
+      return <OwnerScene {...p} />;
     case 'cta':
-      return <CTAScene />;
+      return <CTAScene {...p} />;
     case 'loop_end':
-      return <HookSlapScene isLoopEnd durationFrames={durationFrames} />;
+      return <HookScene {...p} loopEnd />;
     default:
       return (
         <PaperGridBackdrop>
@@ -762,32 +1002,22 @@ const renderBeat = (beat: BeatTiming, durationFrames: number, lines: LineTiming[
   }
 };
 
-export const calculateStampStoryMetadata = async ({
-  props,
-}: {
-  props: StampStoryProps;
-}) => {
+export const calculateStampStoryMetadata = async ({props}: {props: StampStoryProps}) => {
   const fps = props.timings?.fps || VIDEO.fps;
   const beats = props.timings?.beats ?? [];
   const totalSec = beats.length > 0 ? Math.max(...beats.map((b) => b.end)) : 0;
   const computed = totalSec > 0 ? Math.round(totalSec * fps) : VIDEO.fallbackDurationFrames;
   const durationInFrames = Math.min(VIDEO.maxDurationFrames, Math.max(1, computed));
-  return {
-    fps,
-    durationInFrames,
-    width: VIDEO.width,
-    height: VIDEO.height,
-  };
+  return {fps, durationInFrames, width: VIDEO.width, height: VIDEO.height};
 };
 
 export const StampStory: React.FC<StampStoryProps> = ({showSafeZone, profile, timings}) => {
   const {fps} = useVideoConfig();
-
   return (
     <AbsoluteFill style={{backgroundColor: BRAND.dark}}>
       {timings.beats.map((beat) => {
         const from = Math.round(beat.start * fps);
-        const durationInFrames = Math.max(1, Math.round((beat.end - beat.start) * fps));
+        const durationInFrames = Math.max(1, Math.round(beat.end * fps) - from);
         return (
           <Sequence key={beat.id} from={from} durationInFrames={durationInFrames} name={`${beat.id} ${beat.scene}`}>
             <TransitionEnvelope type={beat.transitionIn} beatStartFrame={0}>
@@ -796,16 +1026,9 @@ export const StampStory: React.FC<StampStoryProps> = ({showSafeZone, profile, ti
           </Sequence>
         );
       })}
-
-      {/* Word-level Taglish captions anchored at y = 1248 */}
       <CaptionTrack lines={timings.lines} />
-
-      {/* Audio: VO (1.0), ducked music (0.12/0.30, 6-frame ramps), per-beat SFX */}
       <SfxTrack timings={timings} />
-
-      {/* Studio-only Safe Zone guide — strictly suppressed in final renders */}
       <SafeZoneOverlay showSafeZone={showSafeZone} profile={profile} />
     </AbsoluteFill>
   );
 };
-

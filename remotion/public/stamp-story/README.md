@@ -42,3 +42,12 @@ Every missing file automatically renders as a labelled brand-colored placeholder
 ### `sfx/` *(generated with `python3 tools/sfx/make_sfx.py --out-dir remotion/public/stamp-story/sfx`)*
 - `stamp.wav`, `whoosh.wav`, `tick.wav`, `count.wav`, `ding.wav`, `tear.wav`, `pop.wav`, `typing.wav`, `zoom.wav`
 
+
+## Filled in Dec 22 (cloud build)
+- Cutouts come from Gemini sheets on flat #00FF00 (magenta for effects), keyed with `tools/assets/key_and_check.py` and split with `tools/assets/slice_sheet.py`. All 57 pass `check_alpha.py`.
+- `cutouts/bea/` and `cutouts/joy/`: `pose_*` (4 turnaround poses), `face_*` (6 expressions), `head_mouth_*` (5 lip shapes: closed, A, E, O, MB). The scene swaps whole heads for lip sync instead of layered puppet parts.
+- `cutouts/props/`: clean and soggy Tasa ni Joy paper cards (10 circles), rubber stamp, 3 red cup stamp marks.
+- `cutouts/fx/`: steam_01-05, cloud_01-04, confetti_01-06, sparkle_01-04 (reusable).
+- `plates/street_golden.jpg`, `plates/carwash_sepia.jpg`.
+- `clips/wash.mp4`, `clips/handoff.mp4` and `audio/vo.wav` are git-ignored; originals are in Drive "04 Stamp Story" (voices: Gemini TTS Sadaltager narrator, Laomedeia Bea, Sulafat Ate Joy).
+- Fonts load from `remotion/public/fonts` (OFL) so renders don't need network access.

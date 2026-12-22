@@ -1,1089 +1,1638 @@
 {
-  "fps": 30,
-  "audio": {
-    "vo": null,
-    "music": null
+ "fps": 30,
+ "audio": {
+  "vo": "vo.wav",
+  "music": null
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "narrator",
+   "text": "Dalawang libreng stamp agad?",
+   "start": 0.15,
+   "end": 1.458,
+   "words": [
+    {
+     "w": "Dalawang",
+     "start": 0.15,
+     "end": 0.524
+    },
+    {
+     "w": "libreng",
+     "start": 0.524,
+     "end": 0.842
+    },
+    {
+     "w": "stamp",
+     "start": 0.842,
+     "end": 1.122
+    },
+    {
+     "w": "agad?",
+     "start": 1.122,
+     "end": 1.458
+    }
+   ]
   },
-  "lines": [
+  {
+   "id": "L02",
+   "speaker": "narrator",
+   "text": "Hindi 'yan bait. Psychology 'yan, at gumagana.",
+   "start": 1.681,
+   "end": 4.99,
+   "words": [
     {
-      "id": "L01",
-      "speaker": "narrator",
-      "text": "Dalawang libreng stamp, agad?",
-      "start": 0.2,
-      "end": 2.0,
-      "words": [
-        {
-          "w": "Dalawang",
-          "start": 0.2,
-          "end": 0.8
-        },
-        {
-          "w": "libreng",
-          "start": 0.8,
-          "end": 1.33
-        },
-        {
-          "w": "stamp,",
-          "start": 1.33,
-          "end": 1.71
-        },
-        {
-          "w": "agad?",
-          "start": 1.71,
-          "end": 2.0
-        }
-      ]
+     "w": "Hindi",
+     "start": 1.681,
+     "end": 1.849
     },
     {
-      "id": "L02",
-      "speaker": "narrator",
-      "text": "Hindi lugi. Psychology 'yan.",
-      "start": 2.3,
-      "end": 3.9,
-      "words": [
-        {
-          "w": "Hindi",
-          "start": 2.3,
-          "end": 2.66
-        },
-        {
-          "w": "lugi.",
-          "start": 2.66,
-          "end": 2.95
-        },
-        {
-          "w": "Psychology",
-          "start": 2.95,
-          "end": 3.68
-        },
-        {
-          "w": "'yan.",
-          "start": 3.68,
-          "end": 3.9
-        }
-      ]
+     "w": "'yan",
+     "start": 1.849,
+     "end": 2.018
     },
     {
-      "id": "L03",
-      "speaker": "narrator",
-      "text": "Ganito rin sa digital loyalty card.",
-      "start": 4.1,
-      "end": 6.7,
-      "words": [
-        {
-          "w": "Ganito",
-          "start": 4.1,
-          "end": 4.64
-        },
-        {
-          "w": "rin",
-          "start": 4.64,
-          "end": 4.91
-        },
-        {
-          "w": "sa",
-          "start": 4.91,
-          "end": 5.09
-        },
-        {
-          "w": "digital",
-          "start": 5.09,
-          "end": 5.72
-        },
-        {
-          "w": "loyalty",
-          "start": 5.72,
-          "end": 6.35
-        },
-        {
-          "w": "card.",
-          "start": 6.35,
-          "end": 6.7
-        }
-      ]
+     "w": "bait.",
+     "start": 2.018,
+     "end": 2.205
     },
     {
-      "id": "L04",
-      "speaker": "narrator",
-      "text": "Noong 2006, sinubukan ng researchers sa car wash.",
-      "start": 7.3,
-      "end": 13.4,
-      "words": [
-        {
-          "w": "Noong",
-          "start": 7.3,
-          "end": 8.06
-        },
-        {
-          "w": "2006,",
-          "start": 8.06,
-          "end": 8.67
-        },
-        {
-          "w": "sinubukan",
-          "start": 8.67,
-          "end": 10.04
-        },
-        {
-          "w": "ng",
-          "start": 10.04,
-          "end": 10.34
-        },
-        {
-          "w": "researchers",
-          "start": 10.34,
-          "end": 12.02
-        },
-        {
-          "w": "sa",
-          "start": 12.02,
-          "end": 12.32
-        },
-        {
-          "w": "car",
-          "start": 12.32,
-          "end": 12.78
-        },
-        {
-          "w": "wash.",
-          "start": 12.78,
-          "end": 13.4
-        }
-      ]
+     "w": "Psychology",
+     "start": 2.56,
+     "end": 3.102
     },
     {
-      "id": "L05",
-      "speaker": "narrator",
-      "text": "Parehong walo ang kailangan. Pero may dalawang stamp na.",
-      "start": 14.3,
-      "end": 19.6,
-      "words": [
-        {
-          "w": "Parehong",
-          "start": 14.3,
-          "end": 15.22
-        },
-        {
-          "w": "walo",
-          "start": 15.22,
-          "end": 15.68
-        },
-        {
-          "w": "ang",
-          "start": 15.68,
-          "end": 16.03
-        },
-        {
-          "w": "kailangan.",
-          "start": 16.03,
-          "end": 17.07
-        },
-        {
-          "w": "Pero",
-          "start": 17.07,
-          "end": 17.53
-        },
-        {
-          "w": "may",
-          "start": 17.53,
-          "end": 17.88
-        },
-        {
-          "w": "dalawang",
-          "start": 17.88,
-          "end": 18.8
-        },
-        {
-          "w": "stamp",
-          "start": 18.8,
-          "end": 19.38
-        },
-        {
-          "w": "na.",
-          "start": 19.38,
-          "end": 19.6
-        }
-      ]
+     "w": "'yan,",
+     "start": 3.102,
+     "end": 3.588
     },
     {
-      "id": "L06",
-      "speaker": "narrator",
-      "text": "Nineteen percent vs thirty-four percent. Halos doble!",
-      "start": 20.3,
-      "end": 25.5,
-      "words": [
-        {
-          "w": "Nineteen",
-          "start": 20.3,
-          "end": 21.22
-        },
-        {
-          "w": "percent",
-          "start": 21.22,
-          "end": 22.03
-        },
-        {
-          "w": "vs",
-          "start": 22.03,
-          "end": 22.26
-        },
-        {
-          "w": "thirty-four",
-          "start": 22.26,
-          "end": 23.53
-        },
-        {
-          "w": "percent.",
-          "start": 23.53,
-          "end": 24.34
-        },
-        {
-          "w": "Halos",
-          "start": 24.34,
-          "end": 24.92
-        },
-        {
-          "w": "doble!",
-          "start": 24.92,
-          "end": 25.5
-        }
-      ]
+     "w": "at",
+     "start": 3.793,
+     "end": 4.148
     },
     {
-      "id": "L07",
-      "speaker": "narrator",
-      "text": "Ang tawag dito: Endowed Progress.",
-      "start": 26.3,
-      "end": 30.4,
-      "words": [
-        {
-          "w": "Ang",
-          "start": 26.3,
-          "end": 26.74
-        },
-        {
-          "w": "tawag",
-          "start": 26.74,
-          "end": 27.47
-        },
-        {
-          "w": "dito:",
-          "start": 27.47,
-          "end": 28.2
-        },
-        {
-          "w": "Endowed",
-          "start": 28.2,
-          "end": 29.22
-        },
-        {
-          "w": "Progress.",
-          "start": 29.22,
-          "end": 30.4
-        }
-      ]
-    },
-    {
-      "id": "L08",
-      "speaker": "narrator",
-      "text": "Lipat tayo sa kape cart ni Ate Joy.",
-      "start": 31.4,
-      "end": 33.8,
-      "words": [
-        {
-          "w": "Lipat",
-          "start": 31.4,
-          "end": 31.84
-        },
-        {
-          "w": "tayo",
-          "start": 31.84,
-          "end": 32.2
-        },
-        {
-          "w": "sa",
-          "start": 32.2,
-          "end": 32.38
-        },
-        {
-          "w": "kape",
-          "start": 32.38,
-          "end": 32.74
-        },
-        {
-          "w": "cart",
-          "start": 32.74,
-          "end": 33.1
-        },
-        {
-          "w": "ni",
-          "start": 33.1,
-          "end": 33.28
-        },
-        {
-          "w": "Ate",
-          "start": 33.28,
-          "end": 33.55
-        },
-        {
-          "w": "Joy.",
-          "start": 33.55,
-          "end": 33.8
-        }
-      ]
-    },
-    {
-      "id": "L09",
-      "speaker": "bea",
-      "text": "Ate Joy, naka-siyam na ako! Asan card ko?",
-      "start": 34.4,
-      "end": 39.2,
-      "words": [
-        {
-          "w": "Ate",
-          "start": 34.4,
-          "end": 34.86
-        },
-        {
-          "w": "Joy,",
-          "start": 34.86,
-          "end": 35.32
-        },
-        {
-          "w": "naka-siyam",
-          "start": 35.32,
-          "end": 36.87
-        },
-        {
-          "w": "na",
-          "start": 36.87,
-          "end": 37.18
-        },
-        {
-          "w": "ako!",
-          "start": 37.18,
-          "end": 37.64
-        },
-        {
-          "w": "Asan",
-          "start": 37.64,
-          "end": 38.26
-        },
-        {
-          "w": "card",
-          "start": 38.26,
-          "end": 38.88
-        },
-        {
-          "w": "ko?",
-          "start": 38.88,
-          "end": 39.2
-        }
-      ]
-    },
-    {
-      "id": "L10",
-      "speaker": "joy",
-      "text": "Hala Bea, wala sa bag? Balik sa zero?",
-      "start": 39.6,
-      "end": 45.2,
-      "words": [
-        {
-          "w": "Hala",
-          "start": 39.6,
-          "end": 40.43
-        },
-        {
-          "w": "Bea,",
-          "start": 40.43,
-          "end": 41.05
-        },
-        {
-          "w": "wala",
-          "start": 41.05,
-          "end": 41.88
-        },
-        {
-          "w": "sa",
-          "start": 41.88,
-          "end": 42.29
-        },
-        {
-          "w": "bag?",
-          "start": 42.29,
-          "end": 42.91
-        },
-        {
-          "w": "Balik",
-          "start": 42.91,
-          "end": 43.95
-        },
-        {
-          "w": "sa",
-          "start": 43.95,
-          "end": 44.36
-        },
-        {
-          "w": "zero?",
-          "start": 44.36,
-          "end": 45.2
-        }
-      ]
-    },
-    {
-      "id": "L11",
-      "speaker": "narrator",
-      "text": "Paper cards? Nawala. Nabasa. Napeke.",
-      "start": 46.2,
-      "end": 50.6,
-      "words": [
-        {
-          "w": "Paper",
-          "start": 46.2,
-          "end": 46.99
-        },
-        {
-          "w": "cards?",
-          "start": 46.99,
-          "end": 47.78
-        },
-        {
-          "w": "Nawala.",
-          "start": 47.78,
-          "end": 48.72
-        },
-        {
-          "w": "Nabasa.",
-          "start": 48.72,
-          "end": 49.66
-        },
-        {
-          "w": "Napeke.",
-          "start": 49.66,
-          "end": 50.6
-        }
-      ]
-    },
-    {
-      "id": "L12",
-      "speaker": "narrator",
-      "text": "Sa Smart App PH, welcome stamp agad sa phone.",
-      "start": 51.4,
-      "end": 57.5,
-      "words": [
-        {
-          "w": "Sa",
-          "start": 51.4,
-          "end": 51.75
-        },
-        {
-          "w": "Smart",
-          "start": 51.75,
-          "end": 52.62
-        },
-        {
-          "w": "App",
-          "start": 52.62,
-          "end": 53.14
-        },
-        {
-          "w": "PH,",
-          "start": 53.14,
-          "end": 53.49
-        },
-        {
-          "w": "welcome",
-          "start": 53.49,
-          "end": 54.71
-        },
-        {
-          "w": "stamp",
-          "start": 54.71,
-          "end": 55.58
-        },
-        {
-          "w": "agad",
-          "start": 55.58,
-          "end": 56.28
-        },
-        {
-          "w": "sa",
-          "start": 56.28,
-          "end": 56.63
-        },
-        {
-          "w": "phone.",
-          "start": 56.63,
-          "end": 57.5
-        }
-      ]
-    },
-    {
-      "id": "L13",
-      "speaker": "narrator",
-      "text": "Tapos may push: plus one stamp, nine of ten.",
-      "start": 57.9,
-      "end": 63.6,
-      "words": [
-        {
-          "w": "Tapos",
-          "start": 57.9,
-          "end": 58.74
-        },
-        {
-          "w": "may",
-          "start": 58.74,
-          "end": 59.24
-        },
-        {
-          "w": "push:",
-          "start": 59.24,
-          "end": 60.08
-        },
-        {
-          "w": "plus",
-          "start": 60.08,
-          "end": 60.75
-        },
-        {
-          "w": "one",
-          "start": 60.75,
-          "end": 61.25
-        },
-        {
-          "w": "stamp,",
-          "start": 61.25,
-          "end": 62.09
-        },
-        {
-          "w": "nine",
-          "start": 62.09,
-          "end": 62.76
-        },
-        {
-          "w": "of",
-          "start": 62.76,
-          "end": 63.1
-        },
-        {
-          "w": "ten.",
-          "start": 63.1,
-          "end": 63.6
-        }
-      ]
-    },
-    {
-      "id": "L14",
-      "speaker": "narrator",
-      "text": "Kita ni Ate Joy sino ang Almost at Quiet.",
-      "start": 64.4,
-      "end": 71.4,
-      "words": [
-        {
-          "w": "Kita",
-          "start": 64.4,
-          "end": 65.28
-        },
-        {
-          "w": "ni",
-          "start": 65.28,
-          "end": 65.72
-        },
-        {
-          "w": "Ate",
-          "start": 65.72,
-          "end": 66.38
-        },
-        {
-          "w": "Joy",
-          "start": 66.38,
-          "end": 67.04
-        },
-        {
-          "w": "sino",
-          "start": 67.04,
-          "end": 67.92
-        },
-        {
-          "w": "ang",
-          "start": 67.92,
-          "end": 68.58
-        },
-        {
-          "w": "Almost",
-          "start": 68.58,
-          "end": 69.89
-        },
-        {
-          "w": "at",
-          "start": 69.89,
-          "end": 70.33
-        },
-        {
-          "w": "Quiet.",
-          "start": 70.33,
-          "end": 71.4
-        }
-      ]
-    },
-    {
-      "id": "L15",
-      "speaker": "joy",
-      "text": "Ten of ten na, Bea! Libre ang Iced Latte mo.",
-      "start": 72.4,
-      "end": 76.2,
-      "words": [
-        {
-          "w": "Ten",
-          "start": 72.4,
-          "end": 72.76
-        },
-        {
-          "w": "of",
-          "start": 72.76,
-          "end": 73.0
-        },
-        {
-          "w": "ten",
-          "start": 73.0,
-          "end": 73.36
-        },
-        {
-          "w": "na,",
-          "start": 73.36,
-          "end": 73.6
-        },
-        {
-          "w": "Bea!",
-          "start": 73.6,
-          "end": 73.96
-        },
-        {
-          "w": "Libre",
-          "start": 73.96,
-          "end": 74.55
-        },
-        {
-          "w": "ang",
-          "start": 74.55,
-          "end": 74.91
-        },
-        {
-          "w": "Iced",
-          "start": 74.91,
-          "end": 75.38
-        },
-        {
-          "w": "Latte",
-          "start": 75.38,
-          "end": 75.97
-        },
-        {
-          "w": "mo.",
-          "start": 75.97,
-          "end": 76.2
-        }
-      ]
-    },
-    {
-      "id": "L16",
-      "speaker": "bea",
-      "text": "Yey! Salamat Ate Joy, babalik ako!",
-      "start": 76.4,
-      "end": 78.8,
-      "words": [
-        {
-          "w": "Yey!",
-          "start": 76.4,
-          "end": 76.68
-        },
-        {
-          "w": "Salamat",
-          "start": 76.68,
-          "end": 77.33
-        },
-        {
-          "w": "Ate",
-          "start": 77.33,
-          "end": 77.61
-        },
-        {
-          "w": "Joy,",
-          "start": 77.61,
-          "end": 77.89
-        },
-        {
-          "w": "babalik",
-          "start": 77.89,
-          "end": 78.54
-        },
-        {
-          "w": "ako!",
-          "start": 78.54,
-          "end": 78.8
-        }
-      ]
-    },
-    {
-      "id": "L17",
-      "speaker": "narrator",
-      "text": "Comment SMART APP, i-DM namin ang link.",
-      "start": 79.4,
-      "end": 88.2,
-      "words": [
-        {
-          "w": "Comment",
-          "start": 79.4,
-          "end": 81.39
-        },
-        {
-          "w": "SMART",
-          "start": 81.39,
-          "end": 82.81
-        },
-        {
-          "w": "APP,",
-          "start": 82.81,
-          "end": 83.66
-        },
-        {
-          "w": "i-DM",
-          "start": 83.66,
-          "end": 84.8
-        },
-        {
-          "w": "namin",
-          "start": 84.8,
-          "end": 86.22
-        },
-        {
-          "w": "ang",
-          "start": 86.22,
-          "end": 87.07
-        },
-        {
-          "w": "link.",
-          "start": 87.07,
-          "end": 88.2
-        }
-      ]
-    },
-    {
-      "id": "L18",
-      "speaker": "narrator",
-      "text": "Kaya start na sa dalawang libreng stamp.",
-      "start": 89.2,
-      "end": 92.6,
-      "words": [
-        {
-          "w": "Kaya",
-          "start": 89.2,
-          "end": 89.61
-        },
-        {
-          "w": "start",
-          "start": 89.61,
-          "end": 90.13
-        },
-        {
-          "w": "na",
-          "start": 90.13,
-          "end": 90.34
-        },
-        {
-          "w": "sa",
-          "start": 90.34,
-          "end": 90.55
-        },
-        {
-          "w": "dalawang",
-          "start": 90.55,
-          "end": 91.37
-        },
-        {
-          "w": "libreng",
-          "start": 91.37,
-          "end": 92.09
-        },
-        {
-          "w": "stamp.",
-          "start": 92.09,
-          "end": 92.6
-        }
-      ]
+     "w": "gumagana.",
+     "start": 4.148,
+     "end": 4.99
     }
-  ],
-  "beats": [
+   ]
+  },
+  {
+   "id": "L03",
+   "speaker": "narrator",
+   "text": "Sa dulo, ipapakita ko kung paano 'to gamitin sa tindahan mo.",
+   "start": 5.34,
+   "end": 7.808,
+   "words": [
     {
-      "id": "B01",
-      "start": 0.0,
-      "end": 2.2,
-      "scene": "hook",
-      "transitionIn": "hardCut",
-      "sfx": [
-        {
-          "name": "stamp",
-          "at": 0.35
-        },
-        {
-          "name": "stamp",
-          "at": 0.85
-        }
-      ]
+     "w": "Sa",
+     "start": 5.34,
+     "end": 5.546
     },
     {
-      "id": "B02",
-      "start": 2.2,
-      "end": 4.0,
-      "scene": "psychology",
-      "transitionIn": "punchZoom",
-      "sfx": [
-        {
-          "name": "whoosh",
-          "at": 2.2
-        }
-      ]
+     "w": "dulo,",
+     "start": 5.546,
+     "end": 5.752
     },
     {
-      "id": "B03",
-      "start": 4.0,
-      "end": 7.0,
-      "scene": "teaser",
-      "transitionIn": "rewindWipe",
-      "sfx": [
-        {
-          "name": "tick",
-          "at": 4.6
-        }
-      ]
+     "w": "ipapakita",
+     "start": 5.752,
+     "end": 6.256
     },
     {
-      "id": "B04",
-      "start": 7.0,
-      "end": 14.0,
-      "scene": "carwash_study",
-      "transitionIn": "flashFrame",
-      "sfx": [
-        {
-          "name": "zoom",
-          "at": 7.2
-        },
-        {
-          "name": "tick",
-          "at": 10.5
-        }
-      ]
+     "w": "ko",
+     "start": 6.256,
+     "end": 6.425
     },
     {
-      "id": "B05",
-      "start": 14.0,
-      "end": 20.0,
-      "scene": "two_cards",
-      "transitionIn": "tornPaperWipe",
-      "sfx": [
-        {
-          "name": "tear",
-          "at": 14.0
-        },
-        {
-          "name": "tick",
-          "at": 16.8
-        }
-      ]
+     "w": "kung",
+     "start": 6.425,
+     "end": 6.555
     },
     {
-      "id": "B06",
-      "start": 20.0,
-      "end": 26.0,
-      "scene": "bar_compare",
-      "transitionIn": "whipPan",
-      "sfx": [
-        {
-          "name": "count",
-          "at": 20.8
-        },
-        {
-          "name": "ding",
-          "at": 22.8
-        }
-      ]
+     "w": "paano",
+     "start": 6.555,
+     "end": 6.836
     },
     {
-      "id": "B07",
-      "start": 26.0,
-      "end": 31.0,
-      "scene": "endowed_progress",
-      "transitionIn": "whipPan",
-      "sfx": [
-        {
-          "name": "whoosh",
-          "at": 26.0
-        },
-        {
-          "name": "stamp",
-          "at": 29.2
-        }
-      ]
+     "w": "'to",
+     "start": 6.836,
+     "end": 6.873
     },
     {
-      "id": "B08",
-      "start": 31.0,
-      "end": 34.0,
-      "scene": "street_reveal",
-      "transitionIn": "tornPaperWipe",
-      "sfx": [
-        {
-          "name": "tear",
-          "at": 31.0
-        },
-        {
-          "name": "zoom",
-          "at": 31.6
-        }
-      ]
+     "w": "gamitin",
+     "start": 6.873,
+     "end": 7.21
     },
     {
-      "id": "B09",
-      "start": 34.0,
-      "end": 46.0,
-      "scene": "shop_skit",
-      "transitionIn": "matchCut",
-      "sfx": [
-        {
-          "name": "pop",
-          "at": 34.4
-        },
-        {
-          "name": "whoosh",
-          "at": 39.8
-        },
-        {
-          "name": "stamp",
-          "at": 43.2
-        }
-      ]
+     "w": "sa",
+     "start": 7.21,
+     "end": 7.284
     },
     {
-      "id": "B10",
-      "start": 46.0,
-      "end": 51.0,
-      "scene": "three_cards",
-      "transitionIn": "whipPan",
-      "sfx": [
-        {
-          "name": "stamp",
-          "at": 46.2
-        },
-        {
-          "name": "whoosh",
-          "at": 47.65
-        },
-        {
-          "name": "whoosh",
-          "at": 49.3
-        }
-      ]
+     "w": "tindahan",
+     "start": 7.284,
+     "end": 7.602
     },
     {
-      "id": "B11",
-      "start": 51.0,
-      "end": 64.0,
-      "scene": "app_screens",
-      "transitionIn": "inkSplatReveal",
-      "sfx": [
-        {
-          "name": "pop",
-          "at": 51.3
-        },
-        {
-          "name": "tick",
-          "at": 55.5
-        },
-        {
-          "name": "pop",
-          "at": 59.5
-        }
-      ]
-    },
-    {
-      "id": "B12",
-      "start": 64.0,
-      "end": 72.0,
-      "scene": "owner_dashboard",
-      "transitionIn": "whipPan",
-      "sfx": [
-        {
-          "name": "tick",
-          "at": 64.4
-        },
-        {
-          "name": "tick",
-          "at": 67.2
-        },
-        {
-          "name": "tick",
-          "at": 69.8
-        }
-      ]
-    },
-    {
-      "id": "B13",
-      "start": 72.0,
-      "end": 79.0,
-      "scene": "skit_callback",
-      "transitionIn": "flashFrame",
-      "sfx": [
-        {
-          "name": "ding",
-          "at": 72.3
-        },
-        {
-          "name": "pop",
-          "at": 74.4
-        },
-        {
-          "name": "whoosh",
-          "at": 76.8
-        }
-      ]
-    },
-    {
-      "id": "B14",
-      "start": 79.0,
-      "end": 89.0,
-      "scene": "cta",
-      "transitionIn": "punchZoom",
-      "sfx": [
-        {
-          "name": "stamp",
-          "at": 79.3
-        },
-        {
-          "name": "typing",
-          "at": 81.2
-        },
-        {
-          "name": "ding",
-          "at": 84.0
-        }
-      ]
-    },
-    {
-      "id": "B15",
-      "start": 89.0,
-      "end": 93.0,
-      "scene": "loop_end",
-      "transitionIn": "matchCut",
-      "sfx": [
-        {
-          "name": "stamp",
-          "at": 89.35
-        },
-        {
-          "name": "stamp",
-          "at": 89.85
-        }
-      ]
+     "w": "mo.",
+     "start": 7.602,
+     "end": 7.808
     }
-  ]
+   ]
+  },
+  {
+   "id": "L04",
+   "speaker": "narrator",
+   "text": "2006, isang car wash sa America.",
+   "start": 8.257,
+   "end": 10.407,
+   "words": [
+    {
+     "w": "2006,",
+     "start": 8.257,
+     "end": 8.604
+    },
+    {
+     "w": "isang",
+     "start": 8.604,
+     "end": 9.02
+    },
+    {
+     "w": "car",
+     "start": 9.02,
+     "end": 9.297
+    },
+    {
+     "w": "wash",
+     "start": 9.297,
+     "end": 9.644
+    },
+    {
+     "w": "sa",
+     "start": 9.644,
+     "end": 9.852
+    },
+    {
+     "w": "America.",
+     "start": 9.852,
+     "end": 10.407
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "speaker": "narrator",
+   "text": "Tatlong daang customer, binigyan ng loyalty card.",
+   "start": 10.727,
+   "end": 13.026,
+   "words": [
+    {
+     "w": "Tatlong",
+     "start": 10.727,
+     "end": 11.25
+    },
+    {
+     "w": "daang",
+     "start": 11.25,
+     "end": 11.344
+    },
+    {
+     "w": "customer,",
+     "start": 11.344,
+     "end": 11.736
+    },
+    {
+     "w": "binigyan",
+     "start": 11.736,
+     "end": 12.316
+    },
+    {
+     "w": "ng",
+     "start": 12.316,
+     "end": 12.409
+    },
+    {
+     "w": "loyalty",
+     "start": 12.409,
+     "end": 12.634
+    },
+    {
+     "w": "card.",
+     "start": 12.634,
+     "end": 13.026
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "speaker": "narrator",
+   "text": "Kalahati: walong blankong stamp.",
+   "start": 13.426,
+   "end": 15.37,
+   "words": [
+    {
+     "w": "Kalahati:",
+     "start": 13.426,
+     "end": 13.837
+    },
+    {
+     "w": "walong",
+     "start": 14.304,
+     "end": 14.678
+    },
+    {
+     "w": "blankong",
+     "start": 14.678,
+     "end": 15.108
+    },
+    {
+     "w": "stamp.",
+     "start": 15.108,
+     "end": 15.37
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "speaker": "narrator",
+   "text": "Kalahati: sampu, pero may dalawa na agad.",
+   "start": 15.669,
+   "end": 18.398,
+   "words": [
+    {
+     "w": "Kalahati:",
+     "start": 15.669,
+     "end": 16.155
+    },
+    {
+     "w": "sampu,",
+     "start": 16.417,
+     "end": 16.884
+    },
+    {
+     "w": "pero",
+     "start": 17.146,
+     "end": 17.37
+    },
+    {
+     "w": "may",
+     "start": 17.37,
+     "end": 17.688
+    },
+    {
+     "w": "dalawa",
+     "start": 17.688,
+     "end": 17.987
+    },
+    {
+     "w": "na",
+     "start": 17.987,
+     "end": 18.099
+    },
+    {
+     "w": "agad.",
+     "start": 18.099,
+     "end": 18.398
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "speaker": "narrator",
+   "text": "Pareho lang: walong hugas pa rin.",
+   "start": 18.698,
+   "end": 20.455,
+   "words": [
+    {
+     "w": "Pareho",
+     "start": 18.698,
+     "end": 18.997
+    },
+    {
+     "w": "lang:",
+     "start": 18.997,
+     "end": 19.146
+    },
+    {
+     "w": "walong",
+     "start": 19.557,
+     "end": 19.819
+    },
+    {
+     "w": "hugas",
+     "start": 19.819,
+     "end": 20.193
+    },
+    {
+     "w": "pa",
+     "start": 20.193,
+     "end": 20.324
+    },
+    {
+     "w": "rin.",
+     "start": 20.324,
+     "end": 20.455
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "speaker": "narrator",
+   "text": "Sa unang card, 19% lang ang nakatapos.",
+   "start": 20.854,
+   "end": 23.396,
+   "words": [
+    {
+     "w": "Sa",
+     "start": 20.854,
+     "end": 21.066
+    },
+    {
+     "w": "unang",
+     "start": 21.066,
+     "end": 21.49
+    },
+    {
+     "w": "card,",
+     "start": 21.49,
+     "end": 21.843
+    },
+    {
+     "w": "19%",
+     "start": 21.843,
+     "end": 22.055
+    },
+    {
+     "w": "lang",
+     "start": 22.055,
+     "end": 22.408
+    },
+    {
+     "w": "ang",
+     "start": 22.408,
+     "end": 22.69
+    },
+    {
+     "w": "nakatapos.",
+     "start": 22.69,
+     "end": 23.396
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "speaker": "narrator",
+   "text": "Sa may libreng dalawa, 34%. Halos doble!",
+   "start": 23.696,
+   "end": 27.041,
+   "words": [
+    {
+     "w": "Sa",
+     "start": 23.696,
+     "end": 23.883
+    },
+    {
+     "w": "may",
+     "start": 23.883,
+     "end": 24.051
+    },
+    {
+     "w": "libreng",
+     "start": 24.051,
+     "end": 24.387
+    },
+    {
+     "w": "dalawa,",
+     "start": 24.387,
+     "end": 24.705
+    },
+    {
+     "w": "34%.",
+     "start": 25.116,
+     "end": 26.387
+    },
+    {
+     "w": "Halos",
+     "start": 26.387,
+     "end": 26.724
+    },
+    {
+     "w": "doble!",
+     "start": 26.724,
+     "end": 27.041
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "speaker": "narrator",
+   "text": "Kapag pakiramdam mo nagsimula ka na, gusto mo nang tapusin. Endowed progress ang tawag d'yan.",
+   "start": 27.441,
+   "end": 32.712,
+   "words": [
+    {
+     "w": "Kapag",
+     "start": 27.441,
+     "end": 27.792
+    },
+    {
+     "w": "pakiramdam",
+     "start": 27.792,
+     "end": 28.437
+    },
+    {
+     "w": "mo",
+     "start": 28.437,
+     "end": 28.612
+    },
+    {
+     "w": "nagsimula",
+     "start": 28.612,
+     "end": 29.198
+    },
+    {
+     "w": "ka",
+     "start": 29.198,
+     "end": 29.374
+    },
+    {
+     "w": "na,",
+     "start": 29.374,
+     "end": 29.549
+    },
+    {
+     "w": "gusto",
+     "start": 29.549,
+     "end": 29.901
+    },
+    {
+     "w": "mo",
+     "start": 29.901,
+     "end": 30.077
+    },
+    {
+     "w": "nang",
+     "start": 30.077,
+     "end": 30.369
+    },
+    {
+     "w": "tapusin.",
+     "start": 30.369,
+     "end": 30.838
+    },
+    {
+     "w": "Endowed",
+     "start": 30.838,
+     "end": 31.306
+    },
+    {
+     "w": "progress",
+     "start": 31.306,
+     "end": 31.834
+    },
+    {
+     "w": "ang",
+     "start": 31.834,
+     "end": 32.068
+    },
+    {
+     "w": "tawag",
+     "start": 32.068,
+     "end": 32.419
+    },
+    {
+     "w": "d'yan.",
+     "start": 32.419,
+     "end": 32.712
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "speaker": "narrator",
+   "text": "Ngayon, dalhin natin sa kanto.",
+   "start": 33.112,
+   "end": 34.925,
+   "words": [
+    {
+     "w": "Ngayon,",
+     "start": 33.112,
+     "end": 33.485
+    },
+    {
+     "w": "dalhin",
+     "start": 33.728,
+     "end": 34.102
+    },
+    {
+     "w": "natin",
+     "start": 34.102,
+     "end": 34.495
+    },
+    {
+     "w": "sa",
+     "start": 34.495,
+     "end": 34.644
+    },
+    {
+     "w": "kanto.",
+     "start": 34.644,
+     "end": 34.925
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "speaker": "bea",
+   "text": "Ate Joy! Siyam na stamp na 'ko! Isa na lang, libre na!",
+   "start": 35.299,
+   "end": 38.359,
+   "words": [
+    {
+     "w": "Ate",
+     "start": 35.299,
+     "end": 35.544
+    },
+    {
+     "w": "Joy!",
+     "start": 35.544,
+     "end": 35.789
+    },
+    {
+     "w": "Siyam",
+     "start": 35.789,
+     "end": 36.156
+    },
+    {
+     "w": "na",
+     "start": 36.156,
+     "end": 36.34
+    },
+    {
+     "w": "stamp",
+     "start": 36.34,
+     "end": 36.707
+    },
+    {
+     "w": "na",
+     "start": 36.707,
+     "end": 36.891
+    },
+    {
+     "w": "'ko!",
+     "start": 36.891,
+     "end": 37.074
+    },
+    {
+     "w": "Isa",
+     "start": 37.074,
+     "end": 37.319
+    },
+    {
+     "w": "na",
+     "start": 37.319,
+     "end": 37.503
+    },
+    {
+     "w": "lang,",
+     "start": 37.503,
+     "end": 37.809
+    },
+    {
+     "w": "libre",
+     "start": 37.809,
+     "end": 38.176
+    },
+    {
+     "w": "na!",
+     "start": 38.176,
+     "end": 38.359
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "speaker": "joy",
+   "text": "O sige, asan ang card mo?",
+   "start": 38.639,
+   "end": 40.559,
+   "words": [
+    {
+     "w": "O",
+     "start": 38.639,
+     "end": 38.959
+    },
+    {
+     "w": "sige,",
+     "start": 39.019,
+     "end": 39.179
+    },
+    {
+     "w": "asan",
+     "start": 39.739,
+     "end": 40.059
+    },
+    {
+     "w": "ang",
+     "start": 40.059,
+     "end": 40.179
+    },
+    {
+     "w": "card",
+     "start": 40.179,
+     "end": 40.359
+    },
+    {
+     "w": "mo?",
+     "start": 40.359,
+     "end": 40.559
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "speaker": "bea",
+   "text": "Nasa... bulsa ng pantalon ko. Na nilabhan ni Mama.",
+   "start": 41.229,
+   "end": 46.149,
+   "words": [
+    {
+     "w": "Nasa...",
+     "start": 41.229,
+     "end": 41.764
+    },
+    {
+     "w": "bulsa",
+     "start": 41.764,
+     "end": 42.406
+    },
+    {
+     "w": "ng",
+     "start": 42.406,
+     "end": 42.727
+    },
+    {
+     "w": "pantalon",
+     "start": 42.727,
+     "end": 43.689
+    },
+    {
+     "w": "ko.",
+     "start": 43.689,
+     "end": 44.01
+    },
+    {
+     "w": "Na",
+     "start": 44.01,
+     "end": 44.331
+    },
+    {
+     "w": "nilabhan",
+     "start": 44.331,
+     "end": 45.294
+    },
+    {
+     "w": "ni",
+     "start": 45.294,
+     "end": 45.615
+    },
+    {
+     "w": "Mama.",
+     "start": 45.615,
+     "end": 46.149
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "speaker": "joy",
+   "text": "Balik ka sa zero, anak.",
+   "start": 49.679,
+   "end": 50.999,
+   "words": [
+    {
+     "w": "Balik",
+     "start": 49.679,
+     "end": 50.039
+    },
+    {
+     "w": "ka",
+     "start": 50.039,
+     "end": 50.219
+    },
+    {
+     "w": "sa",
+     "start": 50.219,
+     "end": 50.399
+    },
+    {
+     "w": "zero,",
+     "start": 50.399,
+     "end": 50.699
+    },
+    {
+     "w": "anak.",
+     "start": 50.699,
+     "end": 50.999
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "speaker": "narrator",
+   "text": "Ganyan ang papel: nawawala, nababasa, napepeke.",
+   "start": 51.554,
+   "end": 54.433,
+   "words": [
+    {
+     "w": "Ganyan",
+     "start": 51.554,
+     "end": 52.012
+    },
+    {
+     "w": "ang",
+     "start": 52.012,
+     "end": 52.274
+    },
+    {
+     "w": "papel:",
+     "start": 52.274,
+     "end": 52.666
+    },
+    {
+     "w": "nawawala,",
+     "start": 52.666,
+     "end": 53.255
+    },
+    {
+     "w": "nababasa,",
+     "start": 53.255,
+     "end": 53.844
+    },
+    {
+     "w": "napepeke.",
+     "start": 53.844,
+     "end": 54.433
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "speaker": "narrator",
+   "text": "Sa Smart App PH, nasa phone na ng suki ang stamp card.",
+   "start": 54.832,
+   "end": 57.972,
+   "words": [
+    {
+     "w": "Sa",
+     "start": 54.832,
+     "end": 55.01
+    },
+    {
+     "w": "Smart",
+     "start": 55.01,
+     "end": 55.365
+    },
+    {
+     "w": "App",
+     "start": 55.365,
+     "end": 55.602
+    },
+    {
+     "w": "PH,",
+     "start": 55.602,
+     "end": 55.78
+    },
+    {
+     "w": "nasa",
+     "start": 55.78,
+     "end": 56.076
+    },
+    {
+     "w": "phone",
+     "start": 56.076,
+     "end": 56.432
+    },
+    {
+     "w": "na",
+     "start": 56.432,
+     "end": 56.61
+    },
+    {
+     "w": "ng",
+     "start": 56.61,
+     "end": 56.787
+    },
+    {
+     "w": "suki",
+     "start": 56.787,
+     "end": 57.084
+    },
+    {
+     "w": "ang",
+     "start": 57.084,
+     "end": 57.321
+    },
+    {
+     "w": "stamp",
+     "start": 57.321,
+     "end": 57.676
+    },
+    {
+     "w": "card.",
+     "start": 57.676,
+     "end": 57.972
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "speaker": "narrator",
+   "text": "Pwede mo silang bigyan ng welcome stamp pag nag-join sila.",
+   "start": 58.242,
+   "end": 60.634,
+   "words": [
+    {
+     "w": "Pwede",
+     "start": 58.242,
+     "end": 58.494
+    },
+    {
+     "w": "mo",
+     "start": 58.494,
+     "end": 58.62
+    },
+    {
+     "w": "silang",
+     "start": 58.62,
+     "end": 58.914
+    },
+    {
+     "w": "bigyan",
+     "start": 58.914,
+     "end": 59.207
+    },
+    {
+     "w": "ng",
+     "start": 59.207,
+     "end": 59.333
+    },
+    {
+     "w": "welcome",
+     "start": 59.333,
+     "end": 59.669
+    },
+    {
+     "w": "stamp",
+     "start": 59.669,
+     "end": 59.921
+    },
+    {
+     "w": "pag",
+     "start": 59.921,
+     "end": 60.089
+    },
+    {
+     "w": "nag-join",
+     "start": 60.089,
+     "end": 60.425
+    },
+    {
+     "w": "sila.",
+     "start": 60.425,
+     "end": 60.634
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "speaker": "narrator",
+   "text": "'Yung trick kanina, built-in na.",
+   "start": 60.904,
+   "end": 62.399,
+   "words": [
+    {
+     "w": "'Yung",
+     "start": 60.904,
+     "end": 61.162
+    },
+    {
+     "w": "trick",
+     "start": 61.162,
+     "end": 61.471
+    },
+    {
+     "w": "kanina,",
+     "start": 61.471,
+     "end": 61.832
+    },
+    {
+     "w": "built-in",
+     "start": 61.832,
+     "end": 62.245
+    },
+    {
+     "w": "na.",
+     "start": 62.245,
+     "end": 62.399
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "speaker": "narrator",
+   "text": "Bawat order, may stamp, at sasabihin pa ng phone nila: isa na lang.",
+   "start": 62.769,
+   "end": 66.189,
+   "words": [
+    {
+     "w": "Bawat",
+     "start": 62.769,
+     "end": 63.068
+    },
+    {
+     "w": "order,",
+     "start": 63.068,
+     "end": 63.423
+    },
+    {
+     "w": "may",
+     "start": 63.61,
+     "end": 63.703
+    },
+    {
+     "w": "stamp,",
+     "start": 63.703,
+     "end": 64.096
+    },
+    {
+     "w": "at",
+     "start": 64.096,
+     "end": 64.376
+    },
+    {
+     "w": "sasabihin",
+     "start": 64.376,
+     "end": 64.788
+    },
+    {
+     "w": "pa",
+     "start": 64.788,
+     "end": 64.937
+    },
+    {
+     "w": "ng",
+     "start": 64.937,
+     "end": 65.049
+    },
+    {
+     "w": "phone",
+     "start": 65.049,
+     "end": 65.255
+    },
+    {
+     "w": "nila:",
+     "start": 65.255,
+     "end": 65.46
+    },
+    {
+     "w": "isa",
+     "start": 65.629,
+     "end": 65.946
+    },
+    {
+     "w": "na",
+     "start": 65.946,
+     "end": 66.04
+    },
+    {
+     "w": "lang.",
+     "start": 66.04,
+     "end": 66.189
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "speaker": "bea",
+   "text": "Ate Joy! Ten out of ten na!",
+   "start": 66.914,
+   "end": 68.414,
+   "words": [
+    {
+     "w": "Ate",
+     "start": 66.914,
+     "end": 67.145
+    },
+    {
+     "w": "Joy!",
+     "start": 67.145,
+     "end": 67.376
+    },
+    {
+     "w": "Ten",
+     "start": 67.376,
+     "end": 67.607
+    },
+    {
+     "w": "out",
+     "start": 67.607,
+     "end": 67.837
+    },
+    {
+     "w": "of",
+     "start": 67.837,
+     "end": 68.01
+    },
+    {
+     "w": "ten",
+     "start": 68.01,
+     "end": 68.241
+    },
+    {
+     "w": "na!",
+     "start": 68.241,
+     "end": 68.414
+    }
+   ]
+  },
+  {
+   "id": "L23",
+   "speaker": "joy",
+   "text": "Libre na ang latte mo, suki.",
+   "start": 69.874,
+   "end": 71.314,
+   "words": [
+    {
+     "w": "Libre",
+     "start": 69.874,
+     "end": 70.334
+    },
+    {
+     "w": "na",
+     "start": 70.334,
+     "end": 70.494
+    },
+    {
+     "w": "ang",
+     "start": 70.494,
+     "end": 70.594
+    },
+    {
+     "w": "latte",
+     "start": 70.594,
+     "end": 70.914
+    },
+    {
+     "w": "mo,",
+     "start": 70.914,
+     "end": 71.014
+    },
+    {
+     "w": "suki.",
+     "start": 71.014,
+     "end": 71.314
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "speaker": "narrator",
+   "text": "At ikaw, kita mo kung sino'ng malapit na sa reward, at sino'ng matagal nang hindi bumabalik.",
+   "start": 71.819,
+   "end": 76.025,
+   "words": [
+    {
+     "w": "At",
+     "start": 71.819,
+     "end": 72.062
+    },
+    {
+     "w": "ikaw,",
+     "start": 72.062,
+     "end": 72.305
+    },
+    {
+     "w": "kita",
+     "start": 72.679,
+     "end": 72.828
+    },
+    {
+     "w": "mo",
+     "start": 72.828,
+     "end": 72.997
+    },
+    {
+     "w": "kung",
+     "start": 72.997,
+     "end": 73.09
+    },
+    {
+     "w": "sino'ng",
+     "start": 73.09,
+     "end": 73.314
+    },
+    {
+     "w": "malapit",
+     "start": 73.314,
+     "end": 73.707
+    },
+    {
+     "w": "na",
+     "start": 73.707,
+     "end": 73.782
+    },
+    {
+     "w": "sa",
+     "start": 73.782,
+     "end": 73.856
+    },
+    {
+     "w": "reward,",
+     "start": 73.856,
+     "end": 74.174
+    },
+    {
+     "w": "at",
+     "start": 74.174,
+     "end": 74.548
+    },
+    {
+     "w": "sino'ng",
+     "start": 74.548,
+     "end": 74.847
+    },
+    {
+     "w": "matagal",
+     "start": 74.847,
+     "end": 75.165
+    },
+    {
+     "w": "nang",
+     "start": 75.165,
+     "end": 75.24
+    },
+    {
+     "w": "hindi",
+     "start": 75.24,
+     "end": 75.501
+    },
+    {
+     "w": "bumabalik.",
+     "start": 75.501,
+     "end": 76.025
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "speaker": "narrator",
+   "text": "Gusto mo ng ganitong stamp card sa tindahan mo?",
+   "start": 76.424,
+   "end": 78.013,
+   "words": [
+    {
+     "w": "Gusto",
+     "start": 76.424,
+     "end": 76.667
+    },
+    {
+     "w": "mo",
+     "start": 76.667,
+     "end": 76.723
+    },
+    {
+     "w": "ng",
+     "start": 76.723,
+     "end": 76.854
+    },
+    {
+     "w": "ganitong",
+     "start": 76.854,
+     "end": 77.078
+    },
+    {
+     "w": "stamp",
+     "start": 77.078,
+     "end": 77.247
+    },
+    {
+     "w": "card",
+     "start": 77.247,
+     "end": 77.452
+    },
+    {
+     "w": "sa",
+     "start": 77.452,
+     "end": 77.546
+    },
+    {
+     "w": "tindahan",
+     "start": 77.546,
+     "end": 77.863
+    },
+    {
+     "w": "mo?",
+     "start": 77.863,
+     "end": 78.013
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "speaker": "narrator",
+   "text": "I-comment ang SMART APP at isesend namin ang link.",
+   "start": 78.282,
+   "end": 80.6,
+   "words": [
+    {
+     "w": "I-comment",
+     "start": 78.282,
+     "end": 78.708
+    },
+    {
+     "w": "ang",
+     "start": 78.708,
+     "end": 78.897
+    },
+    {
+     "w": "SMART",
+     "start": 78.897,
+     "end": 79.181
+    },
+    {
+     "w": "APP",
+     "start": 79.181,
+     "end": 79.37
+    },
+    {
+     "w": "at",
+     "start": 79.37,
+     "end": 79.512
+    },
+    {
+     "w": "isesend",
+     "start": 79.512,
+     "end": 79.891
+    },
+    {
+     "w": "namin",
+     "start": 79.891,
+     "end": 80.174
+    },
+    {
+     "w": "ang",
+     "start": 80.174,
+     "end": 80.364
+    },
+    {
+     "w": "link.",
+     "start": 80.364,
+     "end": 80.6
+    }
+   ]
+  },
+  {
+   "id": "L27",
+   "speaker": "narrator",
+   "text": "Libre ang first 14 days.",
+   "start": 80.87,
+   "end": 82.44,
+   "words": [
+    {
+     "w": "Libre",
+     "start": 80.87,
+     "end": 81.318
+    },
+    {
+     "w": "ang",
+     "start": 81.318,
+     "end": 81.505
+    },
+    {
+     "w": "first",
+     "start": 81.505,
+     "end": 81.786
+    },
+    {
+     "w": "14",
+     "start": 81.786,
+     "end": 82.197
+    },
+    {
+     "w": "days.",
+     "start": 82.197,
+     "end": 82.44
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "B01",
+   "start": 0.0,
+   "end": 1.54,
+   "scene": "hook",
+   "transitionIn": "hardCut",
+   "sfx": [
+    {
+     "name": "stamp",
+     "at": 0.2
+    },
+    {
+     "name": "stamp",
+     "at": 0.45
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "start": 1.54,
+   "end": 5.2,
+   "scene": "psychology",
+   "transitionIn": "punchZoom",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 1.54
+    },
+    {
+     "name": "pop",
+     "at": 2.56
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "start": 5.2,
+   "end": 8.1,
+   "scene": "teaser",
+   "transitionIn": "rewindWipe",
+   "sfx": [
+    {
+     "name": "zoom",
+     "at": 5.2
+    },
+    {
+     "name": "tick",
+     "at": 7.284
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "start": 8.1,
+   "end": 13.27,
+   "scene": "carwash_study",
+   "transitionIn": "flashFrame",
+   "sfx": [
+    {
+     "name": "tear",
+     "at": 8.1
+    },
+    {
+     "name": "tick",
+     "at": 10.727
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "start": 13.27,
+   "end": 20.7,
+   "scene": "two_cards",
+   "transitionIn": "tornPaperWipe",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 13.27
+    },
+    {
+     "name": "stamp",
+     "at": 17.688
+    },
+    {
+     "name": "ding",
+     "at": 19.557
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "start": 20.7,
+   "end": 27.29,
+   "scene": "bar_compare",
+   "transitionIn": "whipPan",
+   "sfx": [
+    {
+     "name": "count",
+     "at": 21.843
+    },
+    {
+     "name": "count",
+     "at": 25.116
+    },
+    {
+     "name": "ding",
+     "at": 26.387
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "start": 27.29,
+   "end": 32.96,
+   "scene": "endowed_progress",
+   "transitionIn": "whipPan",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 27.29
+    },
+    {
+     "name": "stamp",
+     "at": 30.838
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "start": 32.96,
+   "end": 35.22,
+   "scene": "street_reveal",
+   "transitionIn": "tornPaperWipe",
+   "sfx": [
+    {
+     "name": "tear",
+     "at": 32.96
+    },
+    {
+     "name": "zoom",
+     "at": 33.36
+    }
+   ]
+  },
+  {
+   "id": "B09",
+   "start": 35.22,
+   "end": 51.4,
+   "scene": "shop_skit",
+   "transitionIn": "matchCut",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 35.37
+    },
+    {
+     "name": "whoosh",
+     "at": 44.181
+    },
+    {
+     "name": "stamp",
+     "at": 50.399
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "start": 51.4,
+   "end": 54.68,
+   "scene": "paper_problems",
+   "transitionIn": "whipPan",
+   "sfx": [
+    {
+     "name": "tear",
+     "at": 51.4
+    },
+    {
+     "name": "pop",
+     "at": 52.666
+    },
+    {
+     "name": "pop",
+     "at": 53.255
+    },
+    {
+     "name": "pop",
+     "at": 53.844
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "start": 54.68,
+   "end": 62.61,
+   "scene": "app_screens",
+   "transitionIn": "inkSplatReveal",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 54.88
+    },
+    {
+     "name": "stamp",
+     "at": 59.333
+    },
+    {
+     "name": "stamp",
+     "at": 61.832
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "start": 62.61,
+   "end": 66.48,
+   "scene": "push_notice",
+   "transitionIn": "punchZoom",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 64.376
+    },
+    {
+     "name": "tick",
+     "at": 65.629
+    }
+   ]
+  },
+  {
+   "id": "B13",
+   "start": 66.48,
+   "end": 71.66,
+   "scene": "skit_payoff",
+   "transitionIn": "flashFrame",
+   "sfx": [
+    {
+     "name": "stamp",
+     "at": 67.376
+    },
+    {
+     "name": "ding",
+     "at": 68.241
+    },
+    {
+     "name": "whoosh",
+     "at": 68.714
+    }
+   ]
+  },
+  {
+   "id": "B14",
+   "start": 71.66,
+   "end": 76.27,
+   "scene": "owner_dashboard",
+   "transitionIn": "whipPan",
+   "sfx": [
+    {
+     "name": "tick",
+     "at": 73.314
+    },
+    {
+     "name": "tick",
+     "at": 74.847
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "start": 76.27,
+   "end": 82.89,
+   "scene": "cta",
+   "transitionIn": "punchZoom",
+   "sfx": [
+    {
+     "name": "stamp",
+     "at": 76.37
+    },
+    {
+     "name": "typing",
+     "at": 78.897
+    },
+    {
+     "name": "ding",
+     "at": 81.786
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "start": 82.89,
+   "end": 84.05,
+   "scene": "loop_end",
+   "transitionIn": "matchCut",
+   "sfx": [
+    {
+     "name": "stamp",
+     "at": 83.14
+    },
+    {
+     "name": "stamp",
+     "at": 83.39
+    }
+   ]
+  }
+ ]
 }
