@@ -306,15 +306,18 @@ def _analyze_part_with_retries(
     return None, 'Exhausted retries.'
 
 
-def _download_audio(url: str, yt_dlp: str, out_dir: Path) -> tuple[Path, str]:
-    # Ask yt-dlp for the title first so folder naming is predictable.
-    title_proc = subprocess.run(
-        [yt_dlp, '--get-title', '--no-playlist', url],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    video_name = _slugify(title_proc.stdout.strip().splitlines()[0] if title_proc.stdout.strip() else 'video')
+def _download_audio(url: str, yt_dlp: str, out_dir: Path, name_override: str | None = None) -> tuple[Path, str]:
+    if name_override:
+        video_name = _slugify(name_override)
+    else:
+        # Ask yt-dlp for the title first so folder naming is predictable.
+        title_proc = subprocess.run(
+            [yt_dlp, '--get-title', '--no-playlist', url],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        video_name = _slugify(title_proc.stdout.strip().splitlines()[0] if title_proc.stdout.strip() else 'video')
     source_dir = out_dir / video_name / 'source'
     source_dir.mkdir(parents=True, exist_ok=True)
     tmpl = str(source_dir / 'audio.%(ext)s')
@@ -400,6 +403,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument('source', help='Local video/audio file path or URL')
     parser.add_argument(
+        '--name',
+        default=None,
+        help='Optional output folder name under --out-root (prevents collisions when files share names like video.mp4)',
+    )
+    parser.add_argument(
         '--out-root',
         default='watch-runs/audio',
         help='Base output folder (default: watch-runs/audio). Writes <out-root>/<VIDEO_NAME>/AUDIO_REPORT.md',
@@ -444,12 +452,19 @@ def main(argv: list[str] | None = None) -> int:
     if _is_url(args.source):
         yt_dlp = _resolve_tool('yt-dlp')
         print('[audio-scan] downloading audio-only stream via yt-dlp…', file=sys.stderr)
-        audio_input, video_name = _download_audio(args.source, yt_dlp, out_root)
+        audio_input, video_name = _download_audio(args.source, yt_dlp, out_root, name_override=args.name)
     else:
         audio_input = Path(args.source).expanduser().resolve()
         if not audio_input.is_file():
             raise SystemExit(f'Input file not found: {audio_input}')
-        video_name = _slugify(audio_input.stem)
+        if args.name:
+            video_name = _slugify(args.name)
+        elif audio_input.stem.lower() in {'video', 'audio', 'input', 'media', 'download'}:
+            # Include parent directories so different watch-*/download/run-*/video.mp4 files do not collide.
+            parts = [p for p in audio_input.parts[-4:-1] if p not in {'/', 'download'}]
+            video_name = _slugify('_'.join(parts[-2:] + [audio_input.stem])) if parts else _slugify(audio_input.stem)
+        else:
+            video_name = _slugify(audio_input.stem)
 
     run_dir = out_root / video_name
     parts_dir = run_dir / 'parts'

@@ -21,6 +21,7 @@ python3 .agents/skills/audio-scan/scripts/audio_scan.py "<path-or-URL>"
 
 Useful options:
 
+- `--name NAME` — custom output folder name under `--out-root` (local generic filenames like `video.mp4` automatically include parent folder names to avoid collisions).
 - `--out-root DIR` — base output folder (default: `watch-runs/audio`). Writes parts and `AUDIO_REPORT.md` under `<out-root>/<VIDEO_NAME>/`.
 - `--segment-seconds N` — part length in seconds (default: `300`, i.e., 5 minutes).
 - `--model NAME` — override `WATCH_GEMINI_MODEL` for one run.

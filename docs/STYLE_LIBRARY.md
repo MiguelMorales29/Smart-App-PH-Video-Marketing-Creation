@@ -1,0 +1,116 @@
+# Smart App PH — Style Library
+
+> **Rule:** Every new Smart App PH video starts by picking **one** style from this library. Follow our brand colors (`#0F766E` primary teal, `#F59E0B` warm amber accent, `#0B1315` dark background, `#132024` surface, `#F8FAFC` text) and Taglish copy rules in [STYLE_GUIDE.md](../STYLE_GUIDE.md).
+>
+> **Originality rule:** All characters, shops, props, and worlds in our videos must be **original Smart App PH creations** (e.g., Ate Lorna's sari-sari store, Kuya Ben's cafe counter, original mascot/shopkeeper rigs). Never copy third-party channel characters, logos, or game assets.
+
+---
+
+## Quick Picker
+
+| # | Style | Best method | Runs locally? | Best for |
+|---|---|---|---|---|
+| 1 | [Illustrated 2D Characters in 3D World](#1-illustrated-2d-characters-in-3d-world) | `three.js` via `@remotion/three` | Studio preview (render in cloud) | Story / Promo |
+| 2 | [Editorial Documentary](#2-editorial-documentary) | Remotion (+ ShotCraft & Remocn) | Studio preview (render in cloud) | Explainer / Documentary |
+| 3 | [Pixelated 3D Mechanical Explainer](#3-pixelated-3d-mechanical-explainer) | Hybrid (`three.js` + `pixelfx` + Remotion) | `pixelfx` local; 3D render in cloud | Explainer / Promo |
+| 4 | [Blocky Low-Poly Comedy](#4-blocky-low-poly-comedy) | `three.js` via `@remotion/three` | Studio preview (render in cloud) | Story / Promo |
+| 5 | [Stylized Photoreal 3D Hero](#5-stylized-photoreal-3d-hero) | `three.js` via `@remotion/three` *(Blender GPU later)* | Cloud GPU / Modal only | Hero Promo / Explainer |
+| 6 | [Moody 3D Mannequin Documentary](#6-moody-3d-mannequin-documentary) | Hybrid (`three.js` + Remotion overlays) | Studio preview (render in cloud) | Documentary / Story |
+| 7 | [Painterly 2D Story Short](#7-painterly-2d-story-short) | Remotion + Lemo-Opuscar 2D refs *(paid gen optional later)* | Studio preview (render in cloud) | Story |
+| 8 | [Voxel Shop Series (Reusable World)](#8-voxel-shop-series-reusable-world) | `three.js` via `@remotion/three` | Studio preview (render in cloud) | Story |
+
+---
+
+## 1. Illustrated 2D Characters in 3D World
+
+- **Look:** Expressive flat 2D ink-outlined characters (`toneMapped: false` so outlines stay razor crisp) placed inside a warmly lit, stylized 3D Filipino neighborhood or shop interior. Bold single-word or short-phrase Taglish captions.
+- **Best method:** `three.js` via `@remotion/three` (with `@react-three/rapier` only if props drop/bounce).
+- **Skills to load:** `threejs` (`threejs-react-three-fiber`, `threejs-lighting`, `threejs-materials`), `shot-director`, `react-three-rapier` *(if physics needed)*.
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Story reels and relatable promo skits (rush-hour chaos, lost notebook, end-of-day cash count).
+- **Starter brief:**
+  > Make a 15-second 9:16 reel in the **Illustrated 2D Characters in 3D World** style for Smart App PH. Original setting: a sunlit neighborhood sari-sari store counter in `#0F766E` teal and warm wood. Original character: Ate Nena, a 2D ink-outlined shop owner juggling sticky notes while three customers queue. Quick cut to her tapping one phone screen as sales total up cleanly (`₱4,850`). Bold Taglish captions at bottom safe zone, crisp UI pop SFX on each recorded sale, CTA: *"Message us to start."*
+
+---
+
+## 2. Editorial Documentary
+
+- **Look:** Crisp magazine-style documentary graphics — clean maps with dropping pins, mono-spaced data tags, hand-drawn amber wobble circles, bold kinetic numbers, warm flash transitions, tight narrated pacing.
+- **Best method:** Remotion (+ `video-shotcraft` recipe cards and Remocn motion components).
+- **Skills to load:** `video-shotcraft`, `lemo-opuscar` *(documentary/data `STYLE.md` refs only)*.
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** High-trust explainers, industry data stories, "Why small shops lose track of profit" breakdowns.
+- **Starter brief:**
+  > Make a 25-second 9:16 **Editorial Documentary** explainer for Smart App PH. Topic: *"Saan napupunta ang kita ng maliit na tindahan?"* Use dark slate `#0B1315`, teal `#0F766E` cards, and amber `#F59E0B` highlight bars/circles. Animate three common leaks (unrecorded credit, missed restocks, manual math errors) with mono labels, crisp UI ticks on each item, and a final hero total card showing live daily tracking. Calm, confident Taglish narration, pauses trimmed under 0.3s.
+
+---
+
+## 3. Pixelated 3D Mechanical Explainer
+
+- **Look:** Chunky retro-pixelated 3D cutaway diagrams showing how something works step-by-step — crisp pixel accents, hazard/amber stat banners, digital counter readouts, upbeat music synced to visual steps.
+- **Best method:** Hybrid — `three.js` via `@remotion/three` + `pixelfx` overlays + Remotion typography/captions.
+- **Skills to load:** `pixelfx`, `threejs` (`threejs-geometry`, `threejs-materials`, `threejs-animation`).
+- **Runs on:** `pixelfx` MP4/GIF/sprite exports run locally on this Mac; 3D Remotion composition renders in Linux cloud / Modal.
+- **Best Smart App PH videos:** Fast feature explainers and playful promo hooks ("Paano pumapasok ang benta sa dashboard sa isang tap").
+- **Starter brief:**
+  > Make a 15-second 9:16 **Pixelated 3D Mechanical Explainer** for Smart App PH. Show an original blocky cash-register drawer morphing into a clean phone dashboard as a customer taps a drink purchase. Layer `pixelfx` `spawn/coin-drop` recolored to `#0F766E` / `#F59E0B` at the checkout beat. Include a digital sales counter ticking up to `₱12,480`, upbeat electronic bed, and snappy Taglish captions.
+
+---
+
+## 4. Blocky Low-Poly Comedy
+
+- **Look:** Bright daylight blocky 3D shop scenes, expressive low-poly original shopkeeper & customer characters, punchy oversized comedy captions (`WAIT LANG!`, `SOLVED!`), snappy camera cuts.
+- **Best method:** `three.js` via `@remotion/three`.
+- **Skills to load:** `threejs` (`threejs-react-three-fiber`, `threejs-lighting`, `threejs-animation`), `shot-director`.
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Funny relatable POV reels and short comedic promos built to earn shares/comments from Filipino shop owners.
+- **Starter brief:**
+  > Make a 15-second 9:16 **Blocky Low-Poly Comedy** reel for Smart App PH. Original characters: Kuya Rico behind a sunny neighborhood milk-tea kiosk and a customer asking for the receipt from Tuesday. Show Kuya Rico frantically flipping a giant paper notebook until a teammate slides over a phone running Smart App PH. Punchy comedic pop captions, fast whip-pan camera moves, warm daylight shadows, clean CTA outro.
+
+---
+
+## 5. Stylized Photoreal 3D Hero
+
+- **Look:** Clean studio-lit 3D macro close-ups, realistic wood/ceramic/glass PBR materials, soft shallow depth-of-field bokeh, rack focus between prices/objects, smooth slow camera glides.
+- **Best method:** Simplified `three.js` via `@remotion/three` *(full Blender photoreal path deferred to cloud GPU — see `docs/FUTURE_SETUP.md`)*.
+- **Skills to load:** `threejs` (`threejs-lighting`, `threejs-materials`, `threejs-textures`, `threejs-postprocessing`), `shot-director`.
+- **Runs on:** **Cloud GPU / Modal only** (too heavy for the 2017 Intel MacBook Air; keep scene simple and test one 5-second shot first).
+- **Best Smart App PH videos:** Flagship brand promos, pricing-psychology explainers (e.g., menu bundle comparison), product launch hooks.
+- **Starter brief:**
+  > Make a 10-second 9:16 **Stylized Photoreal 3D Hero** shot for Smart App PH (cloud render). Original cafe counter with a ceramic mug, paper receipt, and glowing smartphone resting on warm wood. Rack focus from an old faded receipt (`Manual: ₱???`) to the crisp teal/amber phone summary (`Auto-saved: ₱8,240`). Subtle rim lighting, slow push-in camera, clean Taglish headline card at end.
+
+---
+
+## 6. Moody 3D Mannequin Documentary
+
+- **Look:** High-contrast dark slate (`#0B1315`) and teal/amber (or crimson alert) mood, clean matte/glossy abstract mannequin figures, subtle wireframe build-ins, glowing flow lines connecting shop stations to a dashboard.
+- **Best method:** Hybrid — `three.js` via `@remotion/three` + Remotion typography, callouts, and UI cards.
+- **Skills to load:** `threejs` (`threejs-lighting`, `threejs-shaders`, `threejs-materials`), `shot-director`, `video-shotcraft`.
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Dramatic mini-documentaries and problem-awareness stories ("The hidden cost of unrecorded stock shrinkage").
+- **Starter brief:**
+  > Make a 20-second 9:16 **Moody 3D Mannequin Documentary** reel for Smart App PH. Dark `#0B1315` studio scene with an abstract matte-white shopkeeper mannequin at a counter as glowing amber lines trace missing inventory items flying out of stock into thin air, then snapping cleanly back onto a teal `#0F766E` phone screen. Run a visual QA critique pass for clipping hands/props before final render. Serious, calm Taglish narration with one 1.5s silence/riser drop before the reveal.
+
+---
+
+## 7. Painterly 2D Story Short
+
+- **Look:** Warm golden-hour illustrated 2D storytelling — painterly textures, expressive close-up framing, soft paper grain, bold readable yellow/amber Taglish captions at bottom safe zone.
+- **Best method:** Remotion + `lemo-opuscar` 2D style `.md` references *(optional paid AI image/video generation is deferred in `docs/FUTURE_SETUP.md`)*.
+- **Skills to load:** `lemo-opuscar` *(docs only, never redistribute)*, `video-shotcraft`, `shot-director`.
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Emotional founder stories, customer-win testimonials, evening closing-time narratives.
+- **Starter brief:**
+  > Make a 20-second 9:16 **Painterly 2D Story Short** for Smart App PH. Golden-hour scene inside an original neighborhood bakery closing up: warm lantern light, gentle camera push-in, clean layered 2D illustration cards with parallax depth. Tell a short Taglish story about finishing inventory in 2 minutes instead of 2 hours so the owner gets home early for dinner. Subtle warm ambient bed, zero clutter.
+
+---
+
+## 8. Voxel Shop Series (Reusable World)
+
+- **Look:** Consistent miniature voxel/blocky 3D neighborhood shop set that we reuse across multiple episodes — different camera angles, same warm lighting, fast story blocking, playful prop drops.
+- **Best method:** `three.js` via `@remotion/three` (+ `@react-three/rapier` for coin/box/receipt drops).
+- **Skills to load:** `threejs` (`threejs-geometry`, `threejs-lighting`, `threejs-react-three-fiber`), `react-three-rapier`, `shot-director`.
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Episodic social series set inside one recurring original Smart App PH corner store / cafe (fast to iterate per episode without rebuilding the world).
+- **Starter brief:**
+  > Build Episode 1 (15s, 9:16) of a **Voxel Shop Series** for Smart App PH. Original reusable voxel corner store ("Tindahan ni Tita Luz") with teal awning `#0F766E`, amber signage `#F59E0B`, and stacked shelf props. Camera orbits in from the street to the counter as Rapier-simulated gold coins drop neatly onto the mat during a morning rush. Leave world geometry modular so Episode 2 reuses the same set with a new camera angle and Taglish hook.
