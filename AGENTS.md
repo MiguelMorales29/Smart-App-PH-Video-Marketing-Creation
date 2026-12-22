@@ -66,7 +66,7 @@ and the skill's author has not tested it on Intel Macs.
 
 ## Video toolkit rules
 
-- **Every new video starts by picking a style from [docs/STYLE_LIBRARY.md](docs/STYLE_LIBRARY.md).**
+- **Every new video starts by picking a style from [docs/STYLE_LIBRARY.md](docs/STYLE_LIBRARY.md) and a workflow from [docs/WORKFLOW_LIBRARY.md](docs/WORKFLOW_LIBRARY.md).**
 - Use the core tools by default (see [docs/TOOLS.md](docs/TOOLS.md)).
 - Before using an optional tool, test it on a short clip on that machine; use it only if it works, never on the only copy of a project, and fall back to Remotion and FFmpeg if it fails.
 - Never do heavy 4K renders on this Mac (2017 Intel MacBook Air); keep local previews at 720p and send full/4K renders to the cloud or Modal.

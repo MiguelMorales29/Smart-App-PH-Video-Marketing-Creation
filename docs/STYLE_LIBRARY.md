@@ -18,6 +18,8 @@
 | 6 | [Moody 3D Mannequin Documentary](#6-moody-3d-mannequin-documentary) | Hybrid (`three.js` + Remotion overlays) | Studio preview (render in cloud) | Documentary / Story |
 | 7 | [Painterly 2D Story Short](#7-painterly-2d-story-short) | Remotion + Lemo-Opuscar 2D refs *(paid gen optional later)* | Studio preview (render in cloud) | Story |
 | 8 | [Voxel Shop Series (Reusable World)](#8-voxel-shop-series-reusable-world) | `three.js` via `@remotion/three` | Studio preview (render in cloud) | Story |
+| 9 | [Paper-Grid Collage Explainer](#9-paper-grid-collage-explainer) | Remotion (+ Python procedural SFX) | Studio preview + local SFX (render in cloud) | Explainer / Promo |
+| 10 | [2.5D Sepia Archival Documentary](#10-25d-sepia-archival-documentary) | Remotion (2.5D parallax layers) | Studio preview (render in cloud) | Documentary / Story |
 
 ---
 
@@ -114,4 +116,28 @@
 - **Best Smart App PH videos:** Episodic social series set inside one recurring original Smart App PH corner store / cafe (fast to iterate per episode without rebuilding the world).
 - **Starter brief:**
   > Build Episode 1 (15s, 9:16) of a **Voxel Shop Series** for Smart App PH. Original reusable voxel corner store ("Tindahan ni Tita Luz") with teal awning `#0F766E`, amber signage `#F59E0B`, and stacked shelf props. Camera orbits in from the street to the counter as Rapier-simulated gold coins drop neatly onto the mat during a morning rush. Leave world geometry modular so Episode 2 reuses the same set with a new camera angle and Taglish hook.
+
+---
+
+## 9. Paper-Grid Collage Explainer
+
+- **Look:** Warm cream graph/grid paper backdrop, torn-paper edge wipes, colorful cutout stickers with crisp ripped white borders, stacked coin/product pictograms, ink-dot fill jars, rolling counters, bold condensed headers paired with italic serif highlight words under amber/yellow marker bars, split-screen `THEN vs NOW` comparisons.
+- **Best method:** Remotion (`paper-grid` SVG/canvas texture, torn-edge masks, cutout PNG layers, `<Sequence>` tracks powered by `tools/sfx/make_sfx.py` + optional `pixelfx` accents).
+- **Skills to load:** `video-shotcraft`, `pixelfx` *(optional accents)*, `tools/sfx/make_sfx.py` (`tear`, `tick`, `count`, `whoosh`, `zoom`), Workflow #2 + #4 in [WORKFLOW_LIBRARY.md](WORKFLOW_LIBRARY.md).
+- **Runs on:** Author, synthesize SFX, and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Side-by-side comparisons (*"Dati vs Ngayon"*, *"Manual Notebook vs Smart App PH"*), pricing/profit breakdowns, fast Taglish explainers built to stop the scroll.
+- **Starter brief:**
+  > Make a 15-second 9:16 **Paper-Grid Collage Explainer** for Smart App PH. Warm cream graph-paper canvas with teal `#0F766E` labels and amber `#F59E0B` highlighter marker bars. Split-screen **NOON vs NGAYON** divided by a vertical torn-paper wipe (`tear.wav`): left side shows a messy original paper notebook and scribbled credit tally (`???` unrecorded), right side slides in a clean Smart App PH phone dashboard with rolling dot-jar counter ticking smoothly to `₱4,850` (`count.wav`, `tick.wav`). End with 3 torn-paper benefit cards popping in word-by-word (*"MABILIS"*, *"WALANG MALI"*, *"LIVE KITA"*). Follow Workflow #2 (two-gate approval).
+
+---
+
+## 10. 2.5D Sepia Archival Documentary
+
+- **Look:** Monochrome, sepia, or muted archival cutout plates stacked at distinct Z-depths for true 2.5D parallax, drifting sky haze/clouds, smoothly eased virtual camera glides (ease-in/out on every move), yellow/amber highlighter date tags, serif titles, and subtle prop/figure micro-motion.
+- **Best method:** Remotion (CSS 3D perspective / layered parallax plates) or `@remotion/three` flat cutout planes, paired with eased camera curves and atmospheric sound design.
+- **Skills to load:** `shot-director` *(camera easing & story blocking)*, `lemo-opuscar` *(archival/documentary `STYLE.md` refs only — never redistribute)*, Workflow #1 + #2 + #5 in [WORKFLOW_LIBRARY.md](WORKFLOW_LIBRARY.md).
+- **Runs on:** Author and preview at 720p in Remotion Studio on this Mac; render final MP4 in Linux cloud / Modal.
+- **Best Smart App PH videos:** Emotional brand-origin mini-docs, small-business history reels (*"Paano nagsimula ang sari-sari store..."*), milestone stories, and thoughtful founder narratives.
+- **Starter brief:**
+  > Make a 25-second 9:16 **2.5D Sepia Archival Documentary** reel for Smart App PH. Original story: *"From handwritten ledger to pocket counter"* inside a classic Filipino neighborhood corner store across three decades. Layer sepia foreground counter, mid-ground shopkeeper silhouette, and distant barangay street plates at separate Z-depths with gentle eased camera push-in (`ease-in/out` on both layers and camera). Highlight key years (*"1998"*, *"2015"*, *"2026"*) with subtle amber `#F59E0B` marker sweeps before shifting into crisp `#0F766E` full color on the modern Smart App PH closing shot. Calm Taglish narration recorded in mono (Workflow #5).
 
