@@ -7,6 +7,10 @@ Outputs 44.1 kHz, 16-bit mono PCM WAV files into assets/audio/sfx/ by default:
   - count.wav  : rhythmic rolling-number blips (~1.20s)
   - whoosh.wav : smooth air slide / card swipe (~0.55s)
   - zoom.wav   : gentle upward swell for camera push-in / reveal (~0.50s)
+  - stamp.wav  : rubber-stamp ink thud on paper (~0.18s)
+  - pop.wav    : crisp soft card/notification pop (~0.11s)
+  - ding.wav   : warm clear bell chime for wins/reveals (~0.75s)
+  - typing.wav : short burst of crisp keyboard taps (~0.95s)
 
 Zero third-party dependencies (wave, math, random, struct, argparse, pathlib).
 """
@@ -199,12 +203,95 @@ def make_zoom(rng: random.Random) -> List[float]:
     return _fade_edges(out, 0.006, 0.020)
 
 
+def make_stamp(rng: random.Random) -> List[float]:
+    """Punchy rubber-stamp ink thud on paper cardstock (~0.18s)."""
+    duration = 0.18
+    n = int(duration * SAMPLE_RATE)
+    out: List[float] = []
+    state = [0.0, 0.0, 0.0]
+    phase = 0.0
+    for i in range(n):
+        t_s = i / SAMPLE_RATE
+        # Low cardstock punch (160 Hz -> 52 Hz rapid drop)
+        freq = 52.0 + 108.0 * math.exp(-t_s * 38.0)
+        phase += 2.0 * math.pi * freq / SAMPLE_RATE
+        thud = math.sin(phase) * math.exp(-t_s * 28.0) * 0.95
+        # Short rubber slap transient
+        slap = _one_pole_band(rng.uniform(-1.0, 1.0), state, 0.35, 0.68) * math.exp(-t_s * 120.0) * 0.65
+        # Faint dry paper tick tail
+        tail = math.sin(2.0 * math.pi * 420.0 * t_s) * math.exp(-t_s * 75.0) * 0.18
+        out.append(thud + slap + tail)
+    return _fade_edges(out, 0.001, 0.015)
+
+
+def make_pop(rng: random.Random) -> List[float]:
+    """Clean rounded card/notification pop (~0.11s)."""
+    duration = 0.11
+    n = int(duration * SAMPLE_RATE)
+    out: List[float] = []
+    phase = 0.0
+    for i in range(n):
+        t_s = i / SAMPLE_RATE
+        freq = 280.0 + 460.0 * (1.0 - math.exp(-t_s * 42.0))
+        phase += 2.0 * math.pi * freq / SAMPLE_RATE
+        env = math.exp(-t_s * 34.0)
+        click = rng.uniform(-1.0, 1.0) * math.exp(-t_s * 320.0) * 0.22
+        out.append(math.sin(phase) * env * 0.85 + click)
+    return _fade_edges(out, 0.001, 0.010)
+
+
+def make_ding(rng: random.Random) -> List[float]:
+    """Clear warm reveal chime (~0.75s)."""
+    duration = 0.75
+    n = int(duration * SAMPLE_RATE)
+    out: List[float] = []
+    for i in range(n):
+        t_s = i / SAMPLE_RATE
+        s = (
+            math.sin(2.0 * math.pi * 1046.5 * t_s) * math.exp(-t_s * 4.5) * 0.65
+            + math.sin(2.0 * math.pi * 1567.98 * t_s) * math.exp(-t_s * 6.5) * 0.35
+            + math.sin(2.0 * math.pi * 2093.0 * t_s) * math.exp(-t_s * 9.5) * 0.20
+            + rng.uniform(-1.0, 1.0) * math.exp(-t_s * 450.0) * 0.08
+        )
+        out.append(s)
+    return _fade_edges(out, 0.0015, 0.030)
+
+
+def make_typing(rng: random.Random) -> List[float]:
+    """Natural short burst of keyboard taps for comment typing CTA (~0.95s)."""
+    duration = 0.95
+    n = int(duration * SAMPLE_RATE)
+    out = [0.0] * n
+    # 9 uneven taps corresponding roughly to "SMART APP"
+    offsets = [0.03, 0.12, 0.22, 0.31, 0.41, 0.56, 0.66, 0.76, 0.85]
+    key_len = int(0.038 * SAMPLE_RATE)
+    for idx, ht in enumerate(offsets):
+        start = int(ht * SAMPLE_RATE)
+        state = [0.0, 0.0, 0.0]
+        base_f = 1350.0 + (idx % 3) * 180.0
+        vol = 0.72 + rng.uniform(-0.12, 0.14)
+        for j in range(key_len):
+            pos = start + j
+            if pos >= n:
+                break
+            ts = j / SAMPLE_RATE
+            env = math.exp(-ts * 165.0)
+            click = _one_pole_band(rng.uniform(-1.0, 1.0), state, 0.55, 0.72) * 0.8
+            thock = math.sin(2.0 * math.pi * (base_f * 0.35) * ts) * math.exp(-ts * 110.0) * 0.45
+            out[pos] += (click + thock) * env * vol
+    return _fade_edges(out, 0.001, 0.015)
+
+
 GENERATORS: dict[str, Callable[[random.Random], List[float]]] = {
     "tear": make_tear,
     "tick": make_tick,
     "count": make_count,
     "whoosh": make_whoosh,
     "zoom": make_zoom,
+    "stamp": make_stamp,
+    "pop": make_pop,
+    "ding": make_ding,
+    "typing": make_typing,
 }
 
 
@@ -256,3 +343,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

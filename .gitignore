@@ -21,6 +21,19 @@ remotion/dist/
 # Local-only reference docs (CC BY-NC 4.0 — do not redistribute publicly)
 references/lemo-opuscar/
 
+# Per-video heavy media (stored on Google Drive, never committed)
+remotion/public/stamp-story/clips/*
+!remotion/public/stamp-story/clips/.gitkeep
+remotion/public/stamp-story/audio/*
+!remotion/public/stamp-story/audio/.gitkeep
+
+# Heavy assets in shared library (>2 MB go on Google Drive and are linked in INDEX.md)
+assets/library/**/*.psd
+assets/library/**/*.mov
+assets/library/**/*.mp4
+assets/library/**/*.wav
+assets/library/**/*.zip
+
 # OS / Python
 .DS_Store
 __pycache__/
