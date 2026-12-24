@@ -30,6 +30,7 @@ python tools/motion-kit/demo.py             # 9 second reel with music and sound
 | `stills.py` | The same looks for pictures: posters (1080x1350), carousel slides, stories (1080x1920) |
 | `demo.py` | A small working example to copy |
 | `qc.py` | Checks a finished file: size, loudness, black or frozen parts, and any QR code that can still be read |
+| `patch_ending.py` | Redraws only the last scene of a finished video. For small fixes on the closing card |
 | `fonts/` | 22 open fonts, see `fonts/SOURCES.md` |
 | `assets-local/` | Your recordings and screens. Git ignores it. Never commit it |
 

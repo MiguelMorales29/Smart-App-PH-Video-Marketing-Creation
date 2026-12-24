@@ -4,6 +4,9 @@ Newest first. One line per change: what, why, where. Add to it in the same commi
 
 ## 2026-12-24
 
+- **Added** `tools/motion-kit/patch_ending.py`: redraws only the closing card of a finished video, keeps the rest and the sound.
+- **Changed** `hero()` in `tools/poster-kit/poster.py`: new `fe` option fades the sides of a 3D picture when its shadow is cut by the frame.
+- **Logged** lessons from the 120 post batch in both files under `docs/logs/`.
 - **Added** `tools/poster-kit/` and skill `promo-poster`: ad-style posters with 3D heroes made in Blender from Python, CC0 Poly Haven models, block lettering, stickers and price tabs. Log: `docs/logs/2026-12-24-posters.md`.
 - **Added** 25 more display fonts, all with a ₱ sign. `tools/motion-kit/fonts/make_fonts.py` draws the sign when a font has none.
 - **Added** `tools/motion-kit/`: our own engine for no-voice reels, loops, long feature videos, posters, carousels and stories from real app screens.

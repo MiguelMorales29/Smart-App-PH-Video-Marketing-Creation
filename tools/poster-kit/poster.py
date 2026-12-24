@@ -2,9 +2,13 @@
 from art import *
 import random
 CUT=HERE+'/cut/'
-def hero(c,n,x,y,w,a=1,rot=0,crop=None):
-    """a 3D render, x y = centre"""
-    p=f'{HERE}/3d/{n}.png';im=img(p);h=w*im.height()/im.width();c.save();c.translate(x,y);c.rotate(rot);c.drawImageRect(im,skia.Rect.MakeWH(im.width(),im.height()),RC(-w/2,-h/2,w,h),CUB,skia.Paint(AntiAlias=True));c.restore()
+def hero(c,n,x,y,w,a=1,rot=0,fe=0):
+    """a 3D render, x y = centre. fe = share of the width that fades at each side, for shadows cut off by the frame"""
+    p=f'{HERE}/3d/{n}.png';im=img(p);h=w*im.height()/im.width();c.save();c.translate(x,y);c.rotate(rot);r_=RC(-w/2,-h/2,w,h)
+    if fe:c.saveLayer(r_)
+    c.drawImageRect(im,skia.Rect.MakeWH(im.width(),im.height()),r_,CUB,skia.Paint(AntiAlias=True))
+    if fe:c.drawRect(r_,skia.Paint(BlendMode=skia.BlendMode.kDstIn,Shader=skia.GradientShader.MakeLinear([(-w/2,0),(w/2,0)],[C('#000000',0),C('#000000'),C('#000000'),C('#000000',0)],[0,fe,1-fe,1])));c.restore()
+    c.restore()
 def ph(c,p,x,y,h,rot=0,sh=.45,flip=False,a=1):
     """photo cut-out with a soft drop shadow"""
     im=img(p if p[0]=='/' else CUT+p+'.png');w=h*im.width()/im.height();c.save();c.translate(x,y);c.rotate(rot);c.scale(-1 if flip else 1,1);q=skia.Paint(AntiAlias=True)
