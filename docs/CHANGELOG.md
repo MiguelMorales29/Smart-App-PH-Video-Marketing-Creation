@@ -2,6 +2,11 @@
 
 Newest first. One line per change: what, why, where. Add to it in the same commit as the change.
 
+## 2026-12-25
+
+- **Added** skill `taglish-captions`: English-first Taglish for titles, on-screen words and captions, with a caption shape and hashtags per shop and feature.
+- **Added** `tools/motion-kit/strip.py`: frames of many videos in one picture, to check words and layout.
+
 ## 2026-12-24
 
 - **Added** `tools/motion-kit/patch_ending.py`: redraws only the closing card of a finished video, keeps the rest and the sound.
