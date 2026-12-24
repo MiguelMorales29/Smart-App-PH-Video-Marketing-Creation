@@ -21,6 +21,7 @@
 | 9 | [Paper-Grid Collage Explainer](#9-paper-grid-collage-explainer) | Remotion (+ Python procedural SFX) | Studio preview + local SFX (render in cloud) | Explainer / Promo |
 | 10 | [2.5D Sepia Archival Documentary](#10-25d-sepia-archival-documentary) | Remotion (2.5D parallax layers) | Studio preview (render in cloud) | Documentary / Story |
 | 11 | [Real App Motion Kit looks](#11-real-app-motion-kit-looks) | `tools/motion-kit` (Python + Skia) | Previews local; full render in cloud | No-voice promos, feature explainers, post batches |
+| 12 | [Pinoy Ad Posters](#12-pinoy-ad-posters) | `tools/poster-kit` (Skia + Blender) | 2D local; 3D in cloud | Feature posters for FB and IG |
 
 ---
 
@@ -170,3 +171,29 @@ Added Dec 24, 2026. These start from real storefront and dashboard screens, not 
 - **Runs on:** contact sheets anywhere; full renders in the cloud.
 - **Starter brief:**
   > Make a 25-second 9:16 reel with the motion kit for a coffee shop. One point: customers get a notification when a new drink is out. Show the dashboard message being written, the phone receiving it, then storefront beside dashboard with the monthly price. Look `kape`, music `lofi`, no voice.
+
+---
+
+## 12. Pinoy Ad Posters
+
+Added Dec 24, 2026. Big food and telco ad energy, with formats every Filipino knows.
+
+| Format | Sells | Hook |
+|---|---|---|
+| Combo tray | Whole system | Kumpletong combo |
+| Long receipt from an old register | One price | Isang bayad, lahat kasama |
+| Table sign, burger and phone | QR orders | Scan. Order. Tapos! |
+| Megaphone and notifications | Push notif | Isang send, balik ang suki! |
+| Two phones | Website and app | May website ka na, may app ka pa! |
+| Old register beside phone | POS | May POS ka na sa phone mo! |
+| Giant 0% | No commission | Walang kaltas ang benta mo |
+| Rubber stamp on a card | Loyalty | Balik nang balik ang suki mo |
+| Sachets | Whole system | Hindi tingi, buo na |
+| Jeepney route board | Feature list | Byaheng asenso |
+| Bio-data form | Feature list | Bio-data ng shop |
+| Tabloid front page | POS and inventory | Notebook, nagretiro na! |
+| Congratulations tarpaulin | Regulars list | Suki of the month |
+| Magazine cover | Clothing store | May sariling store na ang brand mo |
+| Liga line-up | Five features | Starting five ng shop mo |
+
+- **Skill:** `promo-poster`.

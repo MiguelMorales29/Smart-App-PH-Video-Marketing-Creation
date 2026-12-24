@@ -4,6 +4,8 @@ Newest first. One line per change: what, why, where. Add to it in the same commi
 
 ## 2026-12-24
 
+- **Added** `tools/poster-kit/` and skill `promo-poster`: ad-style posters with 3D heroes made in Blender from Python, CC0 Poly Haven models, block lettering, stickers and price tabs. Log: `docs/logs/2026-12-24-posters.md`.
+- **Added** 25 more display fonts, all with a ₱ sign. `tools/motion-kit/fonts/make_fonts.py` draws the sign when a font has none.
 - **Added** `tools/motion-kit/`: our own engine for no-voice reels, loops, long feature videos, posters, carousels and stories from real app screens.
 - **Added** `tools/music/`: original background music in 12 kinds at any length.
 - **Added** `tools/sfx/cc0/`: 69 public domain sound effects, with placement rules.

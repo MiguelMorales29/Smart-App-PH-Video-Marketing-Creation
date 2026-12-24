@@ -80,6 +80,7 @@ and the skill's author has not tested it on Intel Macs.
 |---|---|
 | What changed and when | [docs/CHANGELOG.md](docs/CHANGELOG.md), details in `docs/logs/` |
 | Make posts or videos from app screens | skill `smartapp-motion-kit`, code in `tools/motion-kit/` |
+| Promo posters | skill `promo-poster`, code in `tools/poster-kit/` |
 | Music and sound | skill `music-and-sfx`, `tools/music/`, `tools/sfx/` |
 | One interface or chart animation in HTML | skill `motion-effects` |
 | Story, camera and 3D | skills `shot-director`, `video-shotcraft`, `threejs`, `react-three-rapier` |

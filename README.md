@@ -13,6 +13,7 @@ Toolkit for Smart App PH marketing: reels, loops, feature videos, posters, carou
 | Folder | What it holds |
 |---|---|
 | `tools/motion-kit/` | Video and picture engine for real app screens. Try `python tools/motion-kit/demo.py --sheet` |
+| `tools/poster-kit/` | Ad-style posters with 3D heroes. Try `python tools/poster-kit/demo.py` |
 | `tools/music/` | Original background music in 12 kinds |
 | `tools/sfx/` | Sound effects: a CC0 pack and a small maker |
 | `.agents/skills/` | Skills for agents: watching videos, motion, sound, 3D, shots, pixel art |
@@ -26,6 +27,7 @@ What changed and when: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 - `watch` skill from [bradautomates/claude-video](https://github.com/bradautomates/claude-video) (MIT)
 - `motion-effects` skill from [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) (MIT)
 - Sound effects from [soundza/soundkit](https://github.com/soundza/soundkit) (CC0)
+- 3D models and studio lights from [Poly Haven](https://polyhaven.com) (CC0), downloaded when needed
 - Fonts under the SIL Open Font License, see `tools/motion-kit/fonts/SOURCES.md`
 
 Finished videos live in Google Drive. No videos, keys or private files in this repo.

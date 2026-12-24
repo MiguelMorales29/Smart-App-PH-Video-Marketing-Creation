@@ -26,4 +26,7 @@ The OFL text and copyright line of each family is in its Fontsource package (`@f
 | PX | Press Start 2P | no |
 | IS | Instrument Serif Italic | yes |
 
-When a font has no ₱, the kit draws only that sign in Plus Jakarta Sans.
+Poster fonts added later the same day: SH Shrikhand, AS Alfa Slab One, BU Bungee, LI Lilita One, TI Titan One, RM Rammetto One, UL Ultra, PF and PFI Playfair Display Black, OSB Old Standard Bold, UF UnifrakturCook, BC and BCI Barlow Condensed, SX Saira Extra Condensed Black, PM Permanent Marker, SE Special Elite, YT Yellowtail, KS Kaushan Script, CH Chango, RS Racing Sans One, LO Lobster, BV Bevan, PO Passion One Black, SW Sansita Swashed Black, KA Kalam Bold, LG League Gothic.
+These all have a ₱. Where the original had none, `make_fonts.py` drew it from the font's own P, which the OFL allows.
+
+When a font still has no ₱, the kit draws only that sign in Plus Jakarta Sans.
