@@ -25,7 +25,7 @@ node vendor/pixelfx/tools/render.mjs spawn/coin-drop --mp4 --gif --scale 6 --out
 node vendor/pixelfx/tools/render.mjs pickups/collect-burst --sheet --out renders/pixelfx
 
 # Recolor with Smart App PH palette
-node vendor/pixelfx/tools/render.mjs spawn/coin-drop --opts '{"palette":["#0B1315","#0F766E","#F59E0B","#FDE68A","#FFFFFF"]}' --gif --scale 6 --out renders/pixelfx
+node vendor/pixelfx/tools/render.mjs spawn/coin-drop --opts '{"palette":["#0B1633","#0047FF","#2DE8B3","#FDE68A","#FFFFFF"]}' --gif --scale 6 --out renders/pixelfx
 ```
 
 Then composite the exported GIF/MP4/PNG inside a Remotion `<Sequence>` (or b-roll slot) and apply Smart App PH colors from `STYLE_GUIDE.md`.

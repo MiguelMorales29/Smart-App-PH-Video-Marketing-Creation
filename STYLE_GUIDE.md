@@ -8,6 +8,12 @@
 - **Language:** Natural Taglish (conversational Tagalog + English). Keep on-screen text short, punchy, and easy to scan on a phone.
 - **Format:** 9:16 vertical (`1080×1920`) for Reels, TikTok, and YouTube Shorts.
 
+## Brand colours and font
+
+- Blue `#0047FF`, mint `#2DE8B3`, navy `#0B1633`, white. Font: Plus Jakarta Sans.
+- Older notes said teal and amber. That was wrong and was corrected on Dec 24, 2026.
+- Titles that hook: Archivo Expanded Black, Bricolage Grotesque, Unbounded. Captions: Montserrat Black. All have the ₱ sign.
+
 ## Default Reel Structure (`SmartAppReel`)
 
 - **Hook (`0–3s`):** Clear problem or bold outcome in large text on the first frame. No slow fades before the hook appears.
@@ -40,5 +46,9 @@ Add an entry after every finished video:
 - **Rule to keep for next video:**
 ```
 
-*(No videos logged yet.)*
+### 2026-12-24 · 100 posts, batch 1 (visual posts) and batch 2 (system posts)
+- **What worked:** real storefront beside real dashboard, bold readable type, a different look per shop, small realistic rewards.
+- **Corrections / feedback:** the first cut did not use the raw recordings enough and some posts were confusing about what ₱399 pays for. AI voices from open-source models sound fake: voices are made by hand.
+- **Rule to keep for next video:** show storefront and dashboard together, end with "Comment SMART APP" and ₱399 a month, no ₱100 off for a water station (free tube ice instead), final export in 1080p only.
+
 

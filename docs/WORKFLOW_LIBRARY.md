@@ -15,6 +15,7 @@
 | 3 | [Automated Film QA & Starter-Kit Lock](#3-automated-film-qa--starter-kit-lock) | Catching regressions after your first winning cut & freezing a kit | Mac (`ffmpeg` checks) → Cloud (full QA) | Recurring series & explainers |
 | 4 | [Procedural Python SFX Synthesis](#4-procedural-python-sfx-synthesis) | Free, beat-accurate paper/counter/whoosh WAVs with zero licensing risk | Mac (instant, stdlib Python) | Companion to Openverse |
 | 5 | [Hybrid Asset-First / Audio-Locked Assembly](#5-hybrid-asset-first--audio-locked-assembly) | Authentic Taglish voiceover + real Smart App PH UI captures | Mac (record + preview) → Cloud (final MP4) | Promo, Story, Explainer |
+| 6 | [Batch of Posts, No Voice](#6-batch-of-posts-no-voice) | Many posts in one run from real app screens | Cloud | Smart App motion kit looks (style 11) |
 
 > **Paid MCP Autopilot: deferred.** Fully autonomous asset generation via paid MCPs (image cutouts + multi-take TTS voiceovers like Higgsfield, ElevenLabs, Fish Audio, Magnific, TopView) is **not active** in our toolkit right now. We stay on free, code-driven + recorded workflows. See [FUTURE_SETUP.md](FUTURE_SETUP.md) for status and notes.
 
@@ -39,7 +40,7 @@ Distill real motion-design principles from short reference clips so the AI doesn
   > 2. The **virtual camera** must also ease in and ease out on every single move.
   > 3. Use smooth, motivated transitions between scenes (no slideshow cuts).
   >
-  > Do **not** copy any characters, logos, brands, or text from the clips — Smart App PH videos use original Filipino shop worlds and `#0F766E` / `#F59E0B` / `#0B1315` branding.
+  > Do **not** copy any characters, logos, brands, or text from the clips — Smart App PH videos use original Filipino shop worlds and `#0047FF` / `#2DE8B3` / `#0B1633` branding.
 
 ---
 
@@ -61,7 +62,7 @@ Our default workflow for every reel so nothing gets built before the Taglish scr
   >
   > Details:
   > - Topic: *[e.g., manual notebook vs Smart App PH daily sales summary]*
-  > - Audience: Filipino shop owners (natural Taglish copy, `#0F766E` teal, `#F59E0B` amber, `#0B1315` dark or cream grid backdrop per style).
+  > - Audience: Filipino shop owners (natural Taglish copy, `#0047FF` blue, `#2DE8B3` mint, `#0B1633` dark or cream grid backdrop per style).
   > - SFX: pair Openverse licensed bed/hits with procedural WAVs from `tools/sfx/make_sfx.py`.
   >
   > Process (two gates — stop at each):
@@ -125,3 +126,22 @@ Build videos around a **real human Taglish voiceover** and **real Smart App PH s
 - **Best for:** Promo, Story, Explainer, Documentary — default whenever Juan or a shop owner records real Taglish audio.
 - **Smart App PH starter prompt:**
   > Use **Hybrid Asset-First / Audio-Locked Assembly**. The real Taglish voiceover is at `assets/audio/<vo-file>.wav` and visuals/screenshots are in `assets/broll/`. Probe the audio duration and map every scene cut, Taglish caption chunk, and SFX beat strictly to the voiceover pacing. Do not invent or replace the voiceover. Keep captions inside the 9:16 safe zone and preview at 720p in Remotion Studio before handing off for cloud render.
+
+---
+
+## 6. Batch of Posts, No Voice
+
+Added Dec 24, 2026, after 100 posts were made this way.
+
+- **Steps:**
+  1. **Gather:** download the raw recordings, make contact sheets, list which screens are clean to show. Mark every frame that has an old address or a QR code.
+  2. **Map:** one table with post number, shop type, feature, format, hook, look, music. Mix so that no two neighbours share a look or a shop.
+  3. **Cut-outs:** crop single dashboard cards for close-ups.
+  4. **Build** each post as scenes, check it as a contact sheet, fix, then queue the renders three at a time.
+  5. **Quality check** every file with `tools/motion-kit/qc.py --ban <old domain>`.
+  6. **Captions and dates:** 6 to 8 posts a day over all platforms, at most 4 on the Facebook feed plus 1 story.
+  7. **Deliver:** one Drive folder per day, a schedule sheet, captions beside the files. Juan schedules them himself.
+  8. **Log** the batch in `docs/logs/`.
+- **Tools / skills:** `smartapp-motion-kit`, `music-and-sfx`, `tools/motion-kit`, `tools/music`.
+- **Runs on:** Linux cloud. Four CPU cores make about 25 seconds of finished 1080p video a minute.
+- **Rules:** real app screens in every video, sample numbers labelled, rewards a small shop can really afford, no old address or QR anywhere.

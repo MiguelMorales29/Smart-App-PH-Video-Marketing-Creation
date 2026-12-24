@@ -5,10 +5,10 @@ import {Physics, RigidBody, CuboidCollider} from '@react-three/rapier';
 
 // Smart App PH colors from STYLE_GUIDE.md / SmartAppReel
 const COLORS = {
-  primary: '#0F766E',
-  accent: '#F59E0B',
-  background: '#0B1315',
-  surface: '#132024',
+  primary: '#0047FF',
+  accent: '#2DE8B3',
+  background: '#0B1633',
+  surface: '#13214A',
   text: '#F8FAFC',
   muted: '#94A3B8',
 };
@@ -37,9 +37,9 @@ const CoinStackScene: React.FC = () => {
 
   const coins = useMemo<CoinSpec[]>(
     () => [
-      {key: 'c1', position: [-0.9, 3.6, 0.1], rotation: [0.3, 0.1, 0.2], radius: 0.42, thickness: 0.1, color: '#F59E0B'},
+      {key: 'c1', position: [-0.9, 3.6, 0.1], rotation: [0.3, 0.1, 0.2], radius: 0.42, thickness: 0.1, color: '#2DE8B3'},
       {key: 'c2', position: [-0.1, 4.7, -0.2], rotation: [0.8, 0.4, 0.1], radius: 0.46, thickness: 0.11, color: '#FBBF24'},
-      {key: 'c3', position: [0.75, 5.5, 0.25], rotation: [0.2, 0.9, 0.5], radius: 0.42, thickness: 0.1, color: '#F59E0B'},
+      {key: 'c3', position: [0.75, 5.5, 0.25], rotation: [0.2, 0.9, 0.5], radius: 0.42, thickness: 0.1, color: '#2DE8B3'},
       {key: 'c4', position: [-0.35, 6.4, 0.35], rotation: [1.1, 0.2, 0.4], radius: 0.48, thickness: 0.11, color: '#D97706'},
       {key: 'c5', position: [0.35, 7.2, -0.15], rotation: [0.5, 0.7, 0.9], radius: 0.44, thickness: 0.1, color: '#FBBF24'},
     ],
@@ -170,7 +170,7 @@ export const CoinDrop3D: React.FC = () => {
           bottom: 220,
           padding: '22px 30px',
           borderRadius: 24,
-          backgroundColor: 'rgba(19, 32, 36, 0.92)',
+          backgroundColor: 'rgba(19, 33, 74, 0.92)',
           borderLeft: `8px solid ${COLORS.accent}`,
           fontSize: 30,
           fontWeight: 700,

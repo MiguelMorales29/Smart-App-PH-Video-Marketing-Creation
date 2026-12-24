@@ -25,3 +25,6 @@ references/lemo-opuscar/
 .DS_Store
 __pycache__/
 *.pyc
+
+# Motion kit: your own recordings and screens stay on your machine
+tools/motion-kit/assets-local/

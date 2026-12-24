@@ -74,6 +74,21 @@ and the skill's author has not tested it on Intel Macs.
 - Check [docs/FUTURE_SETUP.md](docs/FUTURE_SETUP.md) before suggesting a new tool, and keep it up to date.
 - For reference videos, use `watch --engine local` for visuals and transcript and the `audio-scan` skill for sound; Gemini is used for audio only.
 
+## Where things are
+
+| Need | Go to |
+|---|---|
+| What changed and when | [docs/CHANGELOG.md](docs/CHANGELOG.md), details in `docs/logs/` |
+| Make posts or videos from app screens | skill `smartapp-motion-kit`, code in `tools/motion-kit/` |
+| Music and sound | skill `music-and-sfx`, `tools/music/`, `tools/sfx/` |
+| One interface or chart animation in HTML | skill `motion-effects` |
+| Story, camera and 3D | skills `shot-director`, `video-shotcraft`, `threejs`, `react-three-rapier` |
+| Pixel art | skill `pixelfx` |
+| Study a reference video | skills `watch`, `audio-scan` |
+| Brand, feedback and lessons | [STYLE_GUIDE.md](STYLE_GUIDE.md) |
+
+**Keep the log:** after any change to skills, tools, styles or rules, add a dated line to `docs/CHANGELOG.md` in the same commit.
+
 ## Branches: one branch per video
 
 Juan's Mac (Antigravity) and Claude's cloud side both work on this repo, so each

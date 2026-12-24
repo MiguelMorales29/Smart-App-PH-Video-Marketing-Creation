@@ -9,12 +9,12 @@ import {
 
 // Adapted from video-shotcraft recipe: `opening/spotlight-hero-card`
 // Styled strictly in Smart App PH colors from STYLE_GUIDE.md / SmartAppReel:
-// primary #0F766E, accent #F59E0B, background #0B1315, surface #132024, text #F8FAFC, muted #94A3B8.
+// primary #0047FF, accent #2DE8B3, background #0B1633, surface #13214A, text #F8FAFC, muted #94A3B8.
 const COLORS = {
-  primary: '#0F766E',
-  accent: '#F59E0B',
-  background: '#0B1315',
-  surface: '#132024',
+  primary: '#0047FF',
+  accent: '#2DE8B3',
+  background: '#0B1633',
+  surface: '#13214A',
   text: '#F8FAFC',
   muted: '#94A3B8',
 };
@@ -205,7 +205,7 @@ export const ShotCraftSpotlightTest: React.FC = () => {
                 inset: 0,
                 borderRadius: 36,
                 border: `2px dashed ${COLORS.accent}`,
-                backgroundColor: 'rgba(15, 118, 110, 0.08)',
+                backgroundColor: 'rgba(0, 71, 255, 0.08)',
                 opacity: lift > 0.05 ? 0.9 : 0,
               }}
             />
@@ -392,7 +392,7 @@ export const ShotCraftSpotlightTest: React.FC = () => {
         <AbsoluteFill
           style={{
             pointerEvents: 'none',
-            background: `radial-gradient(circle at ${spotX}% ${spotY}%, transparent 18%, rgba(11, 19, 21, ${dimOpacity}) 56%)`,
+            background: `radial-gradient(circle at ${spotX}% ${spotY}%, transparent 18%, rgba(11, 22, 51, ${dimOpacity}) 56%)`,
           }}
         />
       )}

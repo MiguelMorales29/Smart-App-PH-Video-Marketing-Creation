@@ -1,0 +1,21 @@
+# Changelog
+
+Newest first. One line per change: what, why, where. Add to it in the same commit as the change.
+
+## 2026-12-24
+
+- **Added** `tools/motion-kit/`: our own engine for no-voice reels, loops, long feature videos, posters, carousels and stories from real app screens.
+- **Added** `tools/music/`: original background music in 12 kinds at any length.
+- **Added** `tools/sfx/cc0/`: 69 public domain sound effects, with placement rules.
+- **Added** `tools/motion-kit/qc.py`: checks size, loudness, frozen parts and leftover QR codes.
+- **Added** skills `smartapp-motion-kit`, `music-and-sfx`, and `motion-effects` (MIT, copied from charlie947/motion-graphics-skills).
+- **Added** style 11 and workflow 6 (batch of posts, no voice).
+- **Fixed** brand colours in the docs and Remotion templates: blue `#0047FF`, mint `#2DE8B3`, navy `#0B1633`. They were teal and amber by mistake.
+- **Added** seven checked tools to `docs/FUTURE_SETUP.md` with licence and when to use them.
+- **Added** this changelog, `docs/logs/`, and the "Where things are" table in `AGENTS.md`.
+
+## 2026-12-22 and before
+
+- Sound effect maker `tools/sfx/make_sfx.py`, workflow library, style library with 10 styles.
+- Skills: `watch`, `audio-scan`, `threejs`, `react-three-rapier`, `shot-director`, `video-shotcraft`, `lemo-opuscar`, `pixelfx`.
+- Rule: one branch per video, `main` holds the toolkit only.

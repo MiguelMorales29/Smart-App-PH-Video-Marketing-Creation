@@ -30,5 +30,5 @@ Project dependencies are installed in `remotion/package.json` (MIT license):
 ## Notes
 
 - Keep scenes small (5–15 rigid bodies) so software WebGL renders fast on cloud CPUs.
-- Keep brand colors aligned with `STYLE_GUIDE.md` (`#0F766E` primary, `#F59E0B` accent, `#0B1315` background).
+- Keep brand colors aligned with `STYLE_GUIDE.md` (`#0047FF` primary, `#2DE8B3` accent, `#0B1633` background).
 

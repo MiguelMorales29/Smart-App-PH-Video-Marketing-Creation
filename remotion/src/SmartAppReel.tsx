@@ -50,10 +50,10 @@ export type SmartAppReelProps = z.infer<typeof smartAppReelSchema>;
 
 export const defaultSmartAppReelProps: SmartAppReelProps = {
   brandName: 'Smart App PH',
-  primaryColor: '#0F766E',
-  accentColor: '#F59E0B',
-  backgroundColor: '#0B1315',
-  surfaceColor: '#132024',
+  primaryColor: '#0047FF',
+  accentColor: '#2DE8B3',
+  backgroundColor: '#0B1633',
+  surfaceColor: '#13214A',
   textColor: '#F8FAFC',
   mutedTextColor: '#94A3B8',
 
@@ -306,7 +306,7 @@ const BrollScene: React.FC<SmartAppReelProps> = ({
               flexDirection: 'column',
               justifyContent: 'space-between',
               boxSizing: 'border-box',
-              background: `linear-gradient(160deg, ${surfaceColor} 0%, #0E1B1E 100%)`,
+              background: `linear-gradient(160deg, ${surfaceColor} 0%, #0D1A3D 100%)`,
             }}
           >
             <div
@@ -344,7 +344,7 @@ const BrollScene: React.FC<SmartAppReelProps> = ({
                       alignItems: 'center',
                       padding: '28px 32px',
                       borderRadius: 24,
-                      backgroundColor: '#0B1315',
+                      backgroundColor: '#0B1633',
                       border: '1px solid rgba(248, 250, 252, 0.1)',
                       transform: `translateY(${interpolate(rowIn, [0, 1], [20, 0])}px)`,
                       opacity: rowIn,
@@ -539,7 +539,7 @@ const CtaOutroScene: React.FC<SmartAppReelProps> = ({
           padding: '28px 56px',
           borderRadius: 999,
           backgroundColor: accentColor,
-          color: '#0B1315',
+          color: '#0B1633',
           fontSize: 40,
           fontWeight: 800,
           transform: `scale(${btnIn})`,
