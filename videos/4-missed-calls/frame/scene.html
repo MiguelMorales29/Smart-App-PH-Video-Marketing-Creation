@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#0047FF}
+.paper{position:absolute;background:#f4efe4}
+.paper:before{content:"";position:absolute;inset:0;background:url(grain.webp);opacity:.4;mix-blend-mode:multiply}
+.ht{position:absolute;inset:0;background-image:radial-gradient(rgba(11,22,51,.22) 1.6px,transparent 1.7px);background-size:12px 12px}
+.ph{position:absolute;left:180px;top:560px;width:470px;height:780px;background:#0b0b0f;border-radius:64px;padding:16px;transform:rotate(-6deg);box-shadow:0 40px 70px rgba(0,0,0,.5);z-index:3}
+.scr{width:100%;height:100%;border-radius:50px;background:#101318;padding:90px 30px 0;font-family:PJ;color:#fff}
+.scr h5{font-size:40px;margin-bottom:20px}
+.mc{display:flex;justify-content:space-between;align-items:center;padding:22px 6px;border-bottom:1px solid #2a2f3a;font-size:30px}
+.mc span{color:#ff453a}.mc em{font-style:normal;color:#8a8f9a;font-size:24px}
+.title{font-size:92px;color:#0B1633;text-shadow:none;top:300px;z-index:4}
+.minus{position:absolute;right:40px;top:1000px;font-family:AX;font-size:110px;color:#fff;background:#ff3b30;padding:6px 26px;transform:rotate(8deg);z-index:5;box-shadow:0 14px 0 #0B1633}
+.jug{position:absolute;z-index:2;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
+</style></head><body><div id="stage">
+<div class="paper" id="p1" style="left:-40px;top:250px;width:1160px;height:420px;transform:rotate(-3deg)"><div class="ht"></div></div>
+<div class="paper" id="p2" style="left:-30px;top:1240px;width:1150px;height:380px;background:#2DE8B3;transform:rotate(2deg)"><div class="ht"></div></div>
+<img class="jug" src="c-aqualinis_round-container.webp" style="left:700px;top:600px;width:330px;transform:rotate(10deg)">
+<img class="jug" src="c-aqualinis_round-container.webp" style="left:-50px;top:1000px;width:260px;transform:rotate(-14deg)">
+<div class="ph"><div class="scr"><h5>Recents</h5>
+<div class="mc"><div><span>Aling Bebs</span><br><em>missed · 2 galon?</em></div><em>2:14 PM</em></div>
+<div class="mc"><div><span>Unknown</span><br><em>missed</em></div><em>2:21 PM</em></div>
+<div class="mc"><div><span>Ate Mylene</span><br><em>missed · (2)</em></div><em>2:33 PM</em></div>
+<div class="mc"><div><span>Bahay ni Tito Ruel</span><br><em>missed</em></div><em>2:40 PM</em></div>
+</div></div>
+<div class="minus">−₱240</div>
+<div class="title">4 MISSED<br>CALLS.</div>
+<div class="cap" style="top:1330px;color:#0B1633;text-shadow:none">Habang nasa delivery,<br>8 galon ang <span class="kb">napunta sa iba.</span></div>
+</div>
+<script>
+function torn(el,amp){const pts=[];const n=60;for(let i=0;i<=n;i++)pts.push(`${i*100/n}% ${Math.random()*amp}%`);for(let i=n;i>=0;i--)pts.push(`${i*100/n}% ${100-Math.random()*amp}%`);el.style.clipPath=`polygon(${pts.join(',')})`}
+torn(document.getElementById('p1'),4);torn(document.getElementById('p2'),3);
+</script></body></html>
