@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#0B1633}
+.pol{position:absolute;left:300px;top:300px;width:480px;background:#fff;padding:20px 20px 70px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:2}
+.pol img{width:100%;height:470px;object-fit:contain;background:#f1ebe2;display:block}
+.pol p{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:CB;font-size:44px;color:#222}
+.c{position:absolute;background:#f0f2f5;color:#050505;font-family:PJ;font-size:31px;padding:14px 22px;border-radius:30px;box-shadow:0 6px 14px rgba(0,0,0,.35);white-space:nowrap}
+.c b{display:block;font-size:22px;color:#555;margin-bottom:2px}
+.cnt{position:absolute;right:50px;top:300px;font-family:AX;color:#ff3b30;font-size:120px;line-height:.9;text-align:right;transform:rotate(6deg);z-index:3;text-shadow:0 6px 0 #0B1633}
+.cnt small{display:block;font-family:MB;font-size:44px;color:#fff}
+</style></head><body><div id="stage">
+<div id="cm"></div>
+<div class="pol"><img src="c-tala-apparel_terno-sleeve-blouse.webp"><p>₱180 lang!</p></div>
+<div class="cnt">47<small>"MINE"</small></div>
+<div style="position:absolute;left:0;right:0;top:1250px;height:330px;background:linear-gradient(transparent,rgba(11,22,51,.92) 30%,rgba(11,22,51,.92) 75%,transparent)"></div><div class="cap" style="top:1300px">Iisang blouse.<br><span class="k">Sino ang nauna?</span></div>
+</div>
+<script>
+const t=['MINE po','mine ate!!','Mine 🙋‍♀️','MINE size M','mine po kahit L','Mine po ako una','MINE!!!','pa-mine po','mine 😭','Mine ate pm','MINE po pls','mine na!'];
+const nm=['Jen','Kris','Abby','Maricel','Joy','Lyn','Bea','Tin','Ria','Camille','Nica','Pau'];
+let h='';for(let i=0;i<26;i++){const x=(i*173)%760-40,y=820+((i*97)%520)-((i%3)*40),r=((i*37)%14)-7,o=.55+((i*13)%45)/100;
+h+=`<div class="c" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);opacity:${o}"><b>${nm[i%12]} · ${1+(i%5)}s</b>${t[i%12]}</div>`}
+for(let i=0;i<8;i++){const x=(i*211)%700-30,y=280+((i*131)%420);h+=`<div class="c" style="left:${x}px;top:${y}px;transform:rotate(${(i*29)%12-6}deg);opacity:.35"><b>${nm[(i+5)%12]}</b>${t[(i+3)%12]}</div>`}
+document.getElementById('cm').innerHTML=h;
+</script></body></html>

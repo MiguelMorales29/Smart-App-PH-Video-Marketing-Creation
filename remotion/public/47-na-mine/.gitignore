@@ -1,0 +1,4 @@
+audio/*
+!audio/.gitkeep
+clips/*
+!clips/.gitkeep
