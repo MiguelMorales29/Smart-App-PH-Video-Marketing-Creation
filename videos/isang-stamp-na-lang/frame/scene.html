@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:radial-gradient(ellipse at 50% 45%,#b07a4c 0%,#8a5a35 55%,#5e3a22 100%)}
+.wood{position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(0,0,0,.06) 0 3px,transparent 3px 46px),repeating-linear-gradient(88deg,rgba(255,255,255,.04) 0 2px,transparent 2px 120px)}
+.grain{position:absolute;inset:0;background:url(grain.webp);opacity:.25;mix-blend-mode:overlay}
+.card{position:absolute;width:420px;height:250px;background:#f5ecd9;border-radius:14px;box-shadow:0 14px 24px rgba(40,20,5,.45);padding:22px 26px;font-family:PJ;color:#4a3422;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:url(grain.webp);opacity:.35;mix-blend-mode:multiply}
+.card h4{font-family:AN;font-size:40px;letter-spacing:1px;text-transform:uppercase}
+.card .row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.card .s{width:56px;height:56px;border-radius:50%;border:3px dashed #9b7b5a;display:flex;align-items:center;justify-content:center;font-size:30px}
+.card .s.on{border:none;background:radial-gradient(circle,#c0392b 55%,#a5281c 56%);color:#fff;transform:rotate(-12deg)}
+.card .s.last{border:4px dashed #c0392b;background:rgba(192,57,43,.08)}
+.wallet{position:absolute;left:-60px;top:1180px;width:620px;height:420px;background:linear-gradient(#3b2416,#24150c);border-radius:40px;transform:rotate(-8deg);box-shadow:0 30px 50px rgba(0,0,0,.5)}
+.title{font-size:64px}
+.band{position:absolute;left:0;right:0;top:1250px;height:330px;background:linear-gradient(transparent,rgba(30,15,5,.75) 30%,rgba(30,15,5,.75) 75%,transparent)}
+</style></head><body><div id="stage"><div class="wood"></div>
+<div class="wallet"></div>
+<div id="cards"></div>
+<div class="phone" style="left:640px;top:760px;width:390px;transform:rotate(7deg)"><img src="kj_stamp.webp"></div>
+<div class="grain"></div>
+<div class="band"></div><div class="title">14 NA STAMP CARD.</div>
+<div class="cap" style="top:1330px">Lahat, kulang ng <span class="k">isa.</span></div>
+</div>
+<script>
+const shops=['Kapehan sa Kanto','Milk Tea ni Bes','Siomai King','Laba Express','Pan de Ate','Shawarma Bro','Ukay ni Nene','Barbero ni Ka Ben','Hot Silog','Water Plus'];
+const pos=[[40,560,-14],[330,520,9],[60,800,6],[300,760,-10],[20,1040,-4],[330,1000,13],[120,1180,-18],[420,1200,4],[-60,700,20],[200,640,-3]];
+let h='';pos.forEach(([x,y,r],i)=>{let s='';for(let k=0;k<10;k++){s+=`<div class="s ${k<9?'on':'last'}">${k<9?'★':''}</div>`}
+h+=`<div class="card" style="left:${x}px;top:${y}px;transform:rotate(${r}deg) scale(.92)"><h4>${shops[i]}</h4><div class="row">${s}</div></div>`});
+document.getElementById('cards').innerHTML=h;
+</script></body></html>
