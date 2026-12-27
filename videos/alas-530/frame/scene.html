@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:linear-gradient(#070d26 0%,#13235a 40%,#3a4d8f 70%,#e7a070 100%)}
+.clock{position:absolute;top:290px;left:0;right:0;text-align:center;font-family:AX;color:#fff;font-size:150px;letter-spacing:-2px;text-shadow:0 0 40px rgba(45,232,179,.35)}
+.clock small{display:block;font-family:MB;font-size:40px;letter-spacing:6px;color:#9fb3ff}
+.note{position:absolute;left:90px;right:90px;top:560px;background:rgba(245,247,255,.93);border-radius:36px;padding:26px 30px;display:flex;gap:22px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45);font-family:PJ;color:#0B1633}
+.note img{width:96px;height:96px;border-radius:24px;object-fit:cover;flex:none;background:#f3e3c8}
+.note b{font-size:30px;display:block}.note span{font-size:30px;line-height:1.25;display:block}.note i{position:absolute;right:30px;top:24px;font-style:normal;font-size:24px;color:#667}
+</style></head><body><div id="stage">
+<div class="clock"><small>SABADO</small>5:30</div>
+<div class="note"><img src="c-lola-remy_classic-pandesal.webp"><div><b>Lola Remy's Bakery</b><span>Mainit na ang pandesal! 🥖<br>Order na, ready by 6:00.</span></div><i>now</i></div>
+<div class="cap" style="top:1300px">Isang tap. 41 na suki,<br><span class="k">gising na.</span></div>
+</div>
+<script type="module">
+await document.fonts.load('120px AX');await document.fonts.load('60px MB');
+import {setup,THREE,M,box,cyl,person,textTex,plane} from './world.js';
+const {r,scene,cam}=setup({fov:40,exposure:1.1,fog:[0x1a2550,30,75]});
+scene.add(new THREE.HemisphereLight(0x8aa0ff,0x1a1f3a,0.55));
+const moon=new THREE.DirectionalLight(0x9fb3ff,0.7);moon.position.set(10,14,6);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-25,right:25,top:25,bottom:-25});scene.add(moon);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(200,200),M(0x24305e,{r:1}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;scene.add(gnd);
+// streets (cross)
+box(scene,200,0.02,3,M(0x1b2246,{r:1}),0,0.01,0,false);box(scene,3,0.02,200,M(0x1b2246,{r:1}),0,0.01,0,false);
+const walls=[0xd9cbb3,0xbfd3e6,0xe8c9a8,0xc9d8b6,0xe3b8b0,0xd6d0e8];const roofs=[0x8c3b2e,0x3d5a80,0x6b4f3a,0x2f6b5e,0x7a3e5c];
+let lit=0;
+function house(x,z,i,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const w=2.2,d=2.2,h=1.8+((i*13)%3)*0.35;box(g,w,h,d,M(walls[i%walls.length]),0,h/2,0);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(1.75,1.1,4),M(roofs[i%roofs.length]));roof.position.y=h+0.55;roof.rotation.y=Math.PI/4;roof.castShadow=true;g.add(roof);
+ const on=(i*7)%10<6;if(on)lit++;
+ for(const sx of[-0.5,0.5]){box(g,0.5,0.5,0.05,M(on?0xffe2a8:0x2b3557,{e:on?0xffb24d:0,ei:on?1.6:0}),sx,h*0.55,d/2+0.01,false)}
+ if(on){const p=new THREE.Mesh(new THREE.SphereGeometry(0.12,8,8),new THREE.MeshBasicMaterial({color:0x2DE8B3}));p.position.set(0,h+1.6,0);g.add(p);
+   const halo=new THREE.Mesh(new THREE.SphereGeometry(0.32,12,12),new THREE.MeshBasicMaterial({color:0x2DE8B3,transparent:true,opacity:.22}));halo.position.copy(p.position);g.add(halo);}
+}
+let i=0;for(let gx=-4;gx<=4;gx++)for(let gz=-6;gz<=3;gz++){if(Math.abs(gx)<1||(gz===0))continue;if(gx===1&&gz===1)continue;if((gx===1||gx===2)&&gz===2)continue;house(gx*3.6-Math.sign(gx)*0.5,gz*3.6-Math.sign(gz||1)*0.3,i++,0)}
+// bakery at corner (1,1)
+const bk=new THREE.Group();bk.position.set(2.9,0,3.2);scene.add(bk);
+box(bk,3,2.4,2.6,M(0xf3e3c8),0,1.2,0);box(bk,2.4,1.0,0.05,M(0xfff1d6,{e:0xffa040,ei:2.2}),0,1.1,1.31,false);
+const st=textTex([{text:'LOLA REMY',size:92,font:'AX'}],{bg:'#7a3e2a',fg:'#ffe9c7'});plane(bk,st,2.9,0.72,0,2.85,1.32,0,1.1);
+for(let k=0;k<6;k++){const m=box(bk,0.5,0.06,1.0,M(k%2?0xffffff:0x7a3e2a),-1.25+k*0.5,2.05,1.7);m.rotation.x=0.35}
+const pl=new THREE.PointLight(0xffa040,25,8,1.5);pl.position.set(2.9,1.4,5);scene.add(pl);
+// rings
+for(const [rad,op] of [[3,.6],[6,.4],[9.5,.25],[13,.14]]){const ring=new THREE.Mesh(new THREE.RingGeometry(rad,rad+0.18,96),new THREE.MeshBasicMaterial({color:0x2DE8B3,transparent:true,opacity:op}));ring.rotation.x=-Math.PI/2;ring.position.set(2.9,0.05,3.2);scene.add(ring)}
+person(scene,2.2,5.2,0x0047ff,{ry:Math.PI*0.9});person(scene,3.4,5.6,0xf2c14e,{ry:Math.PI*1.1,arm:true});
+cam.position.set(-6,21,26);cam.lookAt(1.5,0,0.5);
+setTimeout(()=>{r.render(scene,cam);console.log('lit houses',lit)},900);
+</script></body></html>
