@@ -1,6 +1,6 @@
 # Isang Stamp na Lang: build brief
 
-- **Shop:** Kapé Juan Coffee (sample shop), owner Ate Joy, customer Bea
+- **Shop:** Kapé Juan Coffee (sample shop), owner Kuya Jun (male voice; Ate Joy is not in this Reel), customer Bea
 - **Feature shown at first glance:** Digital stamp card, plus news sent only to the "Almost there" members
 - **Length:** about 35 s, 1080 x 1920, 30 fps
 - **Style:** Tabletop paper look: wooden table, top-down locked camera like a cooking video, paper cards that move like stop-motion (2-3 frames per pose), hands entering frame, real app screens in a phone lying on the table.
@@ -17,7 +17,7 @@ Cut on the first word of each block. Timings come from the voice file, not from 
 | 03 | A hand lifts a soggy, crumpled card. | Top-down, hand enters from bottom. |
 | 04 | Hands flip through cards from different shops. | Top-down, quick cuts on the beat. |
 | 05 | Cards fade to grey. | Slow zoom out. |
-| 06 | Ate Joy's tablet slides onto the table (ui/kj_new_ipad), her face cutout at the edge. | Top-down. |
+| 06 | Kuya Jun's tablet slides onto the table (ui/kj_new_ipad), his face cutout at the edge. Kuya Jun is a new male owner: make one cutout in the same drawn style as Bea (assets/library rules). | Top-down. |
 | 07 | Members filter Almost there 4 (use stamp-story ui/kj_owner_almost.png if you merge it, else your recording). | Snap zoom into the tablet. |
 | 08 | Write news, Who gets it: Almost there. | Phone fills the frame. |
 | 09 | Typing the news text. | Close on the text field. |
@@ -28,7 +28,7 @@ Cut on the first word of each block. Timings come from the voice file, not from 
 ## Assets on this branch
 
 - `remotion/public/isang-stamp-na-lang/ui/`: real Smart App PH screens (kj_stamp, kj_new_ipad, members, news).
-- `remotion/public/isang-stamp-na-lang/props/`: product photos and cutouts (c-kape-juan_prize, c-kape-juan_iced-barako-muscovado, c-kape-juan_spanish-latte, joy, bea_smile, bea_laugh, bea_worried, grain).
+- `remotion/public/isang-stamp-na-lang/props/`: product photos and cutouts (c-kape-juan_prize, c-kape-juan_iced-barako-muscovado, c-kape-juan_spanish-latte, bea_smile, bea_laugh, bea_worried, grain).
 - Fonts: `tools/motion-kit/fonts/` (Archivo Expanded Black titles, Montserrat Black captions; both have the peso sign).
 - Still needed from you: From "dashboard and storefront": Kapé Juan dashboard Members with the Almost there filter, Write news to Almost there, and the customer stamp card at 9 and 10 of 10. The stamp-story branch already has kj_owner_almost.png and kj_member_9of10.png you can copy from.
 
