@@ -2,6 +2,10 @@
 
 Newest first. One line per change: what, why, where. Add to it in the same commit as the change.
 
+## 2026-12-29
+
+- **Added** skill `paper-collage`, `tools/paper-kit/`, and Style 13 ("Torn Paper Editorial"): Python + Skia torn-paper collage kit (19 CC0 halftone photo cut-outs, 4 drawn characters, receipts, coupons, notes, and still/motion-sheet previewer).
+
 ## 2026-12-28
 
 - **Added** skill `reel3d` and `tools/reel3d/`: frame-exact three.js story Reels (characters, props, cameras, word-timed captions, real app screens in thin device frames, SFX and music mix, 4K covers). Built for the top 5 Reels; lessons from Juan's notes are in the skill.

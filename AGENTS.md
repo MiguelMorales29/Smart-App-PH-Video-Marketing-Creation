@@ -87,6 +87,7 @@ and the skill's author has not tested it on Intel Macs.
 | Story, camera and 3D | skills `shot-director`, `video-shotcraft`, `threejs`, `react-three-rapier` |
 | Story Reels with 3D characters, open-source 3D models and real app screens | skill `reel3d`, code in `tools/reel3d/`, models in `assets/3d/` (see `assets/3d/CATALOG.md`) |
 | Pixel art | skill `pixelfx` |
+| Torn paper Reels (the "30% cut" look), money math, business tips | skill paper-collage, code in tools/paper-kit/ |
 | Study a reference video | skills `watch`, `audio-scan` |
 | Brand, feedback and lessons | [STYLE_GUIDE.md](STYLE_GUIDE.md) |
 

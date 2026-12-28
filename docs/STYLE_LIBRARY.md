@@ -22,6 +22,7 @@
 | 10 | [2.5D Sepia Archival Documentary](#10-25d-sepia-archival-documentary) | Remotion (2.5D parallax layers) | Studio preview (render in cloud) | Documentary / Story |
 | 11 | [Real App Motion Kit looks](#11-real-app-motion-kit-looks) | `tools/motion-kit` (Python + Skia) | Previews local; full render in cloud | No-voice promos, feature explainers, post batches |
 | 12 | [Pinoy Ad Posters](#12-pinoy-ad-posters) | `tools/poster-kit` (Skia + Blender) | 2D local; 3D in cloud | Feature posters for FB and IG |
+| 13 | [Torn Paper Editorial](#13-torn-paper-editorial) | `tools/paper-kit` (Python + Skia) | Stills & motion sheets locally | Business tips Reels, money math, comparisons |
 
 ---
 
@@ -197,3 +198,14 @@ Added Dec 24, 2026. Big food and telco ad energy, with formats every Filipino kn
 | Liga line-up | Five features | Starting five ng shop mo |
 
 - **Skill:** `promo-poster`.
+
+---
+
+## 13. Torn Paper Editorial
+
+Added Dec 29, 2026. The "30% cut" torn-paper collage look for business tips Reels, money math, and side-by-side comparisons.
+
+- **Look:** Bold paper colour walls with `newsprint` or `rays` texture, two-ink halftone CC0 photo cut-outs, torn yellow headline strips, thermal receipts, ruled pad notes, marker rings, rubber stamps, and 4 original head-and-shoulders drawn characters (`ate`, `kuya`, `pinsan`, `girl`).
+- **Best method:** `tools/paper-kit` (Python + Skia on top of `tools/motion-kit/mk.py`), using skill `paper-collage`. See `tools/paper-kit/catalog.jpg` for every piece and its name.
+- **Runs on:** Stills and motion sheets run locally with `~/.venvs/paper-kit/bin/python tools/paper-kit/stills.py videos/<name>/scenes.py` (no browser, Remotion, or FFmpeg needed for previews).
+- **Key rules:** 3+ layers per scene (never a flat single colour), `sample()` tag on example pesos, `strip(..., f='AC')` for digits (serif 4 looks like 1), white-only captions, no brand logos or real banknotes.

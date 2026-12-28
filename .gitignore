@@ -28,3 +28,7 @@ __pycache__/
 
 # Motion kit: your own recordings and screens stay on your machine
 tools/motion-kit/assets-local/
+
+# Paper kit per-scene stills and motion sheets (contact-sheet.jpg and cues.json are committed)
+videos/*/previews/scene-*.jpg
+videos/*/previews/motion-sheet.jpg
