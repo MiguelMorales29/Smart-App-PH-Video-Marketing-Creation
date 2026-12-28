@@ -163,11 +163,11 @@ def s08(c,T,D):
     bg(c,T,'green');rays(c,540,1040,'#1BA84F',.42,16,1300,-T*2.2)
     head(c,T,0,'DALA NILA',66,365,195);strip(c,T,.35,'ANG BUYERS',560,505,145,YEL,NAVY,f='FR',r=-3)
     # 3 happy faces popping in an arc above the parcel box (clear of right icon rail)
-    if T>.25:ev(.30,'pop',.45);face(c,'kuya',220,825,.66,'happy',(.4,.5),-4,T=T)
-    if T>.55:ev(.60,'pop',.45);face(c,'girl',540,745,.70,'happy',(0,.6),0,T=T)
-    if T>.85:ev(.90,'pop',.45);face(c,'ate',845,825,.66,'happy',(-.4,.5),4,T=T)
-    throw(c,halftone('box',450),520,1155,-2,T,.20,'b',snd='paper',vol=.5)
-    hand(c,T,1.45,'helpful sila!',520,1415,86,YEL,-3)
+    if T>.25:ev(.30,'pop',.45);face(c,'kuya',215,790,.64,'happy',(.4,.5),-4,T=T)
+    if T>.55:ev(.60,'pop',.45);face(c,'girl',535,715,.68,'happy',(0,.6),0,T=T)
+    if T>.85:ev(.90,'pop',.45);face(c,'ate',845,790,.64,'happy',(-.4,.5),4,T=T)
+    throw(c,halftone('box',380),520,1085,-2,T,.20,'b',snd='paper',vol=.5)
+    hand(c,T,1.45,'helpful sila!',520,1412,82,YEL,-2)
     caption(c,T,'Hindi kalaban ang apps. Dala nila ang buyers.',said=int(clamp((T-.2)/.36,0,8))+1)
 
 def s09(c,T,D):
@@ -186,25 +186,46 @@ def s09(c,T,D):
     caption(c,T,"Ang kulang, 'yung math bago mag-presyo.",said=int(clamp((T-.2)/.36,0,6))+1)
 
 def s10(c,T,D):
-    """Last 5 payouts fanned out on a clipboard"""
+    """Last 5 payouts: 4 back card corners peeking behind 1 big front card with clear 15.5%"""
     bg(c,T,'blue');newsprint(c,T,260,1340,.11,17,4,'#8CB0FF')
-    head(c,T,0,'LAST 5 PAYOUTS',540,375,175,WHITE,'c')
-    throw(c,halftone('clipboard',640,'#092070','#EEF3FF'),505,1035,-2,T,.12,'b',snd='paper',vol=.5)
-    # 5 fanned mini receipts with clean non-overlapping text + 1..5 yellow badges
-    fan=[(-260,1015,-14,1),(-130,960,-7,2),(0,938,0,3),(130,960,7,4),(260,1015,14,5)]
-    for i,(dx,ry,ang,num) in enumerate(fan):
-        def mk_r(num=num):
+    head(c,T,0,'LAST 5 PAYOUTS',540,370,175,WHITE,'c')
+    throw(c,halftone('clipboard',640,'#092070','#EEF3FF'),510,1035,-2,T,.10,'b',snd='paper',vol=.5)
+    # 4 back payout card corners peeking cleanly around the top of the front card
+    backs=[
+        (285,855,-16,1,56),
+        (415,815,-6,2,66),
+        (595,815,6,3,68),
+        (735,855,16,4,204),
+    ]
+    for i,(bx,by,ang,num,cx) in enumerate(backs):
+        def mk_back(num=num,cx=cx):
             def d(q):
-                q.drawPath(tornrect(0,0,220,275,90+num,7,'tb'),P('#FFFBF0'))
-                text(q,f'#{num}',110,82,'AC',68,NAVY,'c')
-                q.drawLine(28,104,192,104,S(NAVY,3))
-                text(q,'PAYOUT',110,156,'SM',28,'#4B5563','c')
-                text(q,'15.5%',110,224,'AC',56,RED,'c')
-            return bake(220,275,d,ss=1.5,g=.4)
-        r_sp=once(('sf_minirec2',num),mk_r)
-        t0=.38+i*.32
-        throw(c,r_sp,515+dx,ry+120,ang,T,t0,'t',.94,snd='paper',vol=.35)
-        throw(c,coin(str(num),108,YEL),515+dx,ry-110,-ang*.4,T,t0+.14,'z',snd='tick',vol=.3)
+                q.drawPath(tornrect(0,0,260,320,90+num,6,'tb'),P('#F4EEDB'))
+                q.drawRect(RC(0,0,260,16),P('#CBD5E1'))
+                q.drawCircle(cx,68,34,P(YEL))
+                q.drawCircle(cx,68,34,S(NAVY,3))
+                text(q,f'#{num}',cx,83,'AC',40,NAVY,'c')
+                for li in range(3):q.drawLine(36,136+li*38,224,136+li*38,S('#94A3B8',5))
+            return bake(260,320,d,ss=1.5,g=.4)
+        t0=.30+i*.22
+        throw(c,once(('sf_backcard2',num),mk_back),bx,by,ang,T,t0,'t',.96,snd='tick' if i%2==0 else 'paper',vol=.32)
+    # One big front payout card with unmistakable 15.5%
+    def mk_front():
+        w,h=580,455
+        def d(q):
+            q.drawPath(tornrect(0,0,w,h,99,7,'tb'),P('#FFFDF6'))
+            q.drawRect(RC(0,0,w,92),P(NAVY))
+            text(q,'PAYOUT #5',40,66,'AC',56,WHITE)
+            q.drawRRect(rr(w-170,22,138,48,10),P(YEL))
+            text(q,'5 OF 5',w-101,57,'AC',36,NAVY,'c')
+            text(q,'TOTAL BAWAS RATE',w/2,158,'SM',30,'#475569','c')
+            text(q,'15.5%',w/2,326,'AC',176,RED,'c')
+            for di in range(18):q.drawLine(40+di*28,376,56+di*28,376,S('#94A3B8',3))
+            text(q,'last 5 payouts average',w/2,422,'PJ',30,'#64748B','c')
+        return bake(w,h,d,ss=1.5,g=.4)
+    throw(c,once('sf_front_payout5',mk_front),515,1125,-1.5,T,1.18,'b',1.0,snd='stamp',vol=.65)
+    throw(c,tape(180,50),515,896,2,T,1.42,'z',snd=None)
+    ring(c,T,1.65,515,1170,234,106,YEL,11,-2,.4)
     caption(c,T,'Kunin ang last 5 payouts mo mamaya.',said=int(clamp((T-.2)/.36,0,7))+1)
 
 def s11(c,T,D):

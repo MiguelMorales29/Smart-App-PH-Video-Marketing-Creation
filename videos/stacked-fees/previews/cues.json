@@ -367,69 +367,45 @@
  },
  {
   "scene": 10,
-  "t": 38.72,
+  "t": 38.7,
   "sound": "paper",
   "volume": 0.5
  },
  {
   "scene": 10,
-  "t": 38.98,
-  "sound": "paper",
-  "volume": 0.35
+  "t": 38.9,
+  "sound": "tick",
+  "volume": 0.32
  },
  {
   "scene": 10,
   "t": 39.12,
-  "sound": "tick",
-  "volume": 0.3
- },
- {
-  "scene": 10,
-  "t": 39.3,
   "sound": "paper",
-  "volume": 0.35
+  "volume": 0.32
  },
  {
   "scene": 10,
-  "t": 39.44,
+  "t": 39.34,
   "sound": "tick",
-  "volume": 0.3
+  "volume": 0.32
  },
  {
   "scene": 10,
-  "t": 39.62,
+  "t": 39.56,
   "sound": "paper",
-  "volume": 0.35
+  "volume": 0.32
  },
  {
   "scene": 10,
-  "t": 39.76,
-  "sound": "tick",
-  "volume": 0.3
+  "t": 39.78,
+  "sound": "stamp",
+  "volume": 0.65
  },
  {
   "scene": 10,
-  "t": 39.94,
-  "sound": "paper",
-  "volume": 0.35
- },
- {
-  "scene": 10,
-  "t": 40.08,
-  "sound": "tick",
-  "volume": 0.3
- },
- {
-  "scene": 10,
-  "t": 40.26,
-  "sound": "paper",
-  "volume": 0.35
- },
- {
-  "scene": 10,
-  "t": 40.4,
-  "sound": "tick",
-  "volume": 0.3
+  "t": 40.15,
+  "sound": "swish",
+  "volume": 0.4
  },
  {
   "scene": 11,
