@@ -11,7 +11,7 @@ await p.evaluate(({title,sub,clip,frame,mask,FS})=>{document.querySelectorAll('.
  d.innerHTML=`<div style="position:absolute;left:0;right:0;top:0;height:1050px;background:linear-gradient(rgba(11,22,51,.92),rgba(11,22,51,.55) 60%,rgba(11,22,51,0))"></div>
  <div class="title" style="top:300px;font-size:${FS}px;line-height:1.02">${title}</div>
  <div class="chip b" style="left:50%;top:${300+FS*1.02*(title.split('<br>').length)+50}px;transform:translateX(-50%) rotate(-2deg);font-size:56px">${sub}</div>
- <div class="iph" style="width:430px;left:40px;top:1110px;transform:rotate(-7deg);z-index:6"><div class="iscr"><img src="clips/${clip}/${String(frame).padStart(4,'0')}.jpg">${m}</div><b class="isl"></b></div>
+ <div class="iph" style="width:430px;left:40px;top:1110px;transform:rotate(-7deg);z-index:6"><div class="iscr"><img src="${clip.startsWith('img/')?clip:`clips/${clip}/${String(frame).padStart(4,'0')}.jpg`}">${m}</div><b class="isl"></b></div>
  <div class="tag" style="left:420px;top:1130px;z-index:9;transform:rotate(3deg);font-size:40px">Smart App PH</div>`;
  st.appendChild(d)},{title,sub,clip,frame,mask:mask&&mask!=='-'?mask:'',FS});
 await p.waitForTimeout(800);await p.screenshot({path:o,type:'jpeg',quality:92});await br.close()})()
