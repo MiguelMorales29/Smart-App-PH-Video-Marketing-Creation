@@ -70,7 +70,7 @@ const shots=[
    rows.forEach((r,i)=>{r.style.display=(i<n&&i>=n-8)?'flex':'none'})}},
  {t0:3.75,t1:6.7,scene:S,cam:Cb,dom:LB,update(lt){BUY1.pose({arx:-1.3,frx:-1.2,alz:-2.6,flx:-.3});BUY1.talk(lt,'happy',lt<2.4);
    camPath(Cb,[[0,[20.3,1.55,3.8],[19.6,1.1,0],40],[2.95,[20.2,1.5,3.4],[19.6,1.1,0],38]],lt,{shake:.015});pop(b1,lt,.1,.3,3);}},
- {t0:6.7,t1:9.4,scene:S,cam:Cb,dom:LC,update(lt){BUY2.pose({arx:-1.3,frx:-1.2,alx:-.15,alz:-.85,flx:-.9});BUY2.talk(lt,'angry',lt<2.4);
+ {t0:6.7,t1:9.4,scene:S,cam:Cb,dom:LC,update(lt){BUY2.pose({arx:-1.3,frx:-1.2,alx:-.1,alz:.55,flx:-.5});BUY2.talk(lt,'angry',lt<2.4);
    camPath(Cb,[[0,[29.6,1.55,3.8],[30.3,1.1,0],40],[2.7,[29.7,1.5,3.4],[30.3,1.1,0],38]],lt,{shake:.015});pop(b2,lt,.1,.3,-3);}},
  {t0:9.4,t1:12.6,scene:S,cam:Ca,capY:1445,dom:LD,update(lt){bl.visible=true;hold(MAY);MAY.talk(lt,'shock',false);camPath(Ca,[[0,[-.9,1.75,3.9],[-.2,1.35,-.4],44],[3.2,[-.8,1.7,3.5],[-.2,1.4,-.4],42]],lt);LD.querySelector('.title').style.transform=`scale(${st(lt,.9,.3)})`;cm.querySelectorAll(':scope>div').forEach((d,i)=>{d.style.transform=`translateX(${(1-st(lt,.1+i*.25,.35))*(i?1100:-1100)}px)`})}},
  {t0:12.6,t1:15.55,scene:S,cam:Ca,dom:LE,update(lt){hold(MAY);MAY.mood('worry');bl.visible=true;camPath(Ca,[[0,[-.8,1.7,3.6],[-.2,1.4,-.4],42],[3,[-.7,1.65,3.2],[-.2,1.4,-.4],40]],lt);LE.querySelector('.title').style.transform=`scale(${st(lt,0,.3)})`}},
