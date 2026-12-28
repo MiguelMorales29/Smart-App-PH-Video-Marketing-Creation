@@ -1,308 +1,157 @@
-"""Family rules. Scenes 2 and 9 are finished examples: match their size, layers and polish in the scenes you add.
-See brief.md for the scene table. Preview: python tools/paper-kit/stills.py videos/family-rules/scenes.py"""
-import os,sys,math
-sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tools','paper-kit'))
+"""Family rules, timed to the recorded voice. w('word') = the second that word is said, see voice.py and timing.json.
+Ate is the owner, the young man is the cousin. Preview: python tools/paper-kit/stills.py videos/family-rules/scenes.py     Video (cloud): python videos/family-rules/render.py"""
+import os,sys
+HERE_=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.join(HERE_,'..','..','tools','paper-kit'));sys.path.insert(0,HERE_)
 from paper import *
-
+from voice import *
+OWN,PIN='MAY-ARI','PINSAN'
 def bottle(w=150,h=430,col='#8A2E12'):
     """plain soft drink bottle, no brand"""
     def d(c):
         p=skia.Path();p.moveTo(w*.36,34);p.lineTo(w*.64,34);p.lineTo(w*.66,120);p.cubicTo(w*.70,190,w,190,w,260);p.lineTo(w*.97,h-10);p.quadTo(w/2,h+8,w*.03,h-10);p.lineTo(0,260);p.cubicTo(0,190,w*.30,190,w*.34,120);p.close();c.drawPath(p,P(col));c.save();c.clipPath(p,True);c.drawRect(RC(0,262,w,96),P(PAPER));c.drawRect(RC(w*.72,0,w*.3,h),P('#000000',.18));c.drawRect(RC(w*.14,180,w*.09,h),P('#FFFFFF',.35));c.restore();c.drawRRect(rr(w*.31,0,w*.38,38,8),P(YEL));text(c,'₱25',w/2,332,'AC',66,NAVY,'c')
     return once('bottle',lambda:bake(w,h,d,border=9,g=.4))
-
-# ------------------------------------------------------------ local props
-def _weight_sprite(w=300,h=320):
+def weight(w=320,h=340):
     def d(c):
-        # handle loop at top
-        c.drawRRect(rr(w*.28,8,w*.44,92,40),S('#222631',34))
-        c.drawRRect(rr(w*.28,8,w*.44,92,40),S('#3E4455',14))
-        # trapezoidal heavy iron weight body
-        body=poly([(w*.18,86),(w*.82,86),(w*.97,h-16),(w*.03,h-16)])
-        c.drawPath(body,P('#1B1F29'))
-        # subtle left bevel sheen and bottom highlight rim
-        c.save();c.clipPath(body,True)
-        c.drawRect(RC(0,86,w*.18,h),P('#FFFFFF',.10))
-        c.drawRect(RC(w*.76,86,w*.24,h),P('#000000',.25))
-        c.drawPath(poly([(0,h-42),(w,h-42),(w,h),(0,h)]),P('#000000',.30))
-        c.restore()
-        c.drawPath(body,S('#3D4454',6))
-        text(c,'×2',w/2,208,'AC',128,YEL,'c')
-        text(c,'BIGAT',w/2,276,'AC',56,PAPER,'c')
-    return once('fr_weight_x2',lambda:bake(w,h,d,border=10,g=.45,blur=16,sh=.5))
-
-def _bawal_sign(w=660,h=250):
+        c.drawRRect(rr(w*.28,8,w*.44,92,40),S('#222631',34));c.drawRRect(rr(w*.28,8,w*.44,92,40),S('#3E4455',14));b=poly([(w*.18,86),(w*.82,86),(w*.97,h-16),(w*.03,h-16)]);c.drawPath(b,P('#1B1F29'))
+        c.save();c.clipPath(b,True);c.drawRect(RC(0,86,w*.18,h),P('#FFFFFF',.10));c.drawRect(RC(w*.76,86,w*.24,h),P('#000000',.25));c.restore();c.drawPath(b,S('#3D4454',6));text(c,'×2',w/2,220,'AC',140,YEL,'c');text(c,'BIGAT',w/2,298,'AC',72,PAPER,'c')
+    return once('weight',lambda:bake(w,h,d,border=10,g=.45,blur=16,sh=.5))
+def bawal(w=780,h=300):
+    def d(c):c.drawPath(tornrect(0,0,w,h,61,6),P(PAPER));c.drawPath(tornrect(14,14,w-28,h-28,62,4),P('#FFF3D1'));c.drawPath(tornrect(28,28,w-56,h-56,63,3),S(RED,11));text(c,'BAWAL ANG',w/2,132,'AC',96,RED,'c');text(c,'KAMAG-ANAK',w/2,240,'AC',116,NAVY,'c')
+    return once('bawal',lambda:bake(w,h,d,border=6,g=.4,ss=1.5))
+def slate(w=430,h=330):
+    def d(c):c.drawRRect(rr(0,0,w,h,16),P('#192E26',.94));[text(c,s,w/2,y,'AC',fit(s,'AC',100,w-40),k,'c') for s,y,k in(('WALANG',105,WHITE),('SAMAAN',200,WHITE),('NG LOOB',297,YEL))]
+    return once('slate',lambda:bake(w,h,d,sh=0,g=.3,pad=16))
+def minilist(w=230,h=165):
     def d(c):
-        c.drawPath(tornrect(0,0,w,h,61,6),P(PAPER))
-        q=tornrect(14,14,w-28,h-28,62,4)
-        c.drawPath(q,P('#FFF3D1'))
-        c.drawPath(tornrect(26,26,w-52,h-52,63,3),S(RED,10))
-        text(c,'BAWAL ANG',w/2,108,'AC',74,RED,'c')
-        text(c,'KAMAG-ANAK',w/2,194,'AC',86,NAVY,'c')
-    return once('fr_bawal_sign',lambda:bake(w,h,d,border=6,g=.4,ss=1.5))
-
-def _slate_text(w=520,h=230):
-    def d(c):
-        c.drawRRect(rr(0,0,w,h,16),P('#192E26',.88))
-        text(c,'WALANG SAMAAN',w/2,h*.41,'AC',fit('WALANG SAMAAN','AC',66,w-36),WHITE,'c')
-        text(c,'NG LOOB',w/2,h*.76,'AC',fit('NG LOOB','AC',78,w-48),YEL,'c')
-        c.drawLine(w*.14,h*.86,w*.86,h*.86,S(YEL,7))
-    return once(('fr_slate_text',w,h),lambda:bake(w,h,d,sh=0,g=.3,pad=16))
-
-def _mini_list(w=210,h=150):
-    def d(c):
-        c.drawPath(tornrect(0,0,w,h,81,4),P('#FFF8D6'))
-        c.drawLine(42,0,42,h,S('#E8604C',2,.8))
-        for i in range(4):
-            y=30+i*28
-            c.drawLine(14,y+12,w-14,y+12,S('#7FA6E8',1.5,.7))
-            c.drawRRect(rr(16,y-10,18,18,4),S(NAVY,2.5))
-            p=skia.Path();p.moveTo(19,y-1);p.lineTo(24,y+5);p.lineTo(35,y-12);c.drawPath(p,S('#128A3E',4.5))
-            c.drawLine(54,y+1,w-(32 if i<3 else 56),y+1,S(NAVY,5))
-    return once('fr_mini_list',lambda:bake(w,h,d,border=5,g=.35,pad=16,blur=6))
-
-def _crack(c,x0,y0,x1,y1,k,w=16,seed=7,col_edge=PAPER,col_in=None):
+        c.drawPath(tornrect(0,0,w,h,81,4),P('#FFF8D6'));c.drawLine(42,0,42,h,S('#E8604C',2,.8))
+        for i in range(4):y=34+i*31;c.drawRRect(rr(16,y-10,18,18,4),S(NAVY,2.5));p=skia.Path();p.moveTo(19,y-1);p.lineTo(24,y+5);p.lineTo(35,y-12);c.drawPath(p,S('#128A3E',4.5));c.drawLine(54,y+1,w-(32 if i<3 else 56),y+1,S(NAVY,5))
+    return once('ml',lambda:bake(w,h,d,border=5,g=.35,pad=16,blur=6))
+def crack(c,x0,y0,x1,y1,k,w=16,seed=7,edge=PAPER,ink=None):
     if k<=0:return
-    pts=jag(x0,y0,x1,y1,seed,11,14)
-    p=poly([(x-w/2,y) for x,y in pts]+[(x+w/2,y) for x,y in reversed(pts)])
-    c.save();c.clipRect(RC(0,y0-20,W,(y1-y0+40)*k))
-    c.drawPath(p,P(col_edge))
-    if col_in:
-        pin=poly([(x-w*.26,y) for x,y in pts]+[(x+w*.26,y) for x,y in reversed(pts)])
-        c.drawPath(pin,P(col_in))
-    c.restore()
+    q=jag(x0,y0,x1,y1,seed,11,14);c.save();c.clipRect(RC(0,y0-20,W,(y1-y0+40)*k));c.drawPath(poly([(x-w/2,y) for x,y in q]+[(x+w/2,y) for x,y in reversed(q)]),P(edge));ink and c.drawPath(poly([(x-w*.26,y) for x,y in q]+[(x+w*.26,y) for x,y in reversed(q)]),P(ink));c.restore()
+RULES=['Trabaho','Oras','Sweldo','Kinuha: nakalista']
 
-# ------------------------------------------------------------ scenes
 def s01(c,T,D):
-    """HOOK: brought in cousin to lighten work, big x2 weight drops between them"""
-    bg(c,T,'red');newsprint(c,T,250,1360,.10,3,-3,YEL)
-    hit=1.8;shock=T>=hit+.08
-    shake(c,T,[hit+.08],18)
-    head(c,T,0,'KINUHA SI PINSAN.',66,352,148,mx=950)
-    strip(c,T,.35,'BAKIT BUMIGAT?',540,492,118,col=YEL,ink=NAVY,f='FR',r=-2.5)
-    throw(c,halftone('register',405),540,1295,2,T,.1,'b',snd='paper')
-    md='shock' if shock else 'happy'
-    face(c,'ate',220,885,.70,md,(.55,0) if not shock else (.4,.25),-3,T=T)
-    face(c,'pinsan',840,885,.70,md,(-.55,0) if not shock else (-.4,.25),3,T=T+.12)
-    ev(.25,'pop',.35)
-    throw(c,_weight_sprite(),540,955,-2,T,hit,'t',.95,snd='boom',vol=.8)
-    if shock:
-        ev(hit+.10,'hit',.45)
-        ring(c,T,hit+.28,540,960,168,182,YEL,11,-5,.38)
-    caption(c,T,'Kinuha mo si pinsan para gumaan. Bakit bumigat?',said=int(clamp(T/.42,0,8))+1)
+    """HOOK: the cousin came to make work lighter, a weight drops"""
+    w=at(1);h=w('bumigat',1,-.2);sh=T>=h+.1;bg(c,T,'red');newsprint(c,T,250,1360,.10,3,-3,YEL);shake(c,T,[h+.1],18)
+    head(c,T,0,'KINUHA SI PINSAN.',66,360,165);strip(c,T,w('bakit'),'BAKIT BUMIGAT?',540,500,130,r=-2.5)
+    throw(c,halftone('register',500),540,1240,2,T,0,0,snd=None)
+    md='shock' if sh else 'happy';face(c,'ate',235,880,.80,md,(.5,.2),-2,T=T,tag=OWN,enter=False);face(c,'pinsan',845,880,.80,md,(-.5,.2),2,T=T,a=w('pinsan',1,-.3),tag=PIN);ev(w('pinsan',1,-.25),'pop',.4)
+    throw(c,weight(),540,1030,-2,T,h,'t',1.05,snd='boom',vol=.85);ev(h+.1,'hit',.45);say(c,T)
 
 def s02(c,T,D):
-    """HOOK, second beat: the cousin takes a drink, the owner says nothing"""
-    bg(c,T,'teal');newsprint(c,T,300,1300,.10,4,5,'#BFF5E4');shake(c,T,[2.05])
-    head(c,T,0,'KUHA MUNA AKO,',66,350,175);strip(c,T,.4,'HA, INSAN?',590,490,140)
-    throw(c,halftone('register',430),850,1235,4,T,0,0);face(c,'pinsan',320,960,.98,'talk',(.5,0),-2,T=T+.07);face(c,'ate',800,890,.66,'shy',(-.9,.6),2)
-    throw(c,bottle(),560,1180,12,T,.6,'b',.95,snd='pop')
-    throw(c,once('ls',lambda:label('LISTA MO NA LANG!','AC',62,PAPER,NAVY,6,30,20)),380,1395,-3,T,1.3,'l')
-    caption(c,T,'Insan, kuha muna ako ng softdrinks, ha.',said=int(clamp(T/.36,0,7))+1)
+    """the cousin talks and takes a drink, the owner says nothing"""
+    w=at(2);bg(c,T,'teal');newsprint(c,T,300,1300,.10,4,5,'#BFF5E4');head(c,T,0,'KUHA MUNA AKO,',66,350,180);strip(c,T,w('ha',1,-.2),'HA, INSAN?',590,492,145)
+    throw(c,halftone('register',430),850,1290,4,T,0,'r',snd=None);face(c,'ate',830,860,.68,'shy',(-.9,.4),2,T=T,a=.1,tag=OWN)
+    face(c,'pinsan',330,1000,1.02,'talk',(.6,0),-2,T=T,tag=PIN,rest='happy');throw(c,bottle(),655,1230,12,T,w('softdrinks'),'b',.98,snd='pop')
+    throw(c,once('ls',lambda:label('LISTA MO NA LANG!','AC',84,YEL,NAVY,6,32,20)),660,1424,-2,T,w('lista'),'r');say(c,T)
 
 def s03(c,T,D):
-    """HIYA: thin torn crack appears behind Ate, tape seals her shy bubble"""
-    bg(c,T,'navy');newsprint(c,T,250,1360,.16,5,4,'#2D4291')
-    _crack(c,535,230,515,1520,io(pr(on(T,24),.2,.55)),w=16,seed=7,col_edge=PAPER,col_in='#070D28')
-    head(c,T,0,'₱25 LANG.',66,355,175)
-    strip(c,T,.35,'NAKAKAHIYA.',560,495,122,r=-2.5)
-    face(c,'ate',385,1075,1.18,'shy',(-.8,.6),-2,T=T)
-    throw(c,bottle(),795,1245,10,T,.4,'r',.68,snd='pop',vol=.35)
-    # bubble tries to pop open twice before tape slaps it shut
-    b_scale=0
-    if T>=.45:
-        if T<.9:b_scale=lerp(.55,1.0,ou(pr(T,.45,.22)))
-        elif T<1.15:b_scale=lerp(1.0,.82,pr(T,.9,.22))
-        elif T<1.5:b_scale=lerp(.82,1.02,ou(pr(T,1.15,.2)))
-        else:b_scale=1.0
-    if b_scale>0:
-        put(c,bubble('Uh... insan...',425,PAPER,NAVY,32,68,'l'),720,765,-3,b_scale)
-        ev(.48,'pop',.35)
-    throw(c,tape(185,40),722,762,-24,T,1.5,'r',snd='paper',vol=.6)
-    throw(c,tape(185,40),722,762,22,T,1.75,'l',snd='stamp',vol=.55)
-    sample(c,T,.3)
-    caption(c,T,'₱25 lang. Nakakahiyang pagsabihan. Tumahimik ka.',said=int(clamp(T/.52,0,6))+1)
+    """HIYA: she wants to say something, tape closes the bubble"""
+    w=at(3);n=w('nakakahiyang');tp=w('tumahimik');bg(c,T,'navy');newsprint(c,T,250,1360,.16,5,4,'#2D4291')
+    head(c,T,0,'₱25 LANG.',66,360,200);strip(c,T,n,'NAKAKAHIYA.',560,500,135,r=-2.5);throw(c,bottle(),850,1230,10,T,.15,'r',.85,snd='pop',vol=.35)
+    face(c,'ate',375,1035,1.14,'shy',(.6,-.4) if n+.4<T<tp else (-.8,.6),-2,T=T,tag=OWN);b=n+.5
+    if T>=b:
+        u=T-b;put(c,bubble('Uh... insan...',500,PAPER,NAVY,32,84,'l'),750,735,-3,.55+.45*ou(min(1,u/.2)) if u<.5 else 1-.12*abs(math.sin((u-.5)*5)) if T<tp else .97);ev(b,'pop',.4)
+    throw(c,tape(520,78),752,720,-14,T,tp,'r',snd='paper',vol=.7);throw(c,tape(520,78),752,740,13,T,tp+.45,'l',snd='stamp',vol=.6);sample(c,T,.3);say(c,T)
 
 def s04(c,T,D):
-    """MATH: 30 small bottles fill 6 x 5 grid, coin ₱750 slams in front"""
-    bg(c,T,'yellow');newsprint(c,T,250,1360,.10,6,-3,'#C88400')
-    rays(c,520,1010,'#FFE66D',.42,18,1250,rot=T*.03)
-    head(c,T,0,'₱25 × 30 =',540,355,165,col=NAVY,al='c')
-    strip(c,T,.35,'₱750 / BUWAN',540,495,118,col=RED,ink=PAPER,f='AC',r=-2)
-    b=bottle()
-    for row in range(5):
-        for col_i in range(6):
-            idx=row*6+col_i
-            x=185+col_i*134
-            y=668+row*160
-            t0=.22+(idx**.70)*.11
-            rot=((idx%3)-1)*5+h1(idx,9)*4
-            snd='tick' if idx%5==0 else None
-            throw(c,b,x,y,rot,T,t0,'t',.33,snd=snd,vol=.32)
-    shake(c,T,[1.80],14)
-    throw(c,coin('₱750',370,YEL),520,1005,-4,T,1.72,'z',1.02,snd='coin',vol=.75)
-    ring(c,T,2.08,520,1005,215,210,NAVY,14,-6,.42)
-    sample(c,T,.3)
-    caption(c,T,'Pero araw-araw? ₱750 sa isang buwan.',said=int(clamp(T/.55,0,6))+1)
+    """25 a day becomes 750 a month"""
+    w=at(4);t=w('seven');f=w('fifty');bg(c,T,'yellow');rays(c,520,1010,'#FFE66D',.42,18,1250,rot=T*3);head(c,T,0,'₱25 × 30 =',540,360,190,col=NAVY,al='c');strip(c,T,f,'₱750 / BUWAN',540,502,130,col=RED,ink=PAPER,f='AC',r=-2)
+    for r in range(5):
+        for k in range(6):i=r*6+k;throw(c,bottle(),165+k*150,668+r*175,((i%3)-1)*5+h1(i,9)*4,T,.1+(i**.75)*.13,'t',.37,snd='tick' if i%4==0 else None,vol=.32)
+    shake(c,T,[f+.1],14);throw(c,coin('₱750',460,YEL),540,1015,-4,T,f,'z',1.02,snd='coin',vol=.8);ring(c,T,f+.35,540,1015,265,258,NAVY,14,-6,.42);sample(c,T,.3);say(c,T)
 
 def s05(c,T,D):
-    """EMPATHY: neither is bad, just an unwritten blank sheet between them"""
-    bg(c,T,'green');newsprint(c,T,250,1360,.11,7,3,'#074A20')
-    head(c,T,0,'HINDI SIYA MASAMA.',540,352,126,al='c',mx=950)
-    strip(c,T,.42,'HINDI KA MADAMOT.',540,492,96,col=YEL,ink=NAVY,f='FR',r=-1.8,mx=940)
-    face(c,'pinsan',235,875,.74,'calm',(.85,0),-2,T=T)
-    face(c,'ate',775,875,.74,'calm',(-.85,0),2,T=T+.1)
-    qsheet=once('fr_blank_q',lambda:note(['','',''],None,410,'#FFF9DC',0,33,54,84))
-    throw(c,qsheet,505,1165,-3,T,1.0,'b',.98,snd='paper',vol=.55)
-    throw(c,tape(150,44),505,1005,4,T,1.25,'z',snd=None)
-    if T>=1.25:
-        q=pr(on(T,24),1.25,.18)
-        c.save();c.translate(505,1185);c.rotate(-3);c.scale(lerp(1.5,1,ou(q)),lerp(1.5,1,ou(q)))
-        text(c,'?',0,54,'AC',175,RED,'c',a=min(1,q*2.5));c.restore()
-    hand(c,T,1.6,'walang usapan lang',505,1418,68,YEL,-2)
-    caption(c,T,'Wala lang kayong pinag-usapan.',said=int(clamp(T/.7,0,4))+1)
+    """nobody is bad, they just never talked about it"""
+    w=at(5);a=w('hindi',2);n=w('wala');bg(c,T,'green');newsprint(c,T,250,1360,.11,7,3,'#074A20')
+    if T<a:head(c,T,0,'HINDI SIYA MASAMA.',540,360,160,al='c')
+    elif T<n:head(c,T,a,'HINDI KA MADAMOT.',540,360,160,al='c')
+    else:head(c,T,n,'WALA LANG',540,365,185,al='c');strip(c,T,w('kayong'),'PINAG-USAPAN',540,505,130,r=-1.8)
+    lk=T>=n;face(c,'pinsan',265,860,.80,'calm' if lk else 'happy',(.85,.2 if lk else 0),-2,T=T,tag=PIN);face(c,'ate',815,860,.80,'calm' if lk else 'happy' if T>a else 'calm',(-.85,.2 if lk else 0),2,T=T,tag=OWN)
+    if T<n:ring(c,T,a if T>=a else w('siya'),815 if T>=a else 265,822,215,238,YEL,13,-4)
+    else:throw(c,once('blank',lambda:note(['','',''],None,520,'#FFF9DC',0,33,54,96)),540,1335,-3,T,n,'b',.84,snd='paper',vol=.55);throw(c,tape(160,46),540,1172,4,T,n+.3,'z',snd=None);T>=n+.4 and text(c,'?',555,1405,'AC',lerp(300,210,ou(pr(on(T,24),n+.4,.18))),RED,'c')
+    ev(n+.45,'pop',.4);say(c,T)
 
 def s06(c,T,D):
-    """ESCALATION: crack tears straight through family dinner table, chairs tilt away"""
-    bg(c,T,'purple');newsprint(c,T,250,1360,.12,8,-4,'#39108A')
-    hit=1.1
-    split=io(pr(on(T,24),hit,.28))
-    shake(c,T,[hit+.06],20)
-    head(c,T,0,'UMABOT SA',540,352,162,al='c')
-    strip(c,T,.3,'FAMILY DINNER',540,492,116,col=YEL,ink=NAVY,r=-2.2)
-    # 2 back chairs tucked behind table
-    throw(c,halftone('monobloc',205,'#2C0A63','#F5EEFF'),300,825,-6,T,.18,'l',snd=None)
-    throw(c,halftone('monobloc',205,'#2C0A63','#F5EEFF'),730,825,6,T,.22,'r',snd=None)
-    throw(c,halftone('round_table',560,'#2C0A63','#F5EEFF'),515,990,0,T,.1,'b',snd='paper',vol=.4)
-    # 2 outer front chairs turn away dramatically as crack lands
-    put(c,halftone('monobloc',225,'#2C0A63','#F5EEFF'),210-split*42,1170+split*18,-6-split*24,1,1,1,flip=True)
-    put(c,halftone('monobloc',225,'#2C0A63','#F5EEFF'),805+split*42,1170+split*18,6+split*24,1,1,1,flip=False)
-    # red-thread crack rips straight through the dinner table
-    if T>=hit:
-        ev(hit,'paper',.95);ev(hit+.04,'boom',.55)
-        _crack(c,515,595,515,1375,split,w=46,seed=19,col_edge=PAPER,col_in='#1E0A3D')
-    hand(c,T,1.55,'tahimik na lang...',515,1415,66,YEL,-2)
-    caption(c,T,'Umaabot hanggang family dinner.',said=int(clamp(T/.7,0,4))+1)
+    """the small thing reaches the family table"""
+    w=at(6);h=w('family',1,-.25);k=io(pr(on(T,24),h,.28));bg(c,T,'purple');newsprint(c,T,250,1360,.12,8,-4,'#39108A');shake(c,T,[h+.06],20)
+    head(c,T,0,'MALIIT LANG...' if T<w('umaabot') else 'UMABOT SA',540,360,180,al='c');strip(c,T,h,'FAMILY DINNER',540,500,128,r=-2.2);M=lambda z:halftone('monobloc',z,'#2C0A63','#F5EEFF')
+    throw(c,M(225),290,830,-6,T,.1,'l',snd=None);throw(c,M(225),780,830,6,T,.15,'r',snd=None);throw(c,halftone('round_table',620,'#2C0A63','#F5EEFF'),535,1020,0,T,0,'b',snd='paper',vol=.4)
+    if not k:throw(c,bottle(),535,735,3,T,w('maliit'),'t',.62,snd='pop',vol=.4)
+    e=1-ou(pr(T,.1,.35));put(c,M(250),215-k*48-e*700,1215+k*18,-6-k*24,1,1,1,flip=True);put(c,M(250),855+k*48+e*700,1215+k*18,6+k*24)
+    if T>=h:crack(c,540,600,540,1430,k,w=52,seed=19,ink='#1E0A3D')
+    ev(h,'paper',1);ev(h+.04,'boom',.7);say(c,T)
 
 def s07(c,T,D):
-    """TURN: not banned, just one clear sheet of paper"""
-    bg(c,T,'kraft');newsprint(c,T,250,1360,.12,9,3,'#7A5126')
-    head(c,T,0,'HINDI BAWAL.',540,352,162,col=NAVY,al='c')
-    strip(c,T,.35,'1 PAPEL LANG',540,492,120,col=NAVY,ink=YEL,f='AC',r=-2)
-    throw(c,_bawal_sign(),465,730,-5,T,.15,'l',.88,snd='paper',vol=.45)
-    cross(c,T,.75,465,730,490,165,RED,20)
-    pad=once('fr_s07_pad',lambda:note(['1. ____','2. ____','3. ____','4. ____'],'MALINAW NA RULES',580,'#FFFDF2',0,41,50,86))
-    throw(c,pad,540,1155,2.5,T,1.45,'b',.95,snd='paper',vol=.65)
-    throw(c,tape(185,52),540,862,-3,T,1.72,'z',snd=None)
-    caption(c,T,'Isang papel lang. Apat na linya.',said=int(clamp(T/.55,0,6))+1)
+    """not banned, just one page with four lines"""
+    w=at(7);b=w('bawal');p=w('isang');n=w('apat');bg(c,T,'kraft');newsprint(c,T,250,1360,.12,9,3,'#7A5126')
+    if T<b:head(c,T,0,'ANG SOLUSYON?',540,365,180,col=NAVY,al='c')
+    elif T<p:head(c,T,b,'HINDI BAWAL.',540,365,190,col=NAVY,al='c')
+    else:head(c,T,p,'ISANG PAPEL',540,365,190,col=NAVY,al='c');strip(c,T,n,'4 NA LINYA',540,508,145,col=NAVY,ink=YEL,f='AC',r=-2)
+    if T<p+.3:throw(c,bawal(),540,900,-4,T,w('hindi'),'l',1.1,snd='paper',vol=.45,out=p,od='l');cross(c,T,b,540,900,700,250,RED,30) if T<p else None
+    if T<w('hindi',1,.1):throw(c,once('qq',lambda:label('?','AC',420,YEL,NAVY,12,120,40)),540,980,5,T,.1,'z',snd='pop',out=w('hindi',1,-.2))
+    k=int(clamp((T-n)/.16+1,0,4)) if T>=n else 0
+    throw(c,once(('pad',k),lambda k=k:note([f'{i+1}. ______' if i<k else '' for i in range(4)],'RULES NATIN',780,'#FFFDF2',0,41,78,140)),540,1020,1.5,T,p,'b',1,snd='paper',vol=.65);[ev(n+i*.16,'tick',.4) for i in range(4)];throw(c,tape(200,56),540,640,-3,T,p+.3,'z',snd=None);say(c,T)
 
 def s08(c,T,D):
-    """FRAMEWORK: four lines on a pad over a big clipboard"""
-    bg(c,T,'blue');newsprint(c,T,250,1360,.12,10,-3,'#0B279A')
-    head(c,T,0,'APAT NA LINYA',540,358,150,al='c',mx=950)
-    throw(c,halftone('clipboard',650,'#071F86','#EAF0FF'),525,925,-2,T,.12,'b',snd='paper',vol=.45)
-    ticks=int(clamp((T-.9)/.85,0,4))
-    for i in range(4):ev(.9+i*.85,'tick',.55)
-    n=once(('fr_s08_note',ticks),lambda:note(['Trabaho','Oras','Sweldo','Lahat ng kinuha, nakalista'],'RULES SA TINDAHAN',625,'#FFF6C9',ticks,21,52,98))
-    throw(c,n,520,960,1.5,T,.35,'b',.96,snd='paper',vol=.5)
-    throw(c,tape(185,50),520,635,-3,T,.65,'z',snd=None)
-    hand(c,T,3.9,'isulat na!',525,1418,72,YEL,-2)
-    caption(c,T,'Trabaho. Oras. Sweldo. At lahat ng kinukuha, nakalista.',said=int(clamp(T/.65,0,8))+1)
+    """one tick for each spoken rule"""
+    w=at(8);t=[w('trabaho',1,0),w('oras'),w('sweldo'),w('nakalista',1,-.25)];bg(c,T,'blue');newsprint(c,T,250,1360,.12,10,-3,'#0B279A');head(c,T,0,'RULES SA TINDAHAN',540,385,190,al='c')
+    k=sum(T>=q for q in t);[ev(q+.05,'tick',.6) for q in t];ev(t[3]+.2,'ok',.4);L=[q if i<k or(i==3 and T>=w('lahat')) else '' for i,q in enumerate(RULES)]
+    throw(c,halftone('clipboard',760,'#071F86','#EAF0FF'),540,985,-2,T,0,'b',snd='paper',vol=.45)
+    throw(c,once(('n8',k,tuple(L)),lambda k=k,L=tuple(L):note(list(L),'APAT LANG',780,'#FFF6C9',k,21,80,150)),540,1030,1.2,T,0,'b',1,snd=None);T>w('lahat') and throw(c,bottle(),915,820,12,T,w('kinukuha'),'r',.72,snd='pop',vol=.4);say(c,T)
 
 def s09(c,T,D):
-    """STRONGEST CONTRAST: one red line, family on one side, business on the other, one page for both"""
-    c.save();c.clipRect(RC(0,0,540,H));bg(c,T,'pink');c.restore();c.save();c.clipRect(RC(540,0,540,H));bg(c,T,'blue');c.restore()
-    k=io(pr(on(T,24),.3,.5));p=poly([(540-16,0)]+[(540-16+h1(i,2)*7,H*i/24) for i in range(25)]+[(540+16+h1(24-i,5)*7,H*(24-i)/24) for i in range(25)]);c.save();c.clipRect(RC(0,0,W,H*k));c.drawPath(p,P(PAPER));c.restore();ev(.3,'paper',.7)
-    head(c,T,.05,'PAMILYA',270,380,150,al='c',mx=440);head(c,T,.2,'NEGOSYO',810,380,150,al='c',mx=440)
-    throw(c,halftone('round_table',400,'#7A0F3A','#FFF0F5'),268,640,-2,T,.35,'l');throw(c,halftone('monobloc',210,'#7A0F3A','#FFF0F5'),150,800,-5,T,.5,'l');throw(c,halftone('register',330,'#071F86','#EAF0FF'),820,650,3,T,.45,'r')
-    throw(c,note(['Trabaho','Oras','Sweldo','Lahat ng kinuha, nakalista'],'ISANG PAPEL',690,ticks=int(clamp((T-1.1)/.35,0,4)),z=60,lh=118),540,1130,-2,T,.75,'b',1.06)
-    throw(c,tape(210,60),540,795,3,T,1.0,'z',snd=None);rubber(c,T,2.5,'PATI SI BOSS',745,1010,84,RED,-8)
-    caption(c,T,'Pareho ang rules. Pati ikaw, boss.',said=int(clamp((T-1.4)/.36,0,6))+1,y=1560)
+    """STRONGEST CONTRAST: family on one side, business on the other, one page for both"""
+    w=at(9);c.save();c.clipRect(RC(0,0,540,H));bg(c,T,'pink');c.restore();c.save();c.clipRect(RC(540,0,540,H));bg(c,T,'blue');c.restore()
+    k=io(pr(on(T,24),.05,.35));p=poly([(524,0)]+[(524+h1(i,2)*7,H*i/24) for i in range(25)]+[(556+h1(24-i,5)*7,H*(24-i)/24) for i in range(25)]);c.save();c.clipRect(RC(0,0,W,H*k));c.drawPath(p,P(PAPER));c.restore();ev(.05,'paper',.7)
+    head(c,T,0,'PAMILYA',270,380,150,al='c',mx=440);head(c,T,.12,'NEGOSYO',810,380,150,al='c',mx=440)
+    throw(c,halftone('round_table',400,'#7A0F3A','#FFF0F5'),268,610,-2,T,.05,'l',snd=None);throw(c,halftone('register',330,'#071F86','#EAF0FF'),820,625,3,T,.1,'r',snd=None)
+    n=int(clamp((T-w('rules'))/.12+1,0,4)) if T>=w('rules') else 0;throw(c,once(('n9',n),lambda n=n:note(RULES,'ISANG PAPEL',820,ticks=n,z=80,lh=134)),540,1090,-1.5,T,.2,'b',1);throw(c,tape(210,60),540,735,3,T,.5,'z',snd=None)
+    rubber(c,T,w('ikaw'),'PATI SI BOSS',765,1035,108,RED,-9);say(c,T)
 
 def s10(c,T,D):
-    """TRANSITION: chalkboard intro to exact words"""
-    bg(c,T,'red');newsprint(c,T,250,1360,.10,11,4,YEL)
-    head(c,T,0,'PAANO',540,340,180,al='c')
-    strip(c,T,.25,'SASABIHIN?',540,478,122,col=YEL,ink=NAVY,r=-2.5)
-    throw(c,halftone('chalkboard',455,'#142B22','#EAF8F1'),515,935,-2,T,.2,'t',snd='paper',vol=.6)
-    throw(c,_slate_text(335,168),515,900,-2,T,.52,'z',snd=None)
-    hand(c,T,1.05,'ganito lang ↓',520,1412,78,YEL,-3,d=.45)
-    caption(c,T,'Paano sasabihin nang walang samaan ng loob?',said=int(clamp(T/.38,0,7))+1)
+    """how to say it"""
+    w=at(10);g=w('ganito');bg(c,T,'red');newsprint(c,T,250,1360,.10,11,4,YEL);head(c,T,0,'PAANO',540,360,205,al='c');strip(c,T,w('sasabihin'),'SASABIHIN?',540,505,140,r=-2.5)
+    throw(c,halftone('chalkboard',620,'#142B22','#EAF8F1'),535,1080,-2,T,0,'b',snd='paper',vol=.6);throw(c,slate(),535,1045,-2,T,w('walang'),'z',snd='swish',vol=.4)
+    throw(c,once('gan',lambda:label('GANITO!','AC',170,YEL,NAVY,33,46,26)),560,1330,-5,T,g,'z',snd='stamp',vol=.6);say(c,T)
 
 def s11(c,T,D):
-    """SCRIPT: owner says the exact calm line in one clear bubble"""
-    bg(c,T,'teal');newsprint(c,T,250,1360,.10,12,-3,'#BFF5E4')
-    head(c,T,0,'“PARA WALANG',540,352,138,al='c',mx=950)
-    strip(c,T,.35,'HULAAN.”',540,492,126,col=YEL,ink=NAVY,r=-2)
-    face(c,'ate',245,1235,.84,'talk',(.6,-.3),-2,T=T)
-    face(c,'pinsan',775,1255,.60,'calm',(-.7,-.3),3,T=T+.1)
-    bub=bubble('Insan, gusto kong tumagal tayo rito. Isulat natin para walang hulaan.',640,PAPER,NAVY,34,48,'l')
-    throw(c,bub,505,815,-1.5,T,.45,'z',1.0,snd='pop',vol=.55)
-    caption(c,T,'Gusto kong tumagal tayo rito. Isulat natin.',said=int(clamp(T/.55,0,7))+1)
+    """the owner says the exact words"""
+    w=at(11);k=w('kaya');p=w('para');bg(c,T,'teal');newsprint(c,T,250,1360,.10,12,-3,'#BFF5E4')
+    if T<k:head(c,T,0,'SABIHIN MO:',540,360,180,al='c')
+    else:head(c,T,k,'ISULAT NATIN',540,360,180,al='c')
+    strip(c,T,p,'PARA WALANG HULAAN',540,500,118,f='AC',r=-2)
+    if T<k:throw(c,bubble('Insan, gusto kong tumagal tayo rito.',880,PAPER,NAVY,34,92,'l'),540,730,-1.5,T,.1,'z',1,snd='pop',vol=.55)
+    else:throw(c,bubble('Isulat natin, para walang hulaan.',880,PAPER,NAVY,36,92,'l'),540,730,1,T,k,'z',1,snd='pop',vol=.55)
+    face(c,'pinsan',835,1235,.62,'calm' if T<p else 'happy',(-.8,-.1),3,T=T,a=.1,tag=PIN);face(c,'ate',330,1155,.92,'talk',(.6,-.1),-2,T=T,tag=OWN,rest='happy')
+    say(c,T)
 
 def s12(c,T,D):
-    """PAYOFF: cousin shy smile checking the price on the list, 4th box ticks"""
-    bg(c,T,'blue');newsprint(c,T,250,1360,.12,13,3,'#0B279A')
-    head(c,T,0,'MAGKANO NGA ULIT?',540,360,118,col=WHITE,al='c',mx=940)
-    face(c,'pinsan',225,895,.72,'shy',(.9,.2),-2,T=T)
-    throw(c,bottle(),260,1295,9,T,.35,'b',.68,snd='pop',vol=.4)
-    tk=4 if T>1.45 else 3
-    n=once(('fr_s12_note',tk),lambda:note(['Trabaho','Oras','Sweldo','Softdrinks — ₱25'],'LISTAHAN',500,'#FFFDF2',tk,29,44,98))
-    throw(c,n,655,955,2.5,T,.22,'r',1.0,snd='paper',vol=.5)
-    throw(c,tape(145,44),655,632,-3,T,.5,'z',snd=None)
-    if T>1.45:
-        ev(1.48,'tick',.6);ev(1.62,'ok',.5)
-        ring(c,T,1.52,650,1164,232,48,RED,9,2.5,.35)
-    hand(c,T,1.75,'nakalista na!',655,1365,64,YEL,-4)
-    sample(c,T,.3)
-    caption(c,T,'Sige. Magkano nga ulit \'yung softdrinks?',said=int(clamp(T/.48,0,6))+1)
+    """the cousin asks the price, it is on the list now"""
+    w=at(12);m=w('magkano');q=w('softdrinks');bg(c,T,'blue');newsprint(c,T,250,1360,.12,13,3,'#0B279A')
+    if T<m:head(c,T,0,'SIGE... UM...',540,365,185,al='c')
+    else:head(c,T,m,'MAGKANO',540,360,195,al='c');strip(c,T,w('nga'),'NGA ULIT?',540,502,145,r=-2)
+    k=T>=q+.2;throw(c,once(('n12',k),lambda k=k:note(['Trabaho','Oras','Sweldo','Softdrinks ₱25'],'LISTAHAN',600,'#FFFDF2',4 if k else 3,29,64,118)),730,950,2.5,T,0,'r',1,snd='paper',vol=.5);ev(q+.25,'tick',.6);ev(q+.4,'ok',.4);ring(c,T,q+.25,745,1180,285,58,RED,10,2.5,.3)
+    face(c,'pinsan',285,1130,.94,'talk',(.8,-.1) if T>m else (-.5,.5),-2,T=T,tag=PIN,rest='shy');throw(c,bottle(),610,1350,9,T,q,'b',.55,snd='pop',vol=.4);sample(c,T,q);say(c,T)
 
 def s13(c,T,D):
-    """WARM RESOLUTION: table whole again, chairs slide back in, both happy"""
-    bg(c,T,'green');newsprint(c,T,250,1360,.08,14,-3,'#074A20')
-    rays(c,520,1040,MINT,.24,18,1250,rot=T*.04)
-    head(c,T,0,'PAMILYA PA RIN.',540,352,144,al='c',mx=950)
-    strip(c,T,.25,'MALINAW LANG.',540,492,118,col=YEL,ink=NAVY,r=-2)
-    face(c,'ate',310,805,.74,'happy',(.55,0),-2,T=T)
-    face(c,'pinsan',725,805,.74,'happy',(-.55,0),2,T=T+.1)
-    throw(c,halftone('monobloc',215,'#074A20','#E8FFF0'),205,1225,-4,T,.38,'l',snd='pop',vol=.45)
-    throw(c,halftone('monobloc',215,'#074A20','#E8FFF0'),815,1225,4,T,.42,'r',snd='pop',vol=.45)
-    throw(c,halftone('round_table',500,'#074A20','#E8FFF0'),515,1185,0,T,.12,'b',snd=None)
-    throw(c,_mini_list(),515,1085,-6,T,.78,'z',.92,snd='win',vol=.45)
-    caption(c,T,'Pamilya pa rin. Malinaw lang.',said=int(clamp(T/.45,0,5))+1)
+    """the table is whole again"""
+    w=at(13);bg(c,T,'green');newsprint(c,T,250,1360,.08,14,-3,'#074A20');rays(c,520,1040,'#1BA84F',.45,18,1250,rot=T*3);head(c,T,0,'PAMILYA PA RIN.',540,360,175,al='c');strip(c,T,w('malinaw'),'MALINAW LANG.',540,500,130,r=-2)
+    face(c,'ate',300,850,.82,'happy',(.55,0),-2,T=T);face(c,'pinsan',780,850,.82,'happy',(-.55,0),2,T=T,a=.08);M=lambda z:halftone('monobloc',z,'#074A20','#E8FFF0')
+    throw(c,halftone('round_table',640,'#074A20','#E8FFF0'),540,1245,0,T,0,'b',snd=None);throw(c,M(250),165,1210,-4,T,.2,'l',snd='pop',vol=.45);throw(c,M(250),915,1210,4,T,.28,'r',snd='pop',vol=.45);throw(c,minilist(),540,1085,-6,T,w('malinaw'),'z',1.05,snd='win',vol=.45);say(c,T)
 
 def s14(c,T,D):
-    """QUESTION: slow push-in on one empty monobloc chair"""
-    bg(c,T,'purple');newsprint(c,T,250,1360,.12,15,4,'#39108A')
-    head(c,T,0,'ANO ANG RULE',540,352,154,al='c',mx=950)
-    strip(c,T,.3,'NINYO?',540,492,132,col=YEL,ink=NAVY,r=-2.5)
-    z=lerp(.94,1.06,ou(pr(T,0,D)))
-    put(c,halftone('monobloc',450,'#2C0A63','#F5EEFF'),505,965,-3,z)
-    ev(.45,'snap',.5)
-    ring(c,T,.68,505,965,245,285,YEL,14,-5,.45)
-    hand(c,T,1.15,'comment sa baba ↓',505,1412,74,YEL,-2)
-    caption(c,T,'May kamag-anak ka ba sa negosyo?',said=int(clamp(T/.55,0,6))+1)
+    """question to the viewer"""
+    w=at(14);a=w('ano');bg(c,T,'purple');newsprint(c,T,250,1360,.12,15,4,'#39108A')
+    if T<a:head(c,T,0,'MAY KAMAG-ANAK',540,360,175,al='c');strip(c,T,w('negosyo'),'SA NEGOSYO MO?',540,502,130,r=-2.5)
+    else:head(c,T,a,'ANO ANG RULE',540,360,180,al='c');strip(c,T,w('ninyo'),'NINYO?',540,505,155,r=-2.5)
+    z=lerp(.95,1.05,io(pr(T,0,D)));put(c,halftone('monobloc',480,'#2C0A63','#F5EEFF'),540,975,-3,z);ev(.1,'snap',.5)
+    throw(c,once('stk',lambda:label('RESERVED: KAMAG-ANAK','AC',66,PAPER,NAVY,61,30,16)),540,895,-6,T,w('kamag'),'z',snd='paper',vol=.5);hand(c,T,a+.15,'comment mo!',540,1460,100,YEL,-2,.35);say(c,T)
 
 def s15(c,T,D):
-    """CTA"""
-    bg(c,T,'red');newsprint(c,T,250,1360,.08,16,-3,YEL)
-    rays(c,540,820,YEL,.25,18,1250,rot=T*.05)
-    follow(c,T)
-    caption(c,T,'Follow for more business tips.',said=int(clamp(T/.35,0,5))+1)
+    """follow"""
+    w=at(15);bg(c,T,'red');newsprint(c,T,250,1360,.08,16,-3,YEL);rays(c,540,760,'#FF784E',.38,16,1300,T*3)
+    face(c,'ate',310,1262,.58,'happy',(.3,-.5),-2,T=T,tag=OWN);face(c,'pinsan',770,1262,.58,'happy',(-.3,-.5),2,T=T,a=.12,tag=PIN);follow(c,T);say(c,T)
 
-SCENES=[
-    (s01,4.5,'Kinuha mo si pinsan para gumaan ang trabaho. Bakit parang bumigat?'),
-    (s02,4.0,'Insan, kuha muna ako ng softdrinks, ha. Lista mo na lang!'),
-    (s03,4.5,'Twenty-five pesos lang. Nakakahiyang pagsabihan. Kaya... tumahimik ka.'),
-    (s04,4.5,'Pero araw-araw? Seven hundred fifty pesos sa isang buwan.'),
-    (s05,5.0,'Hindi siya masamang tao. Hindi ka rin madamot. Wala lang kayong pinag-usapan.'),
-    (s06,4.0,"Kaya 'yung maliit na bagay, umaabot hanggang family dinner."),
-    (s07,4.5,'Ang solusyon? Hindi kailangang bawal ang kamag-anak. Isang papel lang. Apat na linya.'),
-    (s08,5.5,'Trabaho. Oras. Sweldo. At lahat ng kinukuha sa tindahan, nakalista.'),
-    (s09,4.0,'Pareho ang rules. Pati ikaw, boss.'),
-    (s10,3.0,'Paano sasabihin nang walang samaan ng loob? Ganito.'),
-    (s11,5.0,'Insan, gusto kong tumagal tayo rito. Kaya isulat natin... para walang hulaan.'),
-    (s12,3.5,"Sige. Um... magkano nga ulit 'yung softdrinks?"),
-    (s13,3.0,'Pamilya pa rin. Malinaw lang.'),
-    (s14,4.0,'Ikaw, may kamag-anak ka ba sa negosyo? Ano ang rule ninyo?'),
-    (s15,3.0,'Follow for more business tips.'),
-]
+SCENES=[(f,D_(i),' '.join(q[1] for q in TM['scenes'][i-1]['words'])) for i,f in enumerate([s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14,s15],1)]

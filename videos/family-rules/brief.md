@@ -80,3 +80,10 @@ May kamag-anak ka ba sa negosyo? Ano ang rule ninyo? 👇
 - Do not say "sabi sa research" or "sabi ng mga owner online": the Reddit posts in the report could not be opened.
 - Do not blame the cousin or the culture. The joke is on the silence, not on the person.
 - No legal or tax advice about pay for relatives. No real drink brand.
+
+## Final, Dec 29, 2026
+
+The scenes follow the recorded voice now, so the seconds and some rows in the table above are the old plan. `timing.json` holds the start of every spoken word, `voice.py` ties scenes to it, `render.py` makes the video in the cloud. Voice and videos stay out of git.
+
+- Length: 63.9 seconds
+- Who speaks: narrator (male) in 1, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15; cousin (male) in 2, 12; owner (female) in 11

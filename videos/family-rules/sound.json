@@ -1,0 +1,2 @@
+{"music":[{"kind":"bossa","from":1,"to":5,"seed":3,"db":-15,"drop":2},{"kind":"bossa","from":6,"to":6,"seed":3,"db":-15,"drop":0.5},{"kind":"happy","from":7,"to":15,"seed":2,"db":-17,"drop":3.2}],
+ "quiet":[{"until":[1,"bumigat"],"sec":0.35},{"until":[3,"tumahimik"],"sec":0.5},{"until":[6,"dinner"],"sec":0.35}]}
