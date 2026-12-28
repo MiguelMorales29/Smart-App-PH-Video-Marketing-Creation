@@ -115,10 +115,10 @@ def s03(c,T,D):
         elif T<1.5:b_scale=lerp(.82,1.02,ou(pr(T,1.15,.2)))
         else:b_scale=1.0
     if b_scale>0:
-        put(c,bubble('Uh... insan...',390,PAPER,NAVY,32,54,'l'),720,765,-3,b_scale)
+        put(c,bubble('Uh... insan...',425,PAPER,NAVY,32,68,'l'),720,765,-3,b_scale)
         ev(.48,'pop',.35)
-    throw(c,tape(290,58),720,755,-14,T,1.5,'r',snd='paper',vol=.6)
-    throw(c,tape(290,58),720,755,13,T,1.75,'l',snd='stamp',vol=.55)
+    throw(c,tape(185,40),722,762,-24,T,1.5,'r',snd='paper',vol=.6)
+    throw(c,tape(185,40),722,762,22,T,1.75,'l',snd='stamp',vol=.55)
     sample(c,T,.3)
     caption(c,T,'₱25 lang. Nakakahiyang pagsabihan. Tumahimik ka.',said=int(clamp(T/.52,0,6))+1)
 
@@ -221,10 +221,10 @@ def s09(c,T,D):
 def s10(c,T,D):
     """TRANSITION: chalkboard intro to exact words"""
     bg(c,T,'red');newsprint(c,T,250,1360,.10,11,4,YEL)
-    head(c,T,0,'PAANO',540,342,182,al='c')
-    strip(c,T,.25,'SASABIHIN?',540,482,124,col=YEL,ink=NAVY,r=-2.5)
-    throw(c,halftone('chalkboard',520,'#142B22','#EAF8F1'),515,985,-2,T,.2,'t',snd='paper',vol=.6)
-    throw(c,_slate_text(380,185),515,945,-2,T,.52,'z',snd=None)
+    head(c,T,0,'PAANO',540,340,180,al='c')
+    strip(c,T,.25,'SASABIHIN?',540,478,122,col=YEL,ink=NAVY,r=-2.5)
+    throw(c,halftone('chalkboard',455,'#142B22','#EAF8F1'),515,935,-2,T,.2,'t',snd='paper',vol=.6)
+    throw(c,_slate_text(335,168),515,900,-2,T,.52,'z',snd=None)
     hand(c,T,1.05,'ganito lang ↓',520,1412,78,YEL,-3,d=.45)
     caption(c,T,'Paano sasabihin nang walang samaan ng loob?',said=int(clamp(T/.38,0,7))+1)
 
@@ -241,10 +241,10 @@ def s11(c,T,D):
 
 def s12(c,T,D):
     """PAYOFF: cousin shy smile checking the price on the list, 4th box ticks"""
-    bg(c,T,'yellow');newsprint(c,T,250,1360,.11,13,3,'#C88400')
-    head(c,T,0,'MAGKANO NGA ULIT?',540,360,118,col=NAVY,al='c',mx=940)
-    face(c,'pinsan',225,920,.72,'shy',(.9,.2),-2,T=T)
-    throw(c,bottle(),275,1265,9,T,.35,'b',.74,snd='pop',vol=.4)
+    bg(c,T,'blue');newsprint(c,T,250,1360,.12,13,3,'#0B279A')
+    head(c,T,0,'MAGKANO NGA ULIT?',540,360,118,col=WHITE,al='c',mx=940)
+    face(c,'pinsan',225,895,.72,'shy',(.9,.2),-2,T=T)
+    throw(c,bottle(),260,1295,9,T,.35,'b',.68,snd='pop',vol=.4)
     tk=4 if T>1.45 else 3
     n=once(('fr_s12_note',tk),lambda:note(['Trabaho','Oras','Sweldo','Softdrinks — ₱25'],'LISTAHAN',500,'#FFFDF2',tk,29,44,98))
     throw(c,n,655,955,2.5,T,.22,'r',1.0,snd='paper',vol=.5)
@@ -252,7 +252,7 @@ def s12(c,T,D):
     if T>1.45:
         ev(1.48,'tick',.6);ev(1.62,'ok',.5)
         ring(c,T,1.52,650,1164,232,48,RED,9,2.5,.35)
-    hand(c,T,1.75,'nakalista na!',655,1345,62,RED,-4)
+    hand(c,T,1.75,'nakalista na!',655,1365,64,YEL,-4)
     sample(c,T,.3)
     caption(c,T,'Sige. Magkano nga ulit \'yung softdrinks?',said=int(clamp(T/.48,0,6))+1)
 
