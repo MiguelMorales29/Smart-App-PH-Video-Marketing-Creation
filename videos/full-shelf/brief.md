@@ -82,3 +82,11 @@ Ikaw, anong paninda mo ang pinakamatagal nang nakatengga? 👇
 - Do not use the 90% and 80% figures from Gemini’s report. They come from [10 owners in one town in Bukidnon](https://journals.e-palli.com/home/index.php/ajebi/article/view/6209), and the 90% mixes stock problems with customer debt.
 - Do not say a real store closed because of this. Say "puwede pa ring magsara".
 - No brand labels on tins or bottles.
+
+## Final, Dec 29, 2026
+
+The scenes follow the recorded voice now, so the seconds and some rows in the table above are the old plan. `timing.json` holds the start of every spoken word, `voice.py` ties scenes to it, `render.py` makes the video in the cloud. Voice and videos stay out of git.
+
+- Length: 74.9 seconds
+- Who speaks: narrator (male) in 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15; sales agent (male) in 3; owner (female) in 10
+- Scene 10: Ate stands in for the store owner who is quoted in the study, with the tag SABI NG ISANG MAY-ARI. She is a drawn character, not the real person.

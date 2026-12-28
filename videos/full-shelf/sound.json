@@ -1,0 +1,2 @@
+{"music":[{"kind":"marimba","from":1,"to":5,"seed":4,"db":-16,"drop":2},{"kind":"lofi","from":6,"to":9,"seed":2,"db":-15,"drop":0.5},{"kind":"marimba","from":11,"to":15,"seed":4,"db":-15,"drop":1}],
+ "quiet":[{"until":[1,"magsara"],"sec":0.35},{"until":[6,"four"],"sec":0.4},{"until":[8,"ubos"],"sec":0.35}]}
