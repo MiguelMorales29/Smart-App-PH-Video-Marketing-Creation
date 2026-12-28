@@ -170,6 +170,12 @@
  {
   "scene": 5,
   "t": 18.15,
+  "sound": "stamp",
+  "volume": 0.5
+ },
+ {
+  "scene": 5,
+  "t": 18.25,
   "sound": "swish",
   "volume": 0.22
  },
@@ -259,9 +265,9 @@
  },
  {
   "scene": 8,
-  "t": 30.85,
-  "sound": "swish",
-  "volume": 0.22
+  "t": 30.95,
+  "sound": "paper",
+  "volume": 0.5
  },
  {
   "scene": 9,

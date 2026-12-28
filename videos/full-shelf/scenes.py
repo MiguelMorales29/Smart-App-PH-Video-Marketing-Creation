@@ -37,18 +37,18 @@ def s02(c,T,D):
     """Empty shelf anxiety: store(.25) + worried ate + arrow"""
     bg(c,T,'navy');newsprint(c,T,280,1320,.10,6,4,'#8FA6FF')
     head(c,T,0,'BAKANTE?',66,365,205);strip(c,T,.35,'KABADO.',560,505,152,YEL,NAVY,f='FR',r=-3)
-    # Nearly empty store shifted left to give Ate & handwriting breathing room
-    throw(c,store(.25,660,680),380,1035,-1.5,T,.08,'l',snd='paper',vol=.5)
+    # Nearly empty store shifted left so handwriting sits on clean navy wall under Ate
+    throw(c,store(.25,580,620),330,1045,-1.5,T,.08,'l',snd='paper',vol=.5)
     # Loose tins dropping off early in the scene
     if T<1.2:
         for i in range(3):
             u=pr(T,.25+i*.18,.48)
-            put(c,tin('#D9281E' if i%2==0 else '#128A3E',90,112),290+i*115,960+u*360,i*28*u,1-u*.3,1-u*.9)
+            put(c,tin('#D9281E' if i%2==0 else '#128A3E',84,104),240+i*102,970+u*340,i*28*u,1-u*.3,1-u*.9)
     # Ate changes from calm to worry
-    face(c,'ate',815,830,.72,'worry' if T>.95 else 'calm',(-.7,.3),3,T=T)
+    face(c,'ate',805,830,.70,'worry' if T>.95 else 'calm',(-.7,.3),3,T=T)
     ev(.95,'swish',.4);ev(.4,'pop',.4)
-    arrow(c,T,1.10,(745,985),(645,1035),(525,990),YEL,12,38)
-    hand(c,T,1.45,'mahina ba?',765,1195,68,YEL,-4)
+    arrow(c,T,1.10,(745,985),(665,1035),(585,995),YEL,12,36)
+    hand(c,T,1.45,'mahina ba?',795,1210,56,YEL,-4)
     caption(c,T,'Nakakakaba kasi ang bakanteng estante.',said=int(clamp((T-.2)/.42,0,5))+1)
 
 def s03(c,T,D):
@@ -85,31 +85,33 @@ def s04(c,T,D):
     caption(c,T,"Kinuha mo. Tipid ka ng ₱40. Ang galing, 'di ba?",said=int(clamp((T-.2)/.36,0,9))+1)
 
 def s05(c,T,D):
-    """1 month later: spinning wall clock, tearing calendar page, 5 tins leave"""
+    """1 month later: spinning wall clock, tearing calendar page, 20 tins (5 faded SOLD, 15 grey)"""
     bg(c,T,'kraft');newsprint(c,T,260,1360,.09,11,3,NAVY)
-    head(c,T,0,'1 MONTH LATER',540,368,175,NAVY,'c')
+    head(c,T,0,'1 MONTH LATER',540,348,168,NAVY,'c')
     # Halftone wall clock with fast-spinning hands
-    throw(c,halftone('wall_clock',420,'#0B1633','#FFFBF0'),305,745,-3,T,.12,'l',snd='tick',vol=.45)
+    throw(c,halftone('wall_clock',310,'#0B1633','#FFFBF0'),315,610,-3,T,.12,'l',snd='tick',vol=.45)
     ang=T*14.0
-    c.save();c.translate(305,745)
-    c.drawLine(0,0,105*math.cos(ang),105*math.sin(ang),S(RED,11))
-    c.drawLine(0,0,68*math.cos(ang/12-1.2),68*math.sin(ang/12-1.2),S(NAVY,13))
-    c.drawCircle(0,0,14,P(NAVY));c.restore()
+    c.save();c.translate(315,610)
+    c.drawLine(0,0,78*math.cos(ang),78*math.sin(ang),S(RED,10))
+    c.drawLine(0,0,50*math.cos(ang/12-1.2),50*math.sin(ang/12-1.2),S(NAVY,11))
+    c.drawCircle(0,0,12,P(NAVY));c.restore()
     # Calendar pages: Day 30 underneath, Day 1 tearing upward
-    put(c,_cal_page('DAY','30',270,290,16),745,745,2)
+    put(c,_cal_page('DAY','30',225,245,16),730,610,2)
     pk=ou(pr(on(T,18),.45,.55))
     ev(.48,'page',.6)
-    if pk<1:put(c,_cal_page('DAY','1',270,290,15),745+210*pk,745-260*pk,-4-22*pk,1-pk*.15,1-pk)
-    # Shelf strip: 5 green tins slide out right ("5 SOLD"), 15 stay behind
-    put(c,once('fs_s05_shelf',lambda:paper(860,260,'#E9D3A6',82,lambda q:q.drawRect(RC(0,220,860,18),P('#A8713C')))),515,1190,.4)
-    slide_k=ou(pr(on(T,18),.95,.65))
-    for i in range(6):
-        x=185+i*126;sold=i<3
-        if sold:
-            put(c,tin('#128A3E',104,126),x+slide_k*240,1175-slide_k*30,slide_k*12,1,1-slide_k*.75)
+    if pk<1:put(c,_cal_page('DAY','1',225,245,15),730+190*pk,610-220*pk,-4-22*pk,1-pk*.15,1-pk)
+    # 5x4 shelf: top row = 5 faded green tins with one SOLD tag; bottom 3 rows = 15 grey tins
+    put(c,once('fs_s05_board20',lambda:paper(820,468,'#E9D3A6',83,lambda q:[q.drawRect(RC(0,114+i*110,820,11),P('#A8713C')) for i in range(4)])),505,1072,.4)
+    fade_k=ou(pr(on(T,18),.75,.55))
+    for i in range(20):
+        r,k=divmod(i,5)
+        x=215+k*145;y=912+r*108
+        if i<5:
+            put(c,tin('#128A3E',74,90),x,y,h1(i,2)*3,1,lerp(1.0,.28,fade_k))
         else:
-            put(c,tin('#D9281E',104,126,dull=T>1.2),x,1175,h1(i)*3)
-    hand(c,T,1.15,'5 lang ang nabenta!',520,1385,78,NAVY,-2)
+            put(c,tin('#D9281E',74,90,dull=T>.95),x,y,h1(i,4)*3)
+    throw(c,once('fs_s05_sold',lambda:label('SOLD','AC',48,'#128A3E',WHITE,42,34,12)),505,912,-3,T,1.05,'z',snd='stamp',vol=.5)
+    hand(c,T,1.25,'5 lang ang nabenta!',505,1392,72,NAVY,-2)
     sample(c,T,.3)
     caption(c,T,'After one month... five lang ang nabenta.',said=int(clamp((T-.2)/.38,0,7))+1)
 
@@ -152,12 +154,12 @@ def s08(c,T,D):
     """Best seller sold out on dusty full shelf"""
     bg(c,T,'red');newsprint(c,T,280,1320,.10,16,-4,INK)
     head(c,T,0,'BEST SELLER:',66,360,180);strip(c,T,.35,'UBOS NA',560,498,152,YEL,NAVY,f='FR',r=-3)
-    throw(c,store(.8,760,760,dusty=True),510,1010,-1,T,.08,'b',snd='swish',vol=.45)
+    throw(c,store(.8,680,680,dusty=True),515,965,-1,T,.08,'b',snd='swish',vol=.45)
     # Bright empty gap punch-out right on middle shelf + ring
-    throw(c,_gap_badge(310,106),510,970,-2,T,.55,'z',snd='err',vol=.55)
-    ring(c,T,.95,510,970,195,88,YEL,13,-3)
-    face(c,'girl',235,1325,.70,'worry',(.5,-.6),-2,T=T)
-    hand(c,T,1.35,'walang pang-restock!',615,1388,70,YEL,-2)
+    throw(c,_gap_badge(310,106),515,925,-2,T,.55,'z',snd='err',vol=.55)
+    ring(c,T,.95,515,925,195,88,YEL,13,-3)
+    face(c,'girl',215,1325,.66,'worry',(.5,-.6),-2,T=T)
+    throw(c,once('fs_s08_restock',lambda:label('walang pang-restock!','AC',48,PAPER,NAVY,49,26,14)),660,1392,-2,T,1.35,'r',snd='paper',vol=.5)
     caption(c,T,"At 'yung best seller mo? Ubos na.",said=int(clamp((T-.2)/.42,0,7))+1)
 
 def s09(c,T,D):
