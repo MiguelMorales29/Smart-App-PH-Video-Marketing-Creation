@@ -1,0 +1,2 @@
+{"music":[{"kind":"boombap","from":1,"to":7,"seed":5,"db":-15,"drop":5.3},{"kind":"funk","from":8,"to":15,"seed":3,"db":-16,"drop":1}],
+ "quiet":[{"until":[1,"forty"],"sec":0.55},{"until":[6,"one"],"sec":0.5},{"until":[12,"one",2],"sec":0.3}]}

@@ -86,3 +86,11 @@ Ikaw, ilang percent ang bawas sa last payout mo? 👇
 - No app names or logos, and no colour set that copies one.
 - Do not tell sellers to put an "order direct" card in the parcel. [This guide to Shopee PH rules](https://www.bigseller.com/blog/articleDetails/3236/shopee-ph-prohibited-and-restricted-items.htm) says sellers may not lead buyers to transact outside the platform.
 - Do not say "all apps take ₱155". It is one sample.
+
+## Final, Dec 29, 2026
+
+The scenes follow the recorded voice now, so the seconds and some rows in the table above are the old plan. `timing.json` holds the start of every spoken word, `voice.py` ties scenes to it, `render.py` makes the video in the cloud. Voice and videos stay out of git.
+
+- Length: 65.0 seconds
+- Who speaks: narrator (male) in 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15; seller (female) in 2
+- The per order fee went from ₱3 to ₱5 on Sept 1, 2026, on the app this sample is based on. The voice says ₱3, so the video calls it a sample and shows no year. Real numbers with ₱5: ₱157, ₱43 left, 15.7%.
