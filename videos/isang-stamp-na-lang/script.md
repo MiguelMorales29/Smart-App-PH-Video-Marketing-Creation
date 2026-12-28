@@ -9,7 +9,7 @@ Save it as `remotion/public/isang-stamp-na-lang/audio/vo.mp3` (git ignores it) a
 | --- | --- | --- | --- |
 | 01 | Narrator | Fourteen na stamp card. | 14 NA STAMP CARD. |
 | 02 | Narrator | Lahat, kulang ng isa. | Lahat, kulang ng isa. |
-| 03 | Bea | Ay... nabasa pala 'to sa laba. | (crumpled card) |
+| 03 | Bea | Ay... napasama pala 'to sa labahan. | (crumpled card) |
 | 04 | Bea | Eto, naiwan ko sa kabilang bag. Eto naman... um, saan ba 'to? | (cards she forgot) |
 | 05 | Narrator | Sayang. Halos suki na sila. |  |
 | 06 | Kuya Jun | Sino kaya yung isang stamp na lang? |  |
