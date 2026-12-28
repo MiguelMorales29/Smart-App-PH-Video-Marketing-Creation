@@ -121,7 +121,7 @@ const shots=[
  {t0:26.75,t1:30.45,scene:S,cam:C2,dom:LK,update(lt){reset();const x=-4+lt*2.6;bikeAt(x);NON.pose({...E.RIDE,arx:-2.6,arz:.7,frx:-.6});NON.talk(lt,'happy',lt<2.8);
    const a=.5+lt*.3;camPath(C2,[[0,[x+Math.sin(a)*5.2,1.7,5.0+Math.cos(a)*5.2],[x,1.05,4.9],32],[3.7,[x+Math.sin(a+.5)*5.2,1.9,5.0+Math.cos(a+.5)*5.2],[x,1.1,4.9],32]],lt);pop(thumb,lt,.2);}},
  {t0:30.45,t1:35.1,capY:300,dom:LL,update(lt){pL.set(4.0+lt*.1);pL.xf(0,(1-st(lt,0,.4))*900,1,-2);const ic=LL.querySelector('#ice');const k=st(lt,2.3,.4);ic.style.transform=`translateY(${(1-k)*-600}px) rotate(${10+wob(lt)*3}deg)`;pop(LL.querySelector('#ice10'),lt,3.1,.3,-4)}},
- {t0:35.1,t1:42,nocap:false,capY:300,dom:LM,update(lt){dM.set(.5+lt*1.6);E.setImg(pM.im,'img/aq_home.webp');dM.xf(0,(1-st(lt,0,.4))*-500,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);pop(LM.querySelector('#cta'),lt,.2,.3,-2)}},
+ {t0:35.1,t1:42,nocap:false,capY:300,dom:LM,update(lt){dM.set(.5+lt*1.6);E.setImg(pM.im,'img/aq_menu.jpg');dM.xf(0,(1-st(lt,0,.4))*-500,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);pop(LM.querySelector('#cta'),lt,.2,.3,-2)}},
 ];
 E.reel({shots,dur:41.5,words,cap:{hl:['missed','galon','iba','tumawag','board','stamp','ice','smart','app','tube','kanto'],blue:['nonoy','kabila','delivery','order'],y:1350}});
 }
