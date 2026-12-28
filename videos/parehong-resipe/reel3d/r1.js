@@ -103,7 +103,7 @@ const shots=[
  {t0:30.25,t1:34.4,scene:S,cam:C2,dom:LK,update(lt){reset();Q.forEach(q=>q.g.visible=false);RINA.g.position.set(.2,0,.8);RINA.g.rotation.y=1.0;PAO.g.position.set(1.3,0,.8);PAO.g.rotation.y=-1.0;PAO.pose({arx:-1.4,frx:-.6});RINA.talk(lt,lt<1.8?'smile':'shock',lt>1.8);PAO.talk(lt,'happy',lt<1.4);
    camPath(C2,[[0,[.75,1.6,4.2],[.75,1.3,.8],40],[4.1,[.75,1.55,3.7],[.75,1.3,.8],38]],lt,{shake:.01});pop(wow,lt,1.9,.3,-3);}},
  {t0:34.4,t1:37.05,scene:S,cam:C1,nocap:true,dom:LL,update(lt,t){reset();Q.forEach((q,i)=>{q.g.visible=true;q.parts.head.rotation.y=Math.sin(t*2+i)*.3});RINA.mood('sad');PAO.talk(lt,'happy',false);camPath(C1,[[0,[-.4,3.9,9.6],[.2,1.0,0],46],[2.65,[.3,3.7,9.0],[.2,1.0,0],46]],lt);LL.querySelector('.title').style.transform=`scale(${st(lt,0,.3)})`;LL.querySelectorAll('.tag').forEach((e,i)=>pop(e,lt,.3+i*.2,.25,i?4:-4))}},
- {t0:37.05,t1:45,capY:300,dom:LM,update(lt){dM.set(.5+lt*1.6);pM.set(lt*.4);dM.xf(0,(1-st(lt,0,.4))*-500,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);pop(LM.querySelector('#cta'),lt,.2,.3,-2)}},
+ {t0:37.05,t1:45,capY:300,dom:LM,update(lt){dM.set(.5+lt*1.6);E.setImg(pM.im,'img/ks_menu.webp');dM.xf(0,(1-st(lt,0,.4))*-500,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);pop(LM.querySelector('#cta'),lt,.2,.3,-2)}},
 ];
 E.reel({shots,dur:44.6,words,cap:{hl:['resipe','pila','stamp','qr','board','ready','tap','phone','smart','app'],blue:['rina','paolo','sistema','order','bayad'],y:1350}});
 }
