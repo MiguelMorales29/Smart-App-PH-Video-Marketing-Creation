@@ -80,7 +80,7 @@ const shots=[
    camPath(Cb,[[0,[20.4,1.6,3.9],[19.7,.95,-.5],40],[3.4,[20.2,1.55,3.4],[19.7,.95,-.5],38]],lt,{shake:.015});pop(e1,lt,.6,.3,5);}},
  {t0:6.75,t1:9.2,scene:S,cam:Cb,dom:LC,update(lt){reset();C2.pose({arx:-1.1,frx:-1.2,alx:-1.0,flx:-1.0,hx:.35,tx:.2});C2.talk(lt,'worry',lt<1.8);bg1.rotation.z=Math.sin(lt*9)*.1;
    camPath(Cb,[[0,[30.6,1.6,3.8],[30,.95,-.4],40],[2.4,[30.4,1.55,3.3],[30,.95,-.4],38]],lt,{shake:.015});pop(e2,lt,.5,.3,-5);}},
- {t0:9.2,t1:12.9,scene:S,cam:Cb,dom:LD,update(lt){reset();const s=Math.sin(lt*7);C3.pose({alx:-.1,arx:-.1,alz:-.85+s*.1,arz:.85-s*.1,flx:-1.2,frx:-1.2,hy:Math.sin(lt*3)*.5});C3.talk(lt,'worry',lt<2.8);
+ {t0:9.2,t1:12.9,scene:S,cam:Cb,dom:LD,update(lt){reset();const s=Math.sin(lt*7);C3.pose({alx:-.2,arx:-.2,alz:.6+s*.08,arz:.6-s*.08,flx:-.6,frx:-.6,hy:Math.sin(lt*3)*.5});C3.talk(lt,'worry',lt<2.8);
    camPath(Cb,[[0,[40.6,1.6,3.8],[40,1.0,-.3],40],[3.7,[40.4,1.55,3.3],[40,1.0,-.3],38]],lt,{shake:.015});pop(e3,lt,1.2,.3,4);}},
  {t0:12.9,t1:16.85,scene:S,cam:Ca,dom:LE,update(lt){reset();JUN.pose({arx:-2.4,frx:-1.8,arz:.2,hz:.15});JUN.talk(lt,lt<1.9?'sad':'smug',lt<3.6);cards.forEach(c=>c.visible=true);layCards(1);
    camPath(Ca,[[0,[1.2,1.7,2.8],[0,1.4,-.9],38],[3.95,[.8,1.65,2.2],[0,1.45,-.9],34]],lt,{shake:.01});qm.style.transform=`scale(${st(lt,1.9,.3)}) rotate(${wob(lt)*6}deg)`;qm.style.opacity=lt>1.9?1:0;}},
