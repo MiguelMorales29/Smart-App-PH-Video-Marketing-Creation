@@ -78,7 +78,7 @@ const shots=[
  {t0:21.5,t1:26.5,capY:300,dom:LG,update(lt){pG.set(2+lt*1.8);pG.xf(0,(1-st(lt,0,.4))*900,1,-4);const so=LG.querySelector('#so');pop(so,lt,2.1,.25,-12);LG.querySelector('#blz').style.transform=`translateX(${(1-st(lt,.2,.4))*700}px) rotate(${4+wob(lt)*2}deg)`}},
  {t0:26.5,t1:28.75,scene:S,cam:Cb,dom:LH,update(lt){BUY1.pose({arx:-1.3,frx:-1.2,alz:-.3});BUY1.talk(lt,'happy',lt<2.0);
    camPath(Cb,[[0,[20.4,1.55,3.6],[19.6,1.1,0],40],[2.25,[20.3,1.5,3.2],[19.6,1.1,0],38]],lt,{shake:.01});pop(ty,lt,.1,.3,-3);}},
- {t0:28.75,t1:36,capY:300,dom:LM,update(lt){pop(LM.querySelector('#cta'),lt,.2,.3,-2);dM.set(.5+lt*1.6);pM.set(12.6+lt*.25);dM.xf((1-st(lt,0,.4))*600,0,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);LM.querySelector('#t1').style.opacity=lt<1.5?1:0;const t2=LM.querySelector('#t2');t2.style.opacity=lt>=1.5?1:0;t2.style.transform=`scale(${st(lt,1.5,.3)})`}},
+ {t0:28.75,t1:36,capY:300,dom:LM,update(lt){pop(LM.querySelector('#cta'),lt,.2,.3,-2);dM.set(.5+lt*1.6);E.setImg(pM.im,'img/ta_menu.jpg');dM.xf((1-st(lt,0,.4))*600,0,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);LM.querySelector('#t1').style.opacity=lt<1.5?1:0;const t2=LM.querySelector('#t2');t2.style.opacity=lt>=1.5?1:0;t2.style.transform=`scale(${st(lt,1.5,.3)})`}},
 ];
 E.reel({shots,dur:35.4,words,cap:{hl:['mine','blouse','nauna','order','approve','sold','smart','app','ukay'],blue:['may','size','proof','payment','second'],y:1350}});
 }
