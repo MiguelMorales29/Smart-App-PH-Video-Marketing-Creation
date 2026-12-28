@@ -1,0 +1,1 @@
+Copy three.module.js (0.160) and examples/jsm/{loaders,utils,libs,curves} here: npm i three@0.160 && cp -r node_modules/three/build/three.module.js node_modules/three/examples/jsm/{loaders,utils,libs,curves} lib/

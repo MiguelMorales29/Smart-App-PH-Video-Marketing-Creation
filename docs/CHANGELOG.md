@@ -2,6 +2,11 @@
 
 Newest first. One line per change: what, why, where. Add to it in the same commit as the change.
 
+## 2026-12-28
+
+- **Added** skill `reel3d` and `tools/reel3d/`: frame-exact three.js story Reels (characters, props, cameras, word-timed captions, real app screens in thin device frames, SFX and music mix, 4K covers). Built for the top 5 Reels; lessons from Juan's notes are in the skill.
+- **Added** `assets/3d/`: CC0 and MIT 3D model packs (KayKit City, Restaurant, Furniture; Kenney Racing and City; Quaternius animals and furniture) with licences, `CATALOG.md` and picture sheets.
+
 ## 2026-12-25
 
 - **Added** skill `taglish-captions`: English-first Taglish for titles, on-screen words and captions, with a caption shape and hashtags per shop and feature.

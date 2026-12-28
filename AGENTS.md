@@ -85,6 +85,7 @@ and the skill's author has not tested it on Intel Macs.
 | Music and sound | skill `music-and-sfx`, `tools/music/`, `tools/sfx/` |
 | One interface or chart animation in HTML | skill `motion-effects` |
 | Story, camera and 3D | skills `shot-director`, `video-shotcraft`, `threejs`, `react-three-rapier` |
+| Story Reels with 3D characters, open-source 3D models and real app screens | skill `reel3d`, code in `tools/reel3d/`, models in `assets/3d/` (see `assets/3d/CATALOG.md`) |
 | Pixel art | skill `pixelfx` |
 | Study a reference video | skills `watch`, `audio-scan` |
 | Brand, feedback and lessons | [STYLE_GUIDE.md](STYLE_GUIDE.md) |

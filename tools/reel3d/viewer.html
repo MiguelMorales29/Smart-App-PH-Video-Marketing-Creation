@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<style>body{margin:0;background:#ddd}canvas{display:block}</style></head><body>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from './lib/jsm/loaders/GLTFLoader.js';import {FBXLoader} from './lib/jsm/loaders/FBXLoader.js';const FL=new FBXLoader();
+const q=new URLSearchParams(location.search);const list=q.get('m').split(',');const cols=+(q.get('c')||6);const S=220;
+const W=cols*S,H=Math.ceil(list.length/cols)*S;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);r.setScissorTest(true);
+const L=new GLTFLoader();const objs=await Promise.all(list.map(u=>(u.endsWith('.fbx')?FL.loadAsync(u):L.loadAsync(u).then(g=>g.scene)).catch(e=>{console.log('fail',u);return null})));
+const lab=document.createElement('canvas');
+objs.forEach((o,i)=>{const sc=new THREE.Scene();sc.background=new THREE.Color(0xeeeeee);sc.add(new THREE.HemisphereLight(0xffffff,0x888888,2));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(3,5,4);sc.add(d);
+ const cam=new THREE.PerspectiveCamera(35,1,.01,1000);if(o){sc.add(o);const b=new THREE.Box3().setFromObject(o);const c=b.getCenter(new THREE.Vector3());const s=b.getSize(new THREE.Vector3()).length();cam.position.copy(c).add(new THREE.Vector3(s*.9,s*.6,s*1.1));cam.lookAt(c)}
+ const x=(i%cols)*S,y=H-(Math.floor(i/cols)+1)*S;r.setViewport(x,y,S,S);r.setScissor(x,y,S,S);r.render(sc,cam)});
+const names=document.createElement('div');names.style.cssText=`position:absolute;left:0;top:0;width:${W}px;font:12px sans-serif`;list.forEach((u,i)=>{const d=document.createElement('div');d.textContent=u.split('/').pop().replace(/\.gl.*/,'');d.style.cssText=`position:absolute;left:${(i%cols)*S+4}px;top:${Math.floor(i/cols)*S+4}px;background:#fff8`;names.appendChild(d)});document.body.appendChild(names);
+window.__done=true;
+</script></body></html>

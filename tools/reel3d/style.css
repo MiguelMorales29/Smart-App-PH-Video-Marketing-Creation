@@ -1,0 +1,38 @@
+@font-face{font-family:AX;src:url(fonts/Archivo-ExpandedBlack.ttf)}
+@font-face{font-family:MB;src:url(fonts/Montserrat-900.ttf)}
+@font-face{font-family:PJ;src:url(fonts/PJS-800.ttf)}
+@font-face{font-family:PJ7;src:url(fonts/PJS-700.ttf)}
+@font-face{font-family:CB;src:url(fonts/CaveatBrush-Regular.ttf)}
+@font-face{font-family:AN;src:url(fonts/Anton-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1633}
+#stage{position:absolute;inset:0;overflow:hidden}
+#gl{position:absolute;inset:0;z-index:0}
+.layer{position:absolute;inset:0;display:none;z-index:2}
+#capwrap{position:absolute;inset:0;z-index:20;pointer-events:none}
+.capw{position:absolute;left:540px;transform:translateX(-50%);white-space:nowrap;transform-origin:50% 0;text-align:center;font-family:MB;color:#fff;font-size:68px;line-height:1.1;letter-spacing:-.5px;
+  -webkit-text-stroke:3px #0B1633;paint-order:stroke fill;text-shadow:0 7px 0 #0B1633,0 0 26px rgba(11,22,51,.55);text-transform:uppercase}
+.capw .k{}
+.capw .kb{}
+.capw.top{font-size:84px}
+.title{position:absolute;left:50px;right:50px;top:300px;text-align:center;font-family:AX;color:#fff;font-size:96px;line-height:1.0;-webkit-text-stroke:4px #0B1633;paint-order:stroke fill;text-shadow:0 9px 0 #0B1633}
+.title .k{color:#fff}.title .r{color:#fff}
+.iph{position:absolute;border-radius:13%/6%;background:#0a0a0c;padding:1.3%;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 2px #4a4e57;transform-origin:50% 50%}
+.iscr{position:relative;border-radius:12%/5.5%;overflow:hidden;background:#fff}
+.iscr img{display:block;width:100%}
+.isl{position:absolute;top:2.4%;left:50%;transform:translateX(-50%);width:28%;height:2.6%;border-radius:40px;background:#000}
+.msk{position:absolute;background:rgba(245,245,245,.96);filter:blur(2px);border-radius:8px}
+.dev{position:absolute;transform-origin:50% 50%}
+.dev .dscr{position:relative}.zin{transform-origin:0 0}
+.dev.laptop .dscr{border:10px solid #111;border-bottom-width:14px;border-radius:18px 18px 4px 4px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.dev.laptop .base{display:block;margin:0 -5%;height:18px;background:linear-gradient(#cfd3da,#8f949c);border-radius:0 0 30px 30px}
+.dev.ipad .dscr{border:12px solid #111;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.dscr img{display:block;width:100%}
+.bub{position:absolute;background:#fff;color:#0B1633;font-family:MB;font-size:46px;padding:20px 30px;border-radius:40px;box-shadow:0 10px 0 #0B1633;border:5px solid #0B1633;white-space:nowrap}
+.toast{position:absolute;left:90px;width:900px;background:rgba(250,250,252,.96);border-radius:44px;padding:28px 34px;display:flex;gap:26px;align-items:center;box-shadow:0 26px 60px rgba(0,0,0,.35);font-family:PJ7}
+.toast .ic{width:110px;height:110px;border-radius:26px;flex:none;background-size:cover;background-position:center}
+.toast b{font-family:PJ;font-size:36px;color:#111;display:block}.toast span{font-size:32px;color:#333}.toast em{position:absolute;right:36px;top:26px;font-style:normal;color:#888;font-size:26px}
+.chip{position:absolute;white-space:nowrap;font-family:AX;color:#fff;background:#FF3B30;padding:10px 26px;border-radius:22px;font-size:70px;box-shadow:0 12px 0 #0B1633;border:5px solid #0B1633}
+.chip.m{background:#fff;color:#0B1633}.chip.b{background:#fff;color:#0B1633}
+.tag{position:absolute;font-family:MB;font-size:34px;color:#0B1633;background:#fff;border:4px solid #0B1633;border-radius:18px;padding:8px 18px;box-shadow:0 7px 0 #0B1633}
+.flash{position:absolute;inset:0;background:#fff;z-index:30;pointer-events:none;opacity:0}
