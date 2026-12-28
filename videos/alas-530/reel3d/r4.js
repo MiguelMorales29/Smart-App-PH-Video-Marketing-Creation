@@ -85,12 +85,12 @@ const shots=[
  {t0:7.1,t1:9.3,scene:S,cam:Ca,dom:LD,update(lt){reset();winsAt(lt/1.6);camPath(Ca,[[0,[-16,4.5,5],[0,1.8,5],52],[2.2,[-13,4.0,5],[2,1.8,5],52]],lt);pop(n41,lt,.2,.3,-3);toasts.forEach((t,i)=>{const k=st(lt,.5+i*.25,.3);t.style.transform=`translateY(${(1-k)*-500+i*12}px) scale(${.92+i*.02})`;t.style.opacity=k>0?1:0})}},
  {t0:9.3,t1:14.1,scene:S,cam:Cb,dom:LE,update(lt){SUKI.g.position.set(40,.02,.45);SUKI.g.rotation.y=0;SUKI.pose({arx:-1.4,frx:-1.3,ll:-1.45,lr:-1.45,kl:1.45,kr:1.45,hx:.2,tx:-.05});SUKI.talk(lt,lt<.6?'shock':'happy',lt<4.4);
    camPath(Cb,[[0,[41.2,1.5,3.4],[39.9,1.05,-.8],42],[4.8,[41.0,1.45,3.0],[39.9,1.05,-.8],40]],lt,{shake:.01});pop(uy,lt,.1,.3,-3);pop(ten,lt,3.7,.3,4);const k=st(lt,0,.35);lock.style.transform=`translateY(${(1-k)*-700}px)`}},
- {t0:14.1,t1:17.35,capY:300,dom:LF,update(lt){if(lt<1.2)E.setImg(pF.im,'img/lr_home.webp');else pF.set(7+(lt-1.2)*1.8);pF.xf(0,(1-st(lt,0,.4))*900,1,-3);pop(six,lt,2.6,.3,-4)}},
+ {t0:14.1,t1:17.35,capY:300,dom:LF,update(lt){if(lt<.9)E.setImg(pF.im,'img/lr_home.webp');else if(lt<1.8)E.setImg(pF.im,'img/lr_menu.jpg');else pF.set(7+(lt-1.8)*1.8);pF.xf(0,(1-st(lt,0,.4))*900,1,-3);pop(six,lt,2.6,.3,-4)}},
  {t0:17.35,t1:23.25,capY:300,dom:LG,update(lt){pG.set(lt*1.1);pG.xf(0,(1-st(lt,2.2,.4))*900,1,4);LG.querySelector('#fb').style.transform=`rotate(${-4+wob(lt)}deg) scale(${st(lt,0,.3)})`;pop(dir,lt,2.5,.3,3)}},
  {t0:23.25,t1:27.4,scene:S,cam:Cb,dom:LH,update(lt){reset();LOLA.g.position.set(.6,0,-.8);LOLA.pose({arx:-.6,frx:-1.4,arz:.4});LOLA.talk(lt,'smug',lt<3.4);
    camPath(Cb,[[0,[1.5,1.6,2.4],[.5,1.35,-.8],36],[4.1,[1.3,1.55,2.0],[.5,1.35,-.8],32]],lt,{shake:.01});pop(inst,lt,.6,.3,-3)}},
  {t0:27.4,t1:30.45,scene:S,cam:Ca,capY:1445,dom:LI,update(lt){reset();winsAt(2);camPath(Ca,[[0,[-6,2.6,9.5],[0,2.75,-.5],46],[3.05,[-4.6,2.5,8.5],[0,2.7,-.5],44]],lt);LI.querySelector('.title').style.transform=`scale(${st(lt,0,.3)})`}},
- {t0:30.45,t1:36,capY:300,dom:LM,update(lt){pop(LM.querySelector('#cta'),lt,.2,.3,-2);dM.set(.5+lt*1.6);pM.set(7+lt*.8);dM.xf(0,(1-st(lt,0,.4))*-500,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);LM.querySelector('#t2').style.transform=`scale(${st(lt,.1,.3)})`}},
+ {t0:30.45,t1:36,capY:300,dom:LM,update(lt){pop(LM.querySelector('#cta'),lt,.2,.3,-2);dM.set(.5+lt*1.6);E.setImg(pM.im,'img/lr_menu.jpg');dM.xf(0,(1-st(lt,0,.4))*-500,1);pM.xf((1-st(lt,.2,.4))*-500,0,1,-4);LM.querySelector('#t2').style.transform=`scale(${st(lt,.1,.3)})`}},
 ];
 E.reel({shots,dur:35.6,words,cap:{hl:['tap','suki','pandesal','order','oras','post','boost','phone','app','smart'],blue:['remy','lola','barangay','bakery'],y:1350}});
 }
