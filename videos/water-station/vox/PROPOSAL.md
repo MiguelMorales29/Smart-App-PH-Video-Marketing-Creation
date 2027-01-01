@@ -1,45 +1,55 @@
-# Proposal: May water station business ka ba? (Vox)
+# Plan: May water station business ka ba? (Vox), version 2
 
-Status: **waiting for Juan** (draft by Claude, Jan 2, 2027)
+Status: waiting for Juan. Script is locked, word for word. About 1:45, timed to the voice file.
 
 ## The idea
-- **In one sentence:** the owner's paper notebook gets torn away piece by piece, and the real system is behind every tear.
-- **Who it is for:** water station owners who still write orders and sales by hand.
-- **First 2 seconds:** a full notebook page of gallon orders fills the screen, a hand adds one more line, and the title strip lands: "Manual pa rin?"
-- **What makes it different:** the tear is the only transition. Each tear removes one manual job and shows the screen that replaces it.
-- **Script:** locked, `script-LOCKED.txt`, about 1:40.
-
-## Tools we will use
-| Tool or skill | What it makes in this video | Scenes | Why this one | Runs on |
-|---|---|---|---|---|
-| `paper-collage` (`tools/paper-kit`) | Torn paper world, notebook, gallons, characters, strips | All | It already makes the torn paper look, and its stills are fast | Stills on this Mac, final in cloud |
-| `ui-perspective-shots` | Tilted, moving clips of the real storefront and dashboard | 2, 3, 4, 6, 7 | Real screens that move, not flat screenshots | Test on this Mac first |
-| `cinetic-studio` | Direction only: checks the hook, the cuts and the pace | Review | Good second opinion, no new engine | Anywhere |
-| `taglish-captions`, `music-and-sfx` | Captions, paper sounds, quiet music | All | Our own rules | Anywhere |
-
-- **Main builder:** `tools/paper-kit`. The screen clips go in as finished files.
-- **Considered, not used:** `app-3d-video` (bright toy world, clashes with torn paper), `cinetic` Remotion kit (a second engine for the same scenes), `motionmaxxing` (web launch film look).
-- **Needs an install?** `playwright-core` for `ui-perspective-shots`. Ask Juan first. Backup: app screenshots placed inside the paper phones.
-- **Costs money?** No.
+Torn paper is the old manual way. Glossy 3D phones are the system. Every tear in the paper opens a hole, and a 3D phone or laptop rises through it. One blue gallon travels through the whole video and carries the viewer from scene to scene.
 
 ## Scenes
-| # | Script part | What is on screen | System screen | Tool |
+| # | Script part | On screen | Real screens | Move to the next scene |
 |---|---|---|---|---|
-| 1 | May water station business ka ba? | Water station cut-out, gallons drop in, notebook page with a hand writing | none yet | paper-kit |
-| 2 | POS and sales dashboard | The notebook page rips open, the dashboard is behind it, the total counts up | Dashboard, sales today ("hawak mo") | both |
-| 3 | QR sa bawat galon | QR sticker goes on a gallon, an empty gallon, a phone scans it | Storefront opens on the 5-gallon refill ("kita ng customer") | both |
-| 4 | Install as an app | The shop icon lands on a phone home screen, one tap, order done | Installed app, saved address | both |
-| 5 | Flexible payment | Four torn tickets: GCash, Maya, bank transfer, COD, all slide to the owner | Payment choices | paper-kit |
-| 6 | Notification | Split paper: the owner's phone rings on the left, the customer's status moves on the right | New order, On the way | both |
-| 7 | Gawin mong tindahan | The station's sign flips to a store. Tube ice, bigas, itlog and leche flan fill the shelf, then the basket | Products page | both |
-| 8 | Stamp card | Stamps hit one by one, a tube ice bag drops, the notification slides in | Rewards, notification | both |
-| 9 | ₱399 and offer | Storefront and dashboard side by side, big ₱399, then SMART APP and 7 days Free Trial | Both | paper-kit |
+| 1 | Manual pa rin? | A notebook full of gallon orders fills the screen, a hand keeps writing, the gallon drops on it with a splash | none | The splash tears the page |
+| 2 | POS, sales | A 3D phone rises from the tear. A finger taps Family Week Pack and bigas, total counts to ₱390. Then the laptop opens and sales count up | POS 01 to 03, sales card, best sellers | A printed QR slides out of the laptop |
+| 3 | QR sa galon | The QR sticks on the gallon, the last water drains out, a customer scans it, the shop opens on the 3D phone | Share QR, home, 5-gallon refill | Camera goes into the phone |
+| 4 | App, saved address | The water drop icon lands on a home screen, one tap, the saved address is already ticked | Get the app, saved address | The order folds into a paper ticket |
+| 5 | Payment | GCash, Maya, bank transfer and COD as 4 torn tickets that fly straight to the owner's hand. The receipt photo is sent | Checkout, order placed | The ticket lands as an order card |
+| 6 | New order, on the way | Split scene: owner's phone buzzes on the left, customer's "On the way" on the right, motorcycle with gallons crosses the tear between them | Orders board, on the way | The motorcycle carries the gallon to the store |
+| 7 | Gawin mong tindahan | The station unfolds like a pop-up book into a small store. Tube ice, bigas, itlog and leche flan drop on the shelves as each word is said, then fly into one basket | Add bigas, products list, Groceries menu | The basket is stamped |
+| 8 | Stamps, notification | Stamps hit 1 to 10 on a big 3D card, the free tube ice drops, then a phone on a kitchen table lights up with the suki message | Stamp card, write message, notification | The phone light turns into the price |
+| 9 | 399 a month | The 3D laptop and phone side by side, labelled "hawak mo" and "kita ng customer", big price on yellow | Home dashboard, storefront | The labels tear away |
+| 10 | SMART APP | The owner from scene 1, notebook closed, with the phone in hand. SMART APP is typed in a comment box, 7 days Free Trial | Storefront, dashboard | end |
 
-## Needed from Juan
-- `proposal approved`, or changes
-- The voice, one file for the whole script
-- The AquaLinis fixes in `../START-HERE.md`
+## Tools
+| Tool | Makes |
+|---|---|
+| cinetic (main builder) | One moving camera, smooth joins, taps, scrolling, counting numbers, big type |
+| app-3d-video | The polished 3D phone: its light, shadow, angles and button press. It only runs on a Mac, so the same look is rendered in the cloud with Blender because his Mac is slow |
+| paper-collage | Torn paper, notebook, strips, tickets, halftone objects |
+| ui-perspective-shots | Close, tilted camera angles for the POS, board and stamps (used as the guide for the angles) |
+| taglish-captions, music-and-sfx | White captions on a dark pill, paper, water, tap and stamp sounds |
 
-## Risks
-- `ui-perspective-shots` is not tested on this Mac yet. Try one still first.
-- No brand logos for GCash or Maya: write the names as text.
+## Fixed from the first video
+Empty frames, small flat phones, screens that never moved, phones cut by the edge, thin serif words on yellow.
+
+## Assets
+All in `assets/`. Look at `sheet-customer.jpg` and `sheet-dashboard.jpg` first, then open only the screens a scene needs. Screens are sharp still pictures (phone about 1084x2216, board 2860x1624), not recordings: animate the taps, scrolling and counting. Product photos are AI-made, 1080x1080.
+
+Use with care:
+- `dashboard/12-member-stamp-card-9-of-10.jpg`: crop to the stamp card only.
+- `dashboard/04-sales-today-card.jpg`: crop out the hour chart.
+- `dashboard/07-orders-phone-live.jpg`: orders say "Late 2 h". Prefer `08-orders-board-desktop.jpg`.
+- `dashboard/06-home-desktop-full.jpg` is small (1027 px wide): only for wide shots. Use 04 and 05 for close-ups.
+- The shop's sample contact numbers and the GCash "sample" QR are not real.
+
+Still missing:
+- A real new order alert on the owner's phone. Backup: animate the New column and the red badge on the board.
+- Bank transfer on the AquaLinis checkout. Backup: show it as the word on a paper ticket, never a fake app screen.
+- The voice, one file for the whole script.
+
+## On this Mac (2017 Intel, macOS 12)
+- Blender stays off this Mac. Juan wants heavy software kept off it.
+- `app-3d-video`: ask before installing anything, then test one phone still first. If it is slow or fails, use a clean tilted phone in `cinetic` for the previews, and ask Claude in the cloud to render the 3D phones as transparent pictures.
+- `cinetic`: write and preview here. For a still, try `npx remotion still` with `--browser-executable` set to the installed Google Chrome. If that fails, use Remotion Studio. The final render runs in the cloud.
+
+## Order of work
+1. This plan. 2. One preview picture per scene, 10 in all, then stop. 3. Juan approves the pictures. 4. Voice, then motion timed to it. 5. Final 1080p in the cloud only after his yes.

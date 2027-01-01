@@ -7,21 +7,15 @@ Branch `video/water-station`. Two videos for water station owners. Both scripts 
 | Vox | `vox/` | "May water station business ka ba?" | about 1:40 |
 | 2027 tips | `2027-tips/` | "Kung may water station ako ngayong 2027..." | about 2 minutes |
 
-**Where it stands:** scripts locked. Proposals drafted, **waiting for Juan**. No voice yet. Nothing drawn or rendered.
+**Where it stands:** scripts locked. Vox first: its plan and 29 app screens are in `vox/`. The tips video has a first draft plan only. No voice yet. No scene is drawn yet.
 
 ## Paste this into Antigravity
 
-> Pull the latest and switch to branch `video/water-station`. Read `AGENTS.md` and `videos/water-station/START-HERE.md`, then only `videos/water-station/vox/PROPOSAL.md`. Check the proposal against the script and this Mac, and tell me the idea and the exact tools for each scene. Improve it if you have a better idea. Don't install, code or render anything until I reply "proposal approved".
+> Pull the latest and switch to branch `video/water-station`. Read `AGENTS.md`, `videos/water-station/START-HERE.md`, `videos/water-station/vox/PROPOSAL.md` and `vox/script-LOCKED.txt`, and look at the two sheets in `vox/assets`. Proposal approved. First tell me in a few lines what you will use and anything you need to install, and wait for my yes before any install. Then make one preview picture for each of the 10 scenes, 1080x1920, with the real screens from `vox/assets`. Check every picture at full size against Juan's rules, fix the weak ones, save them in `vox/previews`, and show me all 10 on one sheet. Then stop. No video render until I say so.
 
-Change `vox` to `2027-tips` for the other video.
+## App screens
 
-## Before any app screen is captured
-
-The sample shop is AquaLinis. Two things on it don't match the scripts yet (older screens, Dec 24):
-- The stamp card says "10 stamps = ₱100 off". The scripts say **free tube ice**.
-- The shop needs the added items in the scripts: bigas, itlog, mantika, toyo, suka, kape, leche flan, ube halaya, ice cream.
-
-Fix both in the sample shop first, then capture. Use the sample shop only, never a real customer's account. The QR must open the final shop address, so test it with a phone.
+The sample shop is AquaLinis, with bigas, itlog and leche flan on the menu. Its reward is **10 stamps = free tube ice**, 1 stamp per order. Never show ₱100 off. The tips script also needs mantika, toyo, suka, kape, ube halaya and ice cream added before its screens are captured. Use the sample shop only, never a real customer's account.
 
 ## Juan's rules for these videos
 
