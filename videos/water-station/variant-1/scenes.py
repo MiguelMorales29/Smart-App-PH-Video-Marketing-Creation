@@ -6,14 +6,27 @@ K=dict
 def table(c,y,col='#B9783F',dark='#8A5427'):
     c.drawRect(RC(-20,y,W+40,H-y+20),P(col));c.drawRect(RC(-20,y,W+40,22),P('#FFFFFF',.20));[c.drawLine(-20,y+120+i*130,W+20,y+120+i*130,S(dark,4,.45)) for i in range(7)];c.drawRect(RC(-20,y,W+40,H-y),pp._gp(.55))
 def floor(c,y,col,a=1):c.drawRect(RC(-20,y,W+40,H-y+20),P(col,a));c.drawRect(RC(-20,y,W+40,14),P('#FFFFFF',.14));c.drawRect(RC(-20,y,W+40,H-y),pp._gp(.5))
-def qrim(c,x,y,w):
-    """the sample shop's own QR, taken from the dashboard picture"""
-    c.drawImageRect(scr('dashboard/14-share-qr'),RC(*QR),RC(x,y,w,w),LIN)
-QR=(290,393,418,418)
+LINK='aqualinis.webserbisyo.com'
+def qrim(c,x,y,w,ink='#0A1233'):
+    """the sample shop's own QR, drawn sharp from its link, with the shop's app icon exactly in the middle. w = the whole code, no margin"""
+    def mat():
+        import qrcode
+        q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H,border=0);q.add_data('https://'+LINK);q.make(fit=True);return q.get_matrix()
+    M_=once('qrm',mat);n=len(M_);u=w/n;k=int(n*.26)|1;a=(n-k)//2;p=skia.Path()
+    for r in range(n):
+        for q in range(n):
+            if M_[r][q] and not(a<=r<a+k and a<=q<a+k):p.addRect(RC(x+q*u,y+r*u,u*1.02,u*1.02))
+    c.drawPath(p,P(ink));g=k*u*.90;o=x+(w-g)/2;t=y+(w-g)/2
+    im=once('qric',lambda:skia.Image.open(f"{AS}/icons/aqualinis-app-icon.png").withDefaultMipmaps());c.save();c.clipRRect(rr(o,t,g,g,g*.225),True);c.drawImageRect(im,RC(o,t,g,g),LIN);c.restore()
+QH=1.40
+def qrface(c,w):
+    """the blue sticker itself, everything on one centre line: title, QR, or visit, the web link"""
+    m=w*.05;c.drawRRect(rr(m,m,w-2*m,w*QH-2*m,w*.06),P('#0E7CC4'));text(c,'SCAN TO ORDER',w/2,w*.205,'AC',fit('SCAN TO ORDER','AC',w*.17,w*.78),WHITE,'c')
+    c.drawRRect(rr(w*.14,w*.26,w*.72,w*.72,w*.05),P('#FFFFFF'));qrim(c,w*.19,w*.31,w*.62)
+    text(c,'or visit',w/2,w*1.085,'PJ',w*.088,WHITE,'c');c.drawRRect(rr(w*.085,w*1.13,w*.83,w*.155,w*.045),P(YEL));z=fit(LINK,'PJ',w*.1,w*.77);text(c,LINK,w/2,w*1.2075+z*.33,'PJ',z,'#0A0A0A','c')
 def qrstick(w=300):
-    def d(c):
-        h=w*1.3;c.drawPath(tornrect(0,0,w,h,61,4),P(WHITE));c.drawRRect(rr(w*.05,w*.05,w*.9,w*1.2,w*.06),P('#0E7CC4'));text(c,'SCAN TO ORDER',w/2,w*.215,'AC',fit('SCAN TO ORDER','AC',w*.17,w*.80),WHITE,'c');c.drawRRect(rr(w*.12,w*.28,w*.76,w*.76,w*.05),P('#FFFFFF'));qrim(c,w*.15,w*.31,w*.70);text(c,'AquaLinis',w/2,w*1.185,'PJ',w*.105,YEL,'c')
-    return once(('qs',w),lambda:bake(w,w*1.3,d,ss=2,g=.15,pad=40,blur=8))
+    def d(c):c.drawPath(tornrect(0,0,w,w*QH,61,4),P(WHITE));c.save();c.scale(w/600,w/600);qrface(c,600);c.restore()   # laid out big, so small stickers keep the same spacing
+    return once(('qs',w),lambda:bake(w,w*QH,d,ss=3,g=.10,pad=40,blur=8))
 # ------------------------------------------------------------------ 1
 def stall(w=900,h=760,sign='WATER STATION',col='#FF4A22'):
     def back(c):

@@ -132,8 +132,8 @@ def v06(c,T,D):
 # ========================================================= 5a  I-print mo ang QR mo
 def poster(w=420):
     def d(c):
-        h=w*1.36;c.drawRect(RC(0,0,w,h),P('#FFFFFF'));c.drawRect(RC(w*.04,w*.04,w*.92,h-w*.08),P('#0E7CC4'));text(c,'SCAN TO ORDER',w/2,w*.22,'AC',fit('SCAN TO ORDER','AC',w*.17,w*.80),WHITE,'c');c.drawRRect(rr(w*.11,w*.29,w*.78,w*.78,w*.04),P('#FFFFFF'));SC.qrim(c,w*.14,w*.32,w*.72);text(c,'AquaLinis',w/2,w*1.24,'PJ',w*.12,YEL,'c')
-    return once(('poster',w),lambda:bake(w,w*1.36,d,ss=1.8,g=.15,pad=40,blur=10))
+        c.drawRect(RC(0,0,w,w*SC.QH),P('#FFFFFF'));SC.qrface(c,w)
+    return once(('poster',w),lambda:bake(w,w*SC.QH,d,ss=2,g=.10,pad=40,blur=10))
 def printer(front):
     def b(c):c.drawRRect(rr(60,0,640,120,30),P('#3A4257'));c.drawRRect(rr(110,26,540,22,10),P('#14171F'))
     def f(c):
@@ -173,10 +173,15 @@ def v09(c,T,D):
 def camview(c,w,h,T):
     """phone camera on the sticker"""
     c.drawRect(RC(0,0,w,h),P('#0B1A2E'));c.save();c.clipRect(RC(0,h*.10,w,h*.72));z=1.06+.02*math.sin(T*3);put(c,obj('jug',w*1.55,0),w*.5,h*.47,-3,z,lift=0);c.drawRect(RC(0,0,w,h),P('#0A1233',.10));put(c,qrstick(215),w*.5,h*.45,-3,w/215*.60*z,lift=0);c.restore()
-    x,y=w*.5,h*.45;r=w*.36
+    x,y=w*.5,h*.45;r=w*.365
     for sx in(-1,1):
-        for sy in(-1,1):X,Y=x+sx*r,y+sy*r*1.18;p=skia.Path();p.moveTo(X-sx*w*.12,Y);p.lineTo(X,Y);p.lineTo(X,Y-sy*w*.12);c.drawPath(p,S(YEL,w*.022))
+        for sy in(-1,1):X,Y=x+sx*r,y+sy*r*1.26;p=skia.Path();p.moveTo(X-sx*w*.12,Y);p.lineTo(X,Y);p.lineTo(X,Y-sy*w*.12);c.drawPath(p,S(YEL,w*.022))
     ly=y+r*1.1*math.sin(T*8);c.drawRect(RC(x-r,ly-30,2*r,30),P('#FFD60A',.18));c.drawLine(x-r,ly,x+r,ly,S(YEL,6));c.drawCircle(w/2,h*.91,w*.085,S('#FFFFFF',w*.014));c.drawCircle(w/2,h*.91,w*.062,P('#FFFFFF'))
+def weblink():
+    """big strip with the shop's own web link, for customers who don't scan"""
+    def d(c):
+        c.drawPath(tornrect(0,0,900,132,33,5),P(WHITE));c.drawRRect(rr(20,20,210,92,20),P('#0E7CC4'));text(c,'OR VISIT',125,80,'AC',fit('OR VISIT','AC',52,176),WHITE,'c');z=fit(SC.LINK,'PJ',50,626);text(c,SC.LINK,250,66+z*.34,'PJ',z,'#0A0A0A')
+    return once('weblink',lambda:bake(900,132,d,ss=2,g=.12,pad=40,blur=12))
 @shot(18.48,20.34,'push')
 def v10(c,T,D):
     w=said(18.48,20.34);wall(c,T,'orange');table(c,1400);o=w('order')
@@ -186,8 +191,9 @@ def v10(c,T,D):
     e=ent(T,-.2,'b',690,1095,4);ph=455;t=.50;o2=o+.12
     def scn(c,w_,h):slide(c,w_,h,pr(T,t,.26),lambda c,w_,h:camview(c,w_,h,T),lambda c,w_,h:(shopmenu(c,w_,h,0),toast(c,T,o2+.05,w_,h,'5-Gallon Refill added')),'u')
     phl(c,T,e,ph,scn,ink='#FFFFFF' if T<t+.1 else NAVY,hold=dict(who='girl',s=1.05,low=.24))
-    if e:p=onph(e,ph,463,1178);reach(c,T,t+.28,[(o2-.3,p[0]-40,p[1]+90,0),(o2,*p,1)],'girl',-55,.95);ev(t,'slide',.5);ev(o2+.1,'pop',.5)
-    tag(c,T,.3,'customer',880,1390,42,3) if False else None
+    if e and T>=o2:p=onph(e,ph,463,1178);q=pr(T,o2,.45);q<1 and c.drawCircle(*p,16+56*ou(q),S('#0E7CC4',10*(1-q)+2,1-q))
+    ev(o2,'tap',.6);ev(t,'slide',.5);ev(o2+.1,'pop',.5)
+    piece(c,T,.12,weblink(),540,1302,-2,'b',snd='pop',vol=.5)
 # ========================================================= 7  Hindi na need tumawag ng customers mo every time na mag-oorder.
 @shot(20.34,24.24)
 def v11(c,T,D):
