@@ -7,11 +7,7 @@ Branch `video/water-station`. Two videos for water station owners. Both scripts 
 | Vox | `vox/` | "May water station business ka ba?" | about 1:40 |
 | 2027 tips | `2027-tips/` | "Kung may water station ako ngayong 2027..." | about 2 minutes |
 
-**Where it stands:** scripts locked. Vox first: its plan and 29 app screens are in `vox/`. The tips video has a first draft plan only. No voice yet. No scene is drawn yet.
-
-## Paste this into Antigravity
-
-> Pull the latest and switch to branch `video/water-station`. Read `AGENTS.md`, `videos/water-station/START-HERE.md`, `videos/water-station/vox/PROPOSAL.md` and `vox/script-LOCKED.txt`, and look at the two sheets in `vox/assets`. Proposal approved. First tell me in a few lines what you will use and anything you need to install, and wait for my yes before any install. Then make one preview picture for each of the 10 scenes, 1080x1920, with the real screens from `vox/assets` and the rebuilt phone screens described in the plan. Check every picture at full size against Juan's rules, fix the weak ones, save them in `vox/previews`, and show me all 10 on one sheet. Then stop. No video render until I say so.
+**Where it stands:** scripts locked. Vox first: its plan and 29 app screens are in `vox/`. The tips video has a first draft plan only. No voice yet. Round 1 previews are in `vox/previews`. Round 2 follows `vox/PREVIEWS-V2.md`, read that first.
 
 ## App screens
 
