@@ -2,6 +2,12 @@
 
 Newest first. One line per change: what, why, where. Add to it in the same commit as the change.
 
+## 2027-01-02
+
+- **Added** nine skills from seven open-source projects Juan picked: `cinetic`, `cinetic-studio`, `app-3d-video`, `motion-video`, `ui-perspective-shots`, `rea-video` (guide only), `motionmaxxing`, `video-short`, `video-explainer`. Code was read before adding; nothing was installed or rendered yet.
+- **Added** `docs/VIDEO_SKILLS.md`: which skill for which job, what runs on the Mac or the cloud, and our rules that win over theirs.
+- **Added** `docs/VIDEO_PROPOSAL.md` and Gate 0 in `AGENTS.md`: every video starts with an idea and tools proposal that Juan approves.
+
 ## 2026-12-29
 
 - **Added** skill `paper-collage`, `tools/paper-kit/`, and Style 13 ("Torn Paper Editorial"): Python + Skia torn-paper collage kit (19 CC0 halftone photo cut-outs, 4 drawn characters, receipts, coupons, notes, and still/motion-sheet previewer).

@@ -48,6 +48,7 @@ Distill real motion-design principles from short reference clips so the AI doesn
 
 Our default workflow for every reel so nothing gets built before the Taglish script is approved, and nothing gets rendered in the cloud before stills + audio mix are approved.
 
+- **Before step 1, Gate 0 — `proposal approved`:** fill in [VIDEO_PROPOSAL.md](VIDEO_PROPOSAL.md) with the idea and the tools for each scene, then stop until Juan approves it. Skip Gate 1 if the script is already locked.
 - **Steps:**
   1. **Brief:** Define style (from [STYLE_LIBRARY.md](STYLE_LIBRARY.md)), topic, target length, aspect ratio (default `9:16`), and visual tweaks.
   2. **Gate 1 — `script approved`:** Agent returns the Taglish script, estimated word count & spoken duration, and a **Visual Plan table** (`Time | Line | What's on screen`), then **stops**. Do not build the composition until Juan replies `script approved`.

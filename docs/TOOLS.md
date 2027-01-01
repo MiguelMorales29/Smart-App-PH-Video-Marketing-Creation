@@ -41,6 +41,8 @@ Remocn (`Remocn/remocn`) installed cleanly on this Mac using its official shadcn
 
 ---
 
+> **Added Jan 2, 2027:** nine video skills (cinetic, cinetic-studio, app-3d-video, motion-video, ui-perspective-shots, rea-video, motionmaxxing, video-short, video-explainer). What each one is for and where it runs: [VIDEO_SKILLS.md](VIDEO_SKILLS.md).
+
 ## Optional (use only when it gives a better video; Remotion is the fallback)
 
 None of these are installed right now. Before using any optional tool, test it on a short clip on that machine, never run it on the only copy of a project, and fall back to Remotion and FFmpeg if it fails.

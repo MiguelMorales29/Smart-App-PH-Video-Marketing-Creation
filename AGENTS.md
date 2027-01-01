@@ -66,6 +66,10 @@ and the skill's author has not tested it on Intel Macs.
 
 ## Video toolkit rules
 
+- **Gate 0, every new video: propose first.** Before any code, drawing, install or render, fill in [docs/VIDEO_PROPOSAL.md](docs/VIDEO_PROPOSAL.md) with the idea **and the exact tools and skills you will use, scene by scene** (for example `app-3d-video` for scene 3, `cinetic` for the joins). Show it to Juan and stop. Start only after he replies `proposal approved`. If a tool changes later, tell him first.
+- **Pick skills from [docs/VIDEO_SKILLS.md](docs/VIDEO_SKILLS.md).** It says which skill fits which job, what runs on this Mac, and our rules, which win over anything a skill says.
+- **Read only the skills in the approved proposal.** The skill folders are large, and loading them all wastes tokens.
+- Ask Juan before installing anything, including a skill's own `setup.sh`.
 - **Every new video starts by picking a style from [docs/STYLE_LIBRARY.md](docs/STYLE_LIBRARY.md) and a workflow from [docs/WORKFLOW_LIBRARY.md](docs/WORKFLOW_LIBRARY.md).**
 - Use the core tools by default (see [docs/TOOLS.md](docs/TOOLS.md)).
 - Before using an optional tool, test it on a short clip on that machine; use it only if it works, never on the only copy of a project, and fall back to Remotion and FFmpeg if it fails.
@@ -88,7 +92,14 @@ and the skill's author has not tested it on Intel Macs.
 | Story Reels with 3D characters, open-source 3D models and real app screens | skill `reel3d`, code in `tools/reel3d/`, models in `assets/3d/` (see `assets/3d/CATALOG.md`) |
 | Pixel art | skill `pixelfx` |
 | Torn paper Reels (the "30% cut" look), money math, business tips | skill paper-collage, code in tools/paper-kit/ |
-| Study a reference video | skills `watch`, `audio-scan` |
+| Propose a new video | [docs/VIDEO_PROPOSAL.md](docs/VIDEO_PROPOSAL.md) |
+| Choose between the video skills | [docs/VIDEO_SKILLS.md](docs/VIDEO_SKILLS.md) |
+| Real app screens, tilted and moving | skill `ui-perspective-shots` |
+| Remotion films, joins and moving text; directing and review | skills `cinetic`, `cinetic-studio` |
+| 3D iPhone with a mascot (Mac only) | skill `app-3d-video` with `motion-video` |
+| HTML motion graphics | skill `motionmaxxing` |
+| Talking-head Reel, explainer | skills `video-short`, `video-explainer` |
+| Study a reference video | skills `watch`, `audio-scan`, `rea-video` |
 | Brand, feedback and lessons | [STYLE_GUIDE.md](STYLE_GUIDE.md) |
 
 **Keep the log:** after any change to skills, tools, styles or rules, add a dated line to `docs/CHANGELOG.md` in the same commit.
