@@ -201,7 +201,7 @@ def v11(c,T,D):
     else:
         title(c,T,b,'SA PHONE LANG,',w('mag-oorder')-.05,'ORDER NA',180,368,146,495,-3);U=T-b
         e=ent(U,0,'b',430,1085,-4);ph=450;t1=.55;t2=1.12;ev(b,'whoosh',.4)
-        fig(c,T,'girl',850,900,.70,'happy',L=K(t=(-40,790),k='fist',b=1),R=HIP('R'),look=(-.9,.5),h=900);table(c,1440)
+        fig(c,T,'girl',850,900,.70,'happy',L=K(t=(-40,790),k='fist',b=1) if U>.17 else HIP('L'),R=HIP('R'),look=(-.9,.5),h=900);table(c,1440)
         def scn(c,w_,h):slide(c,w_,h,pr(U,t1+.05,.24),lambda c,w_,h:shopmenu(c,w_,h,0),lambda c,w_,h:(simg(c,'customer/03-item-5-gallon-refill',w_),toast(c,U,t2+.08,w_,h,'Added to cart')),'u')
         phl(c,T,e,ph,scn,hold=dict(who='girl',s=.95,arm=False,low=.27))
         if e:p1,p2=onph(e,ph,300,820),onph(e,ph,694,2125);reach(c,T,b+.2,[(b+.3,p1[0]+70,p1[1]+70,0),(b+t1,*p1,1),(b+t2,*p2,1)],'girl',-128,.9) if False else taps(c,U,[(t1,*p1),(t2,*p2)],b)
