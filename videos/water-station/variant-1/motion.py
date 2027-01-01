@@ -16,6 +16,13 @@ def said(t0,t1):
         return max(0,h[k-1]-t0+dt)
     return w
 def osc(T,f=1.5,n=8):return math.sin(2*math.pi*(math.floor(T*f*n)%n)/n)
+def lift(n,kind='open',k=0,lean=10,S=None):
+    """a raised hand that looks natural: the elbow stays low beside the body, the forearm goes up and swings from the elbow (k = -1 to 1), the hand follows the forearm.
+    n = 'L' or 'R'. kind open = wave, thumb = thumbs up. lean = how far the forearm leans out, in degrees"""
+    f=-1 if n=='L' else 1;sx=112 if n=='L' else 488;el=(sx+f*98,612+205);an=math.radians(-90+f*(lean+9*k));t=(el[0]+215*math.cos(an),el[1]+215*math.sin(an));l1=math.hypot(98,205)
+    b=min((-1,1),key=lambda b:abs(ik((sx,612),t,l1,215,b)[0][0]-el[0])+abs(ik((sx,612),t,l1,215,b)[0][1]-el[1]))
+    d=math.degrees(an);h=d+4*k*f if kind=='open' else d-f*40
+    return dict(t=t,k=kind,b=b,a=h,l1=l1,l2=215)
 # --------------------------------------------------------- things that come in
 def ent(T,a,frm='b',x=0,y=0,r=0,s=1,out=None,od='b',d=.36):
     """where a piece is at time T: thrown in at a, settles with a small swing, leaves at out"""

@@ -8,6 +8,9 @@ SH=[]
 def shot(t0,t1,cut='tear'):
     def f(fn):SH.append((t0,t1,fn,cut));return fn
     return f
+def HIP(n):
+    """hand on the hip"""
+    return K(t=(122,930),k='fist',b=1,a=15) if n=='L' else K(t=(478,930),k='fist',b=-1,a=165)
 def title(c,T,a,s1,b,s2,z1=190,y1=372,z2=130,y2=498,r=-2.5,frm='r',out=None):
     """headline plus yellow strip"""
     if out is not None and T>=out:return
@@ -46,7 +49,7 @@ def v01(c,T,D):
     w=said(0,1.7);wall(c,T,'blue');floor(c,1330,'#0E2FB8');hd(c,T+.3,.05,'MAY WATER');strip2(c,T+.1,.2,'STATION KA BA?',540,498,118)
     b,f=stall();cy=985;put(c,b,540,cy)
     for x in(210,870):put(c,obj('gallon',88,0),x,cy-130)
-    k=osc(T,1.7);fig(c,T,'ate',540,915,.62,'talk' if .1<T<1.5 else 'happy',L=K(t=(18+16*k,330),k='open',b=-1,a=-96+15*k),R=K(t=(470,960),k='fist',b=-1,a=150),h=420)
+    k=osc(T,1.7);fig(c,T,'ate',540,915,.62,'talk' if .1<T<1.5 else 'happy',L=lift('L','open',k),R=K(t=(470,960),k='fist',b=-1,a=150),h=420)
     put(c,f,540,cy)
     for x,y,w_,r,a,f_ in((150,1235,205,-5,-.25,'l'),(930,1240,205,6,.15,'r'),(770,1290,180,-3,.36,'r')):gal(c,T,a,w_,x,y,r,f_)
 # ========================================================= 2  Manual pa rin ba ang workflow mo?
@@ -61,7 +64,7 @@ def v02(c,T,D):
     u=on(T,15);wr=(u*2.2)%1;px=lerp(-70,150,wr);py=10*math.sin(u*34)
     def desk(q):
         q.save();q.translate(300,300);q.scale(1/.78,1/.78);q.translate(-600,-815);table(q,1120);q.save();q.translate(520,1262);q.scale(1,.60);put(q,page(880,690),0,0,-4);q.restore();put(q,pencil(),628+px*.5,1128+py,-52);q.restore()
-    fig(c,T,'ate',600,815,.78,'worry',L=K(t=(182+px*.64,868+py*1.2),k='pinch',b=1,a=62,z=2,l1=200,l2=190),R=K(t=(650,690+18*osc(T,1.1)),k='offer',b=-1,a=-24+8*osc(T,1.1)),look=(-.5+.3*osc(T,.6),.9),tilt=-4+2*osc(T,1.1),held=desk,h=900);drops(c,T,455,700)
+    fig(c,T,'ate',600,815,.78,'worry',L=K(t=(182+px*.64,868+py*1.2),k='pinch',b=1,a=62,z=2,l1=200,l2=190),R=lift('R','open',0),look=(-.5+.3*osc(T,.6),.9),tilt=-4+2*osc(T,1.1),held=desk,h=900);drops(c,T,455,700)
     for k in range(3):ev(.25+k*.45,'pencil',.5)
     gal(c,T,.25,170,925,1290,5,'r','pop')
 # ========================================================= 3a  Sa Smart App PH,
@@ -71,7 +74,7 @@ def v03(c,T,D):
     w=said(3.76,5.42);wall(c,T,'blue');rays(c,540,840,'#4B7BFF',.40,18,1500,T*14);floor(c,1400,'#0C2FC4')
     piece(c,T,w('smart')-.12,smicon(290),540,420,-4,'z',snd='win',vol=.5);hd(c,T,w('smart')+.02,'SMART APP PH',y=735,z=200,x=540,al='c',mx=940)
     strip2(c,T,w('app'),'PARA SA WATER STATION',540,825,80,r=-2)
-    fig(c,T,'ate',540,1115,.66,'happy',L=K(t=(-10,420),k='open',b=-1,a=-105+10*osc(T)),R=K(t=(610,420),k='open',b=1,a=-75-10*osc(T)),look=(0,-.8),h=700)
+    fig(c,T,'ate',540,1115,.66,'happy',L=lift('L','open',osc(T)),R=lift('R','open',osc(T)),look=(0,-.8),h=700)
     table(c,1440,'#0B2490','#071A6B')
 # ========================================================= 3b  hindi mo na kailangang isulat ang sales mo sa notebook
 @shot(5.42,8.50,'up')
@@ -83,7 +86,7 @@ def v04(c,T,D):
         cross(c,T,w('hindi')+.45,470,930,660,480,'#FF2B12',40);c.restore()
     ev(a,'page',.8);ev(a+.05,'whoosh',.5)
     done=T>a+.1;k=osc(T,1.3)
-    fig(c,T,'ate',775,955,.92,'happy',L=K(t=((60,560+10*k) if not done else (30,420)),k='thumb' if not done else 'open',b=-1,a=-25 if not done else -100+12*k),R=K(t=(478,930),k='fist',b=-1,a=165),look=(-.8,.1) if not done else (-.2,0),h=900,tilt=3)
+    fig(c,T,'ate',775,955,.92,'happy',L=lift('L','open' if done else 'thumb',k),R=K(t=(478,930),k='fist',b=-1,a=165),look=(-.8,.1) if not done else (-.2,0),h=900,tilt=3)
     table(c,1430)
 # ========================================================= 4a  May POS
 def crop2(c,key,w,r):
@@ -121,7 +124,7 @@ def v06(c,T,D):
     piece(c,T,a,salescard(640,v),395,950,-2,'r',snd='whoosh',vol=.4)
     for i in range(7):ev(a+.4+i*.11,'tick',.5)
     ev(w('computation')+.05,'cash',.75)
-    fig(c,T,'ate',850,960 if T>a else 1010,.66,'shock' if a+.3<T<a+.9 else 'happy',L=K(t=(-10,640+8*osc(T)) if T>a else (80,760),k='point' if T>a else 'fist',b=1,a=195 if T>a else 20),R=K(t=(478,930),k='fist',b=-1,a=165),look=(-.9,.1),h=900);table(c,1440,'#0B1A55','#050D30')
+    fig(c,T,'ate',850,960 if T>a else 1010,.66,'shock' if a+.3<T<a+.9 else 'happy',L=lift('L','thumb',osc(T)) if T>a else HIP('L'),R=K(t=(478,930),k='fist',b=-1,a=165),look=(-.9,.1),h=900);table(c,1440,'#0B1A55','#050D30')
     if T>a:
         piece(c,T,w('ang')+.0,card('dashboard/05-best-sellers-card',(0,90,1219,520),520),330,1310,2,'b',snd='paper',vol=.4)
         check(c,T,w('computation'),705,705,1.15)
@@ -164,7 +167,7 @@ def jugw(c,x,y,w,lvl,T):
 def v09(c,T,D):
     w=said(17.04,18.48);wall(c,T,'orange');table(c,1380);title(c,T,.0,'NAUBOS NA',w('ang'),'ANG TUBIG?',195,378,138,505,-3)
     jugw(c,300,1040,470,1-io(pr(T,.1,.8)),T);piece(c,T,-.5,qrstick(215),285,1060,-4,0,snd=None);ev(.15,'glug',.8);ev(.9,'err',.4)
-    u=T>.85;fig(c,T,'girl',790,880,.88,'shock' if u else 'calm',L=K(t=(40,430) if u else (110,900),k='open' if u else 'fist',b=-1 if u else 1,a=-105 if u else 30),R=K(t=(560,430) if u else (490,900),k='open' if u else 'fist',b=1 if u else -1,a=-75 if u else 150),look=(-.9,.5),h=900);table(c,1440)
+    u=T>.85;fig(c,T,'girl',770,880,.84,'shock' if u else 'calm',L=lift('L','open',osc(T)) if u else HIP('L'),R=lift('R','open',osc(T),-6) if u else HIP('R'),look=(-.9,.5),h=900);table(c,1440)
     tag(c,T,.3,'customer',860,1292,42,-3)
 # ========================================================= 6b  scan lang, order na.
 def camview(c,w,h,T):
@@ -194,11 +197,11 @@ def v11(c,T,D):
         k=T<w('tumawag')+.3;c.save();c.translate(330,1050);c.rotate(4*osc(T,7,4) if k else 0);put(c,oldphone(),0,0,-4,1.02);c.restore();ringing(c,T,0,330,1010,290) if k else None
         for i in range(3):ev(.05+i*.36,'ring',.5)
         cross(c,T,w('tumawag')+.12,330,1050,470,420,YEL,44)
-        u=T>w('customers')-.1;fig(c,T,'girl',820,880,.82,'happy' if u else 'worry',L=K(t=(95,830) if u else (150,430),k='thumb' if u else 'fist',b=1 if u else -1,a=-20 if u else -70),R=K(t=(490,930),k='fist',b=-1,a=160),look=(-.9,.3),h=900);table(c,1440);tag(c,T,.4,'customer',850,1292,42,-3)
+        u=T>w('customers')-.1;fig(c,T,'girl',820,880,.82,'happy' if u else 'worry',L=lift('L','thumb',0) if u else HIP('L'),R=K(t=(490,930),k='fist',b=-1,a=160),look=(-.9,.3),h=900);table(c,1440);tag(c,T,.4,'customer',850,1292,42,-3)
     else:
         title(c,T,b,'SA PHONE LANG,',w('mag-oorder')-.05,'ORDER NA',180,368,146,495,-3);U=T-b
         e=ent(U,0,'b',430,1085,-4);ph=450;t1=.55;t2=1.12;ev(b,'whoosh',.4)
-        fig(c,T,'girl',850,900,.70,'happy',L=K(t=(-40,790),k='fist',b=1,a=180),R=K(t=(560,470),k='open',b=1,a=-80+12*osc(T)),look=(-.9,.5),h=900);table(c,1440)
+        fig(c,T,'girl',850,900,.70,'happy',L=K(t=(-40,790),k='fist',b=1),R=HIP('R'),look=(-.9,.5),h=900);table(c,1440)
         def scn(c,w_,h):slide(c,w_,h,pr(U,t1+.05,.24),lambda c,w_,h:shopmenu(c,w_,h,0),lambda c,w_,h:(simg(c,'customer/03-item-5-gallon-refill',w_),toast(c,U,t2+.08,w_,h,'Added to cart')),'u')
         phl(c,T,e,ph,scn,hold=dict(who='girl',s=.95,arm=False,low=.27))
         if e:p1,p2=onph(e,ph,300,820),onph(e,ph,694,2125);reach(c,T,b+.2,[(b+.3,p1[0]+70,p1[1]+70,0),(b+t1,*p1,1),(b+t2,*p2,1)],'girl',-128,.9) if False else taps(c,U,[(t1,*p1),(t2,*p2)],b)
@@ -259,14 +262,14 @@ def v15(c,T,D):
     if T<b:title(c,T,.02,'DIRETSO SA ’YO',w('ang'),'ANG BAYAD',180,362,146,490,-3)
     else:title(c,T,b,'ISE-SEND LANG',w('receipt')-.05,'ANG RECEIPT',185,365,128,490,-3)
     r=w('receipt');got=T>r+.15;k=osc(T,1.3)
-    fig(c,T,'ate',800,870,.84,'happy',h=1100,L=K(t=(85,820+10*k),k='offer',b=1,a=-28),R=K(t=(560,820-10*k) if not got else (560,430),k='offer' if not got else 'thumb',b=-1 if not got else 1,a=-20 if not got else 205),look=(-.8,.3));table(c,1440)
+    fig(c,T,'ate',800,870,.84,'happy',h=1100,L=HIP('L'),R=HIP('R'),look=(-.8,.3));table(c,1440)
     e=ent(T,.0,'l',260,1075,-6);ph=430;phl(c,T,e,ph,lambda c,w_,h:simg(c,'customer/08-order-placed-send-receipt',w_,0))
     for i in range(9):                                            # coins fly from the phone to the owner
         a=w('yo')-.15+i*.13;q=pr(on(T,24),a,.55);ev(a+.5,'coin',.35) if i%2==0 else None
-        if 0<q<1:x=lerp(330,800+40*h1(i,2),q);y=lerp(950,1180,q)-430*math.sin(q*math.pi)*(.8+.2*h1(i,4));put(c,coin('₱',104),x,y,q*300)
+        if 0<q<1:x=lerp(330,800+40*h1(i,2),q);y=lerp(950,1180,q)-130*math.sin(q*math.pi)*(.8+.2*h1(i,4));put(c,coin('₱',104),x,y,q*300)
     if T>w('bayad'):piece(c,T,w('bayad'),lab('₱280',70,YEL,'#0A0A0A',23),800,1165,-3,'z',snd='cash',vol=.5,out=b+.1)
     if T>b:
-        q=io(pr(T,b+.35,r-b-.25));put(c,resibo(),lerp(300,640,q),lerp(1000,1090,q)-260*math.sin(q*math.pi),-8+16*q,lerp(.55,.95,q));ev(b+.35,'whoosh',.5);ev(r+.1,'win',.4);check(c,T,r+.12,790,905,.9)
+        q=io(pr(T,b+.35,r-b-.25));put(c,resibo(),lerp(300,640,q),lerp(1000,1170,q)-260*math.sin(q*math.pi),-8+16*q,lerp(.55,.95,q));ev(b+.35,'whoosh',.5);ev(r+.1,'win',.4);check(c,T,r+.12,772,1000,.8)
     tag(c,T,.4,'customer',215,650,42,-4);tag(c,T,.6,'owner',905,1292,42,3)
 # ========================================================= 12  May bagong order? May notification ka agad.
 @shot(41.06,44.05)
@@ -274,7 +277,7 @@ def v16(c,T,D):
     w=said(41.06,44.05);b=w('notification')-.25;wall(c,T,'orange')
     if T<b:title(c,T,.02,'MAY BAGONG',w('order')-.05,'ORDER?',200,378,160,510,-3)
     else:title(c,T,b,'MAY ALERT',w('agad')-.1,'KA AGAD',215,388,150,515,-3)
-    n=T>b+.15;k=osc(T,1.4);fig(c,T,'ate',815,845,.74,('shock' if T<b+.8 else 'happy') if n else 'happy',h=1100,L=K(t=(40,430) if n else (120,880),k='open' if n else 'fist',b=-1 if n else 1,a=(-105+8*k) if n else 25),R=K(t=(560,430) if n else (480,930),k='open' if n else 'fist',b=1 if n else -1,a=(-75-8*k) if n else 160),look=(-.8,.6 if n else -.2));table(c,1440)
+    n=T>b+.15;k=osc(T,1.4);fig(c,T,'ate',815,845,.74,('shock' if T<b+.8 else 'happy') if n else 'happy',h=1100,L=lift('L','open',k) if n else HIP('L'),R=lift('R','open',-k,-12) if n else HIP('R'),look=(-.8,.6 if n else -.2));table(c,1440)
     e=ent(T,.0,'l',320,1095,-4);ph=450;bz=10 if b<T<b+.5 or w('agad')<T<w('agad')+.4 else 0;phl(c,T,e,ph,lock('11:45'),ink='#FFFFFF',t='',buzz=bz)
     piece(c,T,b,alert('New order #022 · ₱120','Joy · Delivery. Open Orders to accept it.','own',900),545,1105,-2,'t',snd='notif',vol=.9);ev(b+.02,'buzz',.6)
     a=w('agad');piece(c,T,a,alert('Payment photo to check · #022','Open the order to see it.','own',860),520,1285,1.5,'t',snd='notif',vol=.7)
@@ -295,7 +298,7 @@ def rider2(c,T,x,y,s):
         for dx,co in((26,'#142052'),(0,'#22337A')):
             p=limbp((430+dx,150),(215+dx,190),(262+dx,372),112,92,70);q.drawPath(p,P(co));_smooth(q,p,_bb(p),'#0A0F2A',None,a=.4);q.drawPath(pp._path(f'M{218+dx} 360 L{300+dx} 356 L{304+dx} 404 L{176+dx} 410 C{164+dx} 388 {196+dx} 376 {218+dx} 360 Z'),P('#FFFDF6' if dx==0 else '#CFCABF'))
     put(c,once('leg',lambda:bake(620,460,leg,ss=1.4,g=.45,pad=40)),-10,35)
-    fig(c,T,'kuya',52,-370,.58,'happy',L=K(t=(30,612),k='grip',b=-1,a=176,S=1,l1=130,l2=120),R=K(t=(70,655),k='grip',b=1,a=178,S=1,l1=235,l2=225),look=(-.9,.1),h=400);c.restore()
+    fig(c,T,'kuya',52,-370,.58,'happy',L=K(t=(30,612),k='grip',b=-1,a=176,S=1,l1=130,l2=120),R=K(t=(70,655),k='grip',b=-1,a=178,S=1,l1=235,l2=225),look=(-.9,.1),h=400);c.restore()
     for i in range(3):k=(on(T,15)*3+i/3)%1;c.drawCircle(330+k*150,190-k*40-i*6,10+34*k,P('#E9EDF4',.55*(1-k)))
     for i in range(4):k=(on(T,15)*2.4+i*.27)%1;c.drawLine(300+k*420,-330+i*110,300+k*420+120,-330+i*110,S(WHITE,9,.55*(1-k)))
     c.restore()
@@ -333,7 +336,7 @@ def chart(c,T,a):
 @shot(47.82,49.96)
 def v18(c,T,D):
     w=said(47.82,49.96);wall(c,T,'sky');table(c,1400);title(c,T,.02,'PALAKIHIN',w('benta')-.3,'ANG BENTA MO',200,378,126,502,-2.5);chart(c,T,.1)
-    k=osc(T,1.2);fig(c,T,'ate',885,930,.72,'happy',L=K(t=(40,470+12*k),k='thumb',b=-1,a=-30),R=K(t=(480,930),k='fist',b=-1,a=160),look=(-.9,.1),h=900);table(c,1440)
+    k=osc(T,1.2);fig(c,T,'ate',885,930,.72,'happy',L=lift('L','thumb',k),R=K(t=(480,930),k='fist',b=-1,a=160),look=(-.9,.1),h=900);table(c,1440)
 # ========================================================= 14b  Gawin mong tindahan ang water station mo. Tube ice, bigas, itlog, pati homemade leche flan,
 @shot(49.96,56.60)
 def v19(c,T,D):
@@ -342,7 +345,7 @@ def v19(c,T,D):
     c.save();c.translate(540,cy);c.scale(z,z);c.translate(-540,-cy);put(c,b,540,cy)
     for x in(150,930):put(c,obj('gallon',74,0),x,cy-122)
     A=[w('tube'),w('bigas'),w('itlog'),w('leche')-.12];g=max([i for i,q in enumerate(A) if T>=q] or [-1]);k=osc(T,1.5)
-    fig(c,T,'ate',540,885,.56,'happy' if T>a+.5 or T<a else 'shock',L=K(t=(20,420+10*k),k='thumb' if g<0 else 'open',b=-1,a=-30 if g<0 else -100+12*k),R=K(t=(570,400),k='open',b=1,a=-75-12*k),look=(0,0) if g<0 else ((-.9,.7),(-.5,.8),(.5,.8),(.9,.7))[g],h=420);put(c,f,540,cy);c.restore()
+    fig(c,T,'ate',540,885,.56,'happy' if T>a+.5 or T<a else 'shock',L=lift('L','open',k),R=lift('R','open',0),look=(0,0) if g<0 else ((-.9,.7),(-.5,.8),(.5,.8),(.9,.7))[g],h=420);put(c,f,540,cy);c.restore()
     for (n_,w_,x,y,r,t_),q in zip((('ice',250,175,1120,-3,'Tube ice'),('bigas',176,405,1110,2,'Bigas'),('itlog',300,655,1160,-2,'Itlog'),('flan',270,905,1160,3,'Leche flan')),A):
         hop=-26*abs(math.sin(pr(T,q+.34,.3)*math.pi)) if T>q else 0;piece(c,T,q,obj(n_,w_),x,y+hop,r,'t',snd='boom',vol=.4);piece(c,T,q+.16,lab(t_,38,YEL,'#0A0A0A',9),x,1288,r,'b',snd='pop',vol=.4)
     if T<A[0]:
@@ -384,7 +387,7 @@ def v22(c,T,D):
     else:title(c,T,b,'MAY DIGITAL',w('card')-.15,'STAMP CARD',205,382,140,508,-3)
     e=ent(T,w('may')-.15,'l',340,1100,-4);ph=450;S3=[b+.5+i*.28 for i in range(3)];k=osc(T,1.4)
     kx=lerp(1250,820,ou(pr(T,.1,.6)))-0;bob=-abs(10*math.sin(T*9)) if T<.8 else 0
-    fig(c,T,'girl',kx if e else lerp(1250,540,ou(pr(T,.1,.6))),900+bob,.80,'happy',L=K(t=(60,830),k='grip',b=1,a=120) if not e else K(t=(-20,620),k='point',b=1,a=190),R=K(t=(570,420),k='open',b=1,a=-78+12*k),look=(-.8,.2) if e else(0,0),h=1000) if e or T>=.1 else None
+    fig(c,T,'girl',kx if e else lerp(1250,540,ou(pr(T,.1,.6))),900+bob,.80,'happy',L=K(t=(60,830),k='grip',b=1) if not e else K(t=(-60,800),k='fist',b=1),R=HIP('R') if e else lift('R','open',0),look=(-.8,.2) if e else(0,0),h=1000) if e or T>=.1 else None
     if not e:x=lerp(1250,540,ou(pr(T,.1,.6)));put(c,obj('gallon',190),x-190,1255+bob,-3)
     table(c,1440)
     def scn(c,w_,h):
@@ -394,7 +397,7 @@ def v22(c,T,D):
                 x,y=((912+i*46.5)-875)*4.285*K_,w_*.145+(803-634)*4.285*K_
                 if T<a:c.drawCircle(x,y,56*K_,P('#DCEBFA'));text(c,str(i+1),x,y+13*K_,'PJ',36*K_,NAVY,'c')
                 else:q=pr(T,a,.35);q<1 and c.drawCircle(x,y,(56+120*ou(q))*K_,S('#0E7CC4',8*(1-q)+1,1-q))
-    phl(c,T,e,ph,scn)
+    phl(c,T,e,ph,scn,hold=dict(who='girl',s=.95,arm=False,low=.25))
     for a in S3:ev(a,'stamp',.9)
     tag(c,T,.6,'customer',880,1292,42,-3)
 # ========================================================= 16b  Every order, may stamp. Pag napuno, may free tube ice.
@@ -409,7 +412,7 @@ def v23(c,T,D):
         nx=P_[i] if n<9 else P_[8];pv=P_[max(0,min(n,9)-1)];ta=A[i] if n<9 else 99;tb=A[n-1] if n else 0;q=clamp((T-tb-.04)/max(.05,ta-tb-.08)) if n<9 else 0;x,y=(lerp(pv[0],nx[0],io(q)),lerp(pv[1],nx[1],io(q))) if n else nx;up=-90*math.sin(clamp(q)*math.pi) if n else -140*(1-pr(T,-.1,.2))
         inn(c,ent(T,-.2,'t',x+8,y-72+up,5),lambda c:put(c,stamper(),0,0));reach(c,T,-.3,[(0,x+30,y-96+up,0)],'ate',-166,.9,side=-1,kind='grip')
     for a in A:ev(a,'stamp',1.)
-    full=T>=w('napuno');fig(c,T,'girl',215,1215,.50,'shock' if b<T<b+.7 else 'happy',L=K(t=(40,440),k='open',b=-1,a=-105-8*osc(T)),R=K(t=(560,440),k='open',b=1,a=-75+8*osc(T)),look=(.8,-.5),h=900);table(c,1440)
+    full=T>=w('napuno');fig(c,T,'girl',215,1215,.50,'shock' if b<T<b+.7 else 'happy',L=lift('L','open',osc(T)),R=lift('R','open',osc(T)),look=(.8,-.5),h=900);table(c,1440)
     full and check(c,T,w('napuno')+.1,930,660,1.)
     ev(b,'win',.8);ev(b+.02,'boom',.6);confetti(c,T,b+.05,700,1000,46,820,8);piece(c,T,b-.05,obj('ice',430),730,1150,4,'t',snd=None)
 # ========================================================= 17a  Pwede mo rin silang i-notify:
@@ -430,7 +433,7 @@ def window():
 @shot(72.60,74.80,'push')
 def v25(c,T,D):
     w=said(72.6,74.8);wall(c,T,'red');put(c,window(),830,800);table(c,1300);title(c,T,.0,'PAUBOS NA BA',w('tubig')-.1,'ANG TUBIG NIYO?',190,372,112,498,-2);n=T>.12
-    jugw(c,185,1020,330,.16,T);a=w('tubig');fig(c,T,'girl',845,880,.70,'shock' if T<.7 else 'happy',L=K(t=(60,880),k='fist',b=1,a=30) if T<a else K(t=(40,440),k='thumb',b=-1,a=-25),R=K(t=(540,920),k='fist',b=-1,a=150),look=(-.8,.7),h=700);table(c,1400)
+    jugw(c,185,1020,330,.16,T);a=w('tubig');fig(c,T,'girl',845,880,.70,'shock' if T<.7 else 'happy',L=K(t=(60,880),k='fist',b=1,a=30) if T<a else lift('L','thumb',0),R=K(t=(540,920),k='fist',b=-1,a=150),look=(-.8,.7),h=700);table(c,1400)
     e=ent(T,-.3,'b',480,1100,-3);phl(c,T,e,435,lock('4:08',cols=('#0B5E96','#1C9BE0','#A8ECFF')),ink='#FFFFFF',t='',buzz=10 if .05<T<.5 else 0);ev(.06,'buzz',.6)
     piece(c,T,.06,alert('Suki, paubos na ba ang tubig niyo?','Isang tap lang ang order. Ihahatid namin sa inyo.','aq',930,46),540,1080,-1.5,'t',snd='notif',vol=.9)
     tag(c,T,.3,'customer',200,690,42,-4)
@@ -442,7 +445,7 @@ def v26(c,T,D):
     o=once('399',lambda:paper(880,330,YEL,6,lambda q:text(q,'₱399',440,262,'AC',330,'#0A0A0A','c'),10,7,ss=1.5,g=.3,pad=60));big=1.0;k=io(pr(T,b-.1,.4))
     inn(c,ent(T,a,'z',540,lerp(720,560,k),-3,lerp(1.1,1,k)),lambda c:put(c,o,0,0));ev(a+.08,'boom',.9);ev(a+.1,'cash',.9)
     confetti(c,T,a+.1,540,760,44,880,11)
-    if T<b:fig(c,T,'ate',540,1180,.62,'shock' if T>a else 'happy',L=K(t=(20,420),k='open',b=-1,a=-105),R=K(t=(580,420),k='open',b=1,a=-75),look=(0,-.9),h=800);table(c,1440,'#0B1A55','#050D30')
+    if T<b:fig(c,T,'ate',540,1180,.62,'shock' if T>a else 'happy',L=lift('L','open',0),R=lift('R','open',0),look=(0,-.9),h=800);table(c,1440,'#0B1A55','#050D30')
     piece(c,T,b,laptop('dashboard/06-home-desktop-full',690,(0,0,1027,616)),400,1060,-3,'l',snd='whoosh')
     piece(c,T,w('pos')+.05,lab('POS',74,YEL,'#0A0A0A',31),190,860,-5,'z');t=w('website')
     e=ent(T,t-.45,'r',850,1115,5);ph=335;sc=lerp(0,900,io(pr(T,t+.1,1.3)));phl(c,T,e,ph,lambda c,w_,h:shopmenu(c,w_,h,sc));ev(t-.4,'whoosh',.5)
@@ -452,8 +455,9 @@ def v26(c,T,D):
 @shot(81.00,83.90)
 def v27(c,T,D):
     w=said(81.0,83.9);wall(c,T,'teal');rays(c,540,980,'#FFFFFF',.06,18,1500,T*8);table(c,1420);title(c,T,.02,'GUSTO MO NG',w('ganitong')-.05,'GANITONG SYSTEM?',200,378,104,500,-2)
-    piece(c,T,.1,laptop('dashboard/06-home-desktop-full',560,(0,0,1027,616)),300,1000,-5,'l',snd='whoosh',vol=.4);e=ent(T,.35,'r',855,985,6);phl(c,T,e,330,lambda c,w_,h:shopmenu(c,w_,h,lerp(0,1605,io(pr(T,.8,1.4)))))
-    k=osc(T,1.3);fig(c,T,'ate',560,930,.72,'happy',L=K(t=(-30,760+10*k),k='offer',b=1,a=198),R=K(t=(630,760-10*k),k='offer',b=-1,a=-18),look=(0,0),h=900);table(c,1440)
+    piece(c,T,.1,laptop('dashboard/06-home-desktop-full',560,(0,0,1027,616)),300,1000,-5,'l',snd='whoosh',vol=.4);
+    k=osc(T,1.3);fig(c,T,'ate',560,930,.72,'happy',L=K(t=(122,930),k='fist',b=1,a=15),R=K(t=(630,700),k='fist',b=-1),look=(.7,.2) if 1.0<T<2.0 else (0,0),h=900);table(c,1440)
+    e=ent(T,-.05,'r',840,985+5*k,6);phl(c,T,e,330,lambda c,w_,h:shopmenu(c,w_,h,lerp(0,1605,io(pr(T,.8,1.4)))),hold=dict(who='ate',side='L',s=.8,arm=False,low=.14))
     gal(c,T,w('water'),190,165,1290,-4);gal(c,T,w('station'),190,905,1290,5);tag(c,T,.5,'owner',200,790,40,-4);tag(c,T,.7,'customer',880,1375 if False else 655,40,4)
 # ========================================================= 19b  I-comment ang SMART APP o i-message kami, at ipapakita namin kung paano.
 def combox(T,a):
@@ -467,7 +471,7 @@ def combox(T,a):
 def v28(c,T,D):
     w=said(83.9,88.9);wall(c,T,'blue');rays(c,540,1000,'#FFFFFF',.08,18,1500,T*8);b=w('i-message')-.15;table(c,1420,'#0C2FC4','#08218F');g=w('ipapakita')-.1
     title(c,T,.02,'I-COMMENT ANG',w('smart')-.15,'SMART APP',172,354,152,484,-2);a=w('smart')-.1;s_=a+.85
-    k=osc(T,1.4);u=T>s_;fig(c,T,'ate',360 if T<g else 300,850,.84,'happy',L=K(t=(60,830),k='fist',b=1,a=20),R=K(t=(560,430),k='thumb' if T<g else 'point',b=1,a=205 if T<g else -20) if T<g else K(t=(650,640+8*k),k='offer',b=-1,a=-20),look=(.5,.5),h=1000);table(c,1440,'#0C2FC4','#08218F')
+    k=osc(T,1.4);u=T>s_;fig(c,T,'ate',360 if T<g else 300,850,.84,'happy',L=K(t=(122,930),k='fist',b=1,a=15) if T<g else lift('L','thumb',k),R=lift('R','thumb',k) if T<g else K(t=(478,930),k='fist',b=-1,a=165),look=(.5,.5),h=1000);table(c,1440,'#0C2FC4','#08218F')
     e=ent(T,.05,'r',790,930,5,out=g,od='r');phl(c,T,e,350,lambda c,w_,h:simg(c,'customer/01-home-open',w_)) if e else None
     if T>=g:
         for i,(key,x,y,r,q) in enumerate((('dashboard/02-pos-2-items-390',640,875,-5,0),('customer/01-home-open',865,905,6,.3))):e=ent(T,g+q,'r',x,y,r);ev(g+q+.05,'whoosh',.4);phl(c,T,e,262,lambda c,w_,h,key=key:simg(c,key,w_),top='#F8F6F1' if i==0 else '#E3F0FE')
@@ -494,6 +498,6 @@ def v29(c,T,D):
     piece(c,T,w('app'),appicon(200,border=12),470,1250,-7,'p',snd='pop',out=end-.1)
     if T>=z and not o:piece(c,T,z+.1,lab('TINGNAN MUNA',58,WHITE,'#0A0A0A',37),330,780,-3,'z',snd=None) if False else None
     k=osc(T,1.5)
-    if T<b:fig(c,T,'ate',275,1000,.70,'happy',L=K(t=(20,430),k='open',b=-1,a=-102+12*k),R=K(t=(600,700+8*k),k='offer',b=-1,a=-24),look=(.9,-.2),h=800);table(c,1440,'#0B1A55','#050D30')
+    if T<b:fig(c,T,'ate',275,1000,.70,'happy',L=K(t=(122,930),k='fist',b=1,a=15),R=lift('R','thumb',0),look=(.9,-.2),h=800);table(c,1440,'#0B1A55','#050D30')
     inn(c,ent(T,a,'z',B[0],B[1],-8+3*math.sin(T*2.5),B[2]),lambda c:put(c,badge(),0,0))
     if o:piece(c,T,end+.1,combox(9,0),540,1225,-2,'b',snd='pop');ev(end+.25,'win',.5)
