@@ -9,7 +9,7 @@ import paper as pp
 from paper import *
 from mk import plane,lin,shade_
 import numpy as np
-HERE=os.path.dirname(os.path.abspath(__file__))
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 OBJ=os.path.join(HERE,'obj')
 AS=os.path.join(HERE,'..','vox','assets')
 def _smooth(c,p,rect,col,fn,cell=13,r1=6,a=.35):
@@ -110,10 +110,12 @@ def hnd(c,p,ang,kind,sk,side=1,k=2.5):
     """a hand. local x runs along the forearm, thumb on the -y side. open point fist grip thumb offer push pinch rest"""
     d=dk(sk,.34);e=dk(sk,.14);c.save();c.translate(*p);c.rotate(ang);c.scale(k,k*side)
     def palm(x1=30,h=19):FP(c,f'M-10 -13 C0 -15 6 {-h-1} 16 {-h} C{x1} {-h} {x1+4} {-h+6} {x1+4} 0 C{x1+4} {h-6} {x1} {h} 16 {h} C6 {h} 0 14 -10 13 Z',sk)
-    if kind=='open':
+    if kind in('open','back'):
         for y,an,l in((-13,-20,27),(-4.5,-6,33),(4.5,7,31),(12.5,21,23)):_cap(c,24,y,an,l,10.5,sk)
         for y,an,l in((-8.7,-13,11),(0,0,13),(8.5,14,10)):_cap(c,25,y,an,l,1.5,d)
-        palm(26,18);_cap(c,4,-12,-58,25,12,sk);LP(c,'M8 -8 Q17 -2 15 10',d,1.8,.7);LP(c,'M20 -11 Q24 0 20 11',d,1.5,.35)
+        palm(26,18);_cap(c,4,-12,-58,25,12,sk)
+        if kind=='open':LP(c,'M8 -8 Q17 -2 15 10',d,1.8,.7);LP(c,'M20 -11 Q24 0 20 11',d,1.5,.35)
+        else:[c.drawArc(RC(20,y-4,8,8),-70,140,False,S(d,1.5,.45)) for y in(-12,-4,4,12)]
     elif kind=='rest':
         FP(c,'M-10 -13 C6 -17 20 -17 30 -14 C44 -10 52 0 50 9 C47 17 38 19 28 17 C16 17 4 15 -10 13 Z',sk);LP(c,'M29 -5 Q39 -2 46 6 M27 4 Q35 6 41 13',d,2,.8);LP(c,'M2 -8 Q14 -18 27 -15 Q32 -13 33 -8',e,13.5);LP(c,'M2 -10 Q14 -19 27 -16 Q31 -14 32 -10',sk,11)
     elif kind=='point':
@@ -173,18 +175,38 @@ def torso(who,h=620):
         if who=='ate':
             FP(c,f'M176 150 C240 184 360 184 424 150 L446 300 C460 420 462 500 464 {h} L136 {h} C138 500 140 420 154 300 Z',PAPER);LP(c,'M186 158 L214 6 M414 158 L386 6',PAPER,22);FP(c,'M300 236 C326 272 340 292 340 316 C340 340 322 354 300 354 C278 354 260 340 260 316 C260 292 274 272 300 236 Z','#0E7CC4');LP(c,f'M214 430 L386 430 L386 {h} M214 430 L214 {h}','#D8D2C2',5)
     return once(('torso',who,h),lambda:bake(600,h,d,ss=1.5,blur=9,sh=.38,pad=60,g=.5))
-def face2(c,who,mood,look,tilt,T):
+def face2(c,who,mood,look,tilt_,T,blink=1):
+    tilt=tilt_
     """the same head as the 30% cut people, without the old shoulders. centre 300,300"""
-    o=person(who);q=dict(pp.MOOD[mood]);look=look or q.get('look',(0,0));k=q.get('k',0)*(1 if mood!='talk' else abs(math.sin(T*9))*.4+.6);op=q.get('op',1);brow=q.get('brow',0);tb=q.get('tilt_brow',0);ps=lambda sp,**z:put(c,sp,300,320,**z)
+    o=person(who);q=dict(pp.MOOD[mood]);look=look or q.get('look',(0,0));k=q.get('k',0)*(1 if mood!='talk' else abs(math.sin(T*9))*.4+.6);op=min(blink,q.get('op',1));brow=q.get('brow',0);tb=q.get('tilt_brow',0);ps=lambda sp,**z:put(c,sp,300,320,**z)
     c.save();c.rotate(tilt,300,470);ps(o.head,lift=.7);ps(o.top,lift=.8);lx=look[0]*7
     for sx in(-1,1):pp._eye(c,300+sx*70+lx,276,op,look);c.save();c.translate(300+sx*72+lx,218-brow*20);c.rotate(sx*tb);c.drawPath(pp._path('M-38 6 Q0 -14 38 4'),S(o.hair,16));c.restore()
     c.save();c.translate(lx*1.6,0);c.drawImageRect(o.nose.im,RC(-10,-10,620,660),LIN);c.restore()
     if o.tache:ps(o.tache,lift=.4)
     pp._mouth(c,300+lx,414 if o.tache else 398,q['m'],k);c.restore()
-def fig(c,T,who,x,y,s,mood='happy',L=None,R=None,look=None,tilt=0,r=0,behind=None,held=None,after=None,h=620):
+_LRU={}
+def lru(k,fn,n=70):
+    """like once, for pictures of moving arms: keeps only the newest ones"""
+    if k in _LRU:v=_LRU.pop(k)
+    else:v=fn()
+    _LRU[k]=v
+    while len(_LRU)>n:_LRU.pop(next(iter(_LRU)))
+    return v
+def thumb(n,q):
+    """thumb side for a person who faces us. L = their right hand (left on screen). Palm to us (open, offer): the thumb points to their head.
+    Back of the hand to us (everything else): the thumb is on the inner side. Thumbs up: always up"""
+    k=q.get('k')
+    if 'S' in q:return q['S']
+    if k in('open','offer'):return -1 if n=='L' else 1
+    if k=='thumb':return 1 if math.cos(math.radians(q.get('a',0)))>0 else -1
+    return 1 if n=='L' else -1
+def fig(c,T,who,x,y,s,mood='happy',L=None,R=None,look=None,tilt=0,r=0,behind=None,held=None,after=None,h=620,alive=True):
     """one paper person. x,y = middle of the face, face height about 250*s. L and R = dict(t=(x,y) wrist in the 600 box, k=hand, b=elbow side, a=hand turn, s=thumb side, z=1 when in front of the head).
     behind(c) is drawn behind the arms, held(c) between the arms and the fingers, after(c) on top"""
     pp.dots=_blush;o=person(who);ts=torso(who,h);SH={'L':(112,612),'R':(488,612)};A={'L':L or dict(t=(120,1010),k='rest',b=1,a=80),'R':R or dict(t=(480,1010),k='rest',b=-1,a=100)}
+    op=1
+    if alive:
+        t=on(T,12);ph=(T+abs(h1(int(x),3))*2.1)%2.7;op=.05 if 2.5<ph<2.63 else 1;tilt+=1.5*math.sin(t*1.9+x);y+=3*math.sin(t*2.4+x*.3)
     c.save();c.translate(x,y);c.scale(s,s);c.rotate(r);c.translate(-300,-300)
     if o.back:c.save();c.rotate(tilt,300,470);put(c,o.back,300,320);c.restore()
     put(c,o.neck,300,320,lift=.5)
@@ -194,10 +216,10 @@ def fig(c,T,who,x,y,s,mood='happy',L=None,R=None,look=None,tilt=0,r=0,behind=Non
             q.translate(500,0)
             for n in 'LR':
                 a=A[n]
-                if a.get('z',1)==z and a.get('k'):arm(q,who,SH[n],a['t'],a['k'],a['b'],a.get('s',1),a.get('a'),a.get('l1',235),a.get('l2',215),a.get('hk',2.5),part if part!='auto' else 'all')
-        if any(A[n].get('z',1)==z for n in 'LR'):put(c,once(key,lambda:bake(1600,1500,d,ss=1.25,blur=10,sh=.42,pad=20,g=.5)),300,750)
+                if a.get('z',1)==z and a.get('k'):arm(q,who,SH[n],a['t'],a['k'],a['b'],thumb(n,a),a.get('a'),a.get('l1',235),a.get('l2',215),a.get('hk',2.5),part if part!='auto' else 'all')
+        if any(A[n].get('z',1)==z for n in 'LR'):put(c,lru(key,lambda:bake(1600,1500,d,ss=1.25,blur=10,sh=.42,pad=20,g=.5)),300,750)
     arms(0);put(c,ts,300,500+h/2)
-    face2(c,who,mood,look,tilt,T)
+    face2(c,who,mood,look,tilt,T,op)
     if behind:behind(c)
     arms(1)
     if held:held(c)

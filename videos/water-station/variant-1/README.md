@@ -1,7 +1,7 @@
 # Water station Reel, variant 1 (torn paper)
 
 An improved version of the first water station Reel: same paper cut look, headline font, paper subtitles and pacing, with the locked script.
-Previews only. No video is rendered yet. Variant 2 is the Antigravity version.
+`film.py` is the moving version, timed to the recorded voice. `previews/` holds the first stills. Variant 2 is the Antigravity version.
 
 ## What changed from the first Reel
 - Clear product photos in `obj/`, no dot texture
@@ -32,9 +32,16 @@ Previews only. No video is rendered yet. Variant 2 is the Antigravity version.
 18. For only 399 pesos a month
 19. I-comment ang SMART APP
 
-## Tools
-`tools/paper-kit` and `tools/motion-kit` (Python + Skia), app pictures in `../vox/assets`, and rebuilt phone screens (home screen, payment step, lock screen alerts) in `scenes.py`.
+## The moving version
+- `film.py`: 29 shots, each tied to the words of the voice (`timing.json`)
+- `motion.py`: live phone screens (scroll, tap, type, slide), tapping hands, held phones, subtitles on the voice
+- `render.py voice.mp3 out.mp4`: 1080x1920, 30 fps, voice plus sound effects. No background music, the owner adds it
+- `still.py 3.2 8.1`: looks at moments before a render
+- `people.py`: every hand pose. The thumb side is set by one rule in `kitv1.thumb`
 
-`python stills.py` draws all previews, `python stills.py 6 13` draws only those.
-Every scene is a function of time, so the same code makes the video. Scene lengths are estimates until the recorded voice sets the timing.
-The final is 1080p, and only after the previews are approved.
+The app screens are real AquaLinis pictures from `../vox/assets`, moved by code. The home screen, payment step and lock screen alerts are rebuilt.
+The voice and the videos stay out of git.
+
+## Tools
+`tools/paper-kit` and `tools/motion-kit` (Python + Skia), `tools/sfx/cc0` for sounds, and a few sounds made in `render.py`. faster-whisper gave the word times.
+`stills.py` draws the 19 first previews again. The final is 1080p, and only after the preview video is approved.

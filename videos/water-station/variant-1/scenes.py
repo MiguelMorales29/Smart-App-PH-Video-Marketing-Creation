@@ -161,11 +161,11 @@ def ticket(n,col,ink,seed,w=400,h=210):
         for i,q in enumerate(L):text(c,q,w/2,h/2+z*.35+(i-(len(L)-1)/2)*z*1.02,'AEB',z,ink,'c')
         [c.drawCircle(x,h/2,28,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kClear)) for x in(0,w)]
     return once(('tk',n,w),lambda:bake(w,h,d,ss=1.7,g=.35,pad=44))
-def payscreen(c,w,h):
+def payscreen(c,w,h,sel=0):
     k=w/400;c.drawRect(RC(0,0,w,h),P('#E3F0FE'));im=scr('customer/06-checkout-cash-gcash-maya');c.drawImageRect(im,RC(0,0,1084,140),RC(0,58*k,w,52*k),LIN)
     c.drawRRect(rr(14*k,124*k,372*k,520*k,26*k),P('#FFFFFF'));c.drawCircle(46*k,166*k,16*k,P('#0E7CC4'));text(c,'3',46*k,173*k,'PJ',18*k,'#FFFFFF','c');text(c,'Payment method',76*k,174*k,'PJ',22*k,'#0A0A0A')
     for i,(n,co,g) in enumerate((('GCash','#0E5FD8','G'),('Maya','#0B9E5E','m'),('Bank transfer','#3A4257','B'),('Cash on delivery','#C77700','₱'))):
-        y=(206+i*82)*k;on_=i==0;c.drawRRect(rr(30*k,y,340*k,70*k,16*k),P('#E8F1FB' if on_ else '#FFFFFF'));c.drawRRect(rr(30*k,y,340*k,70*k,16*k),S('#8FBCE6' if on_ else '#CBD9E8',2*k));c.drawCircle(66*k,y+35*k,21*k,P(co))
+        y=(206+i*82)*k;on_=i==sel;c.drawRRect(rr(30*k,y,340*k,70*k,16*k),P('#E8F1FB' if on_ else '#FFFFFF'));c.drawRRect(rr(30*k,y,340*k,70*k,16*k),S('#8FBCE6' if on_ else '#CBD9E8',2*k));c.drawCircle(66*k,y+35*k,21*k,P(co))
         if g=='B':
             p=poly([(54*k,y+32*k),(78*k,y+32*k),(66*k,y+22*k)]);c.drawPath(p,P('#FFFFFF'));[c.drawRect(RC((56+j*7.4)*k,y+34*k,4*k,10*k),P('#FFFFFF')) for j in range(3)];c.drawRect(RC(54*k,y+45*k,24*k,3*k),P('#FFFFFF'))
         else:text(c,g,66*k,y+43*k,'PJ',22*k,'#FFFFFF','c')

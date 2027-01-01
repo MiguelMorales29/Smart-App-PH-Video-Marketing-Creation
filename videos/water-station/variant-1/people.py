@@ -1,12 +1,10 @@
 from kitv1 import *
 s=skia.Surface(2000,1500);c=s.getCanvas();c.clear(C('#1746F2'))
 K=dict
-fig(c,0,'ate',260,260,.72,'happy',L=K(t=(60,300),k='open',b=-1,a=-95,s=-1),R=K(t=(470,880),k='fist',b=-1,a=160,s=-1))
-fig(c,0,'ate',760,260,.72,'worry',L=K(t=(120,250),k='open',b=-1,a=-50,s=1),R=K(t=(420,900),k='pinch',b=-1,a=130,s=-1))
-fig(c,0,'girl',1240,260,.72,'talk',L=K(t=(60,690),k='point',b=1,a=-160,s=1),R=K(t=(560,640),k='grip',b=-1,a=-80,s=-1))
-fig(c,0,'kuya',1740,260,.72,'happy',L=K(t=(40,420),k='thumb',b=-1,a=-90+70,s=1),R=K(t=(400,860),k='grip',b=-1,a=180,s=1))
-fig(c,0,'ate',260,1000,.72,'shock',L=K(t=(40,380),k='open',b=-1,a=-100,s=1),R=K(t=(560,380),k='open',b=1,a=-80,s=-1))
-fig(c,0,'ate',780,1000,.72,'talk',L=K(t=(150,800),k='offer',b=1,a=-20,s=1),R=K(t=(450,800),k='offer',b=-1,a=200,s=-1))
-fig(c,0,'ate',1300,1000,.72,'happy',L=K(t=(390,800),k='fist',b=1,a=-20,s=1),R=K(t=(210,830),k='fist',b=-1,a=195,s=-1))
-bigarm(c,0,'girl',2000,1450,1700,1000,'point',1,a=-9,side=-1)
+"""every hand we use, on both sides, to check the thumbs. Rule in kitv1.thumb"""
+A=[('ate','happy',K(t=(20,330),k='open',b=-1,a=-95),K(t=(580,330),k='open',b=1,a=-85)),('ate','worry',K(t=(120,250),k='back',b=-1,a=-50),K(t=(474,262),k='back',b=1,a=-128)),
+('girl','happy',K(t=(40,420),k='thumb',b=-1,a=-25),K(t=(560,420),k='thumb',b=1,a=205)),('kuya','happy',K(t=(60,830),k='offer',b=1,a=-20),K(t=(540,830),k='offer',b=-1,a=200)),
+('ate','happy',K(t=(140,820),k='fist',b=1,a=10),K(t=(470,960),k='fist',b=-1,a=165)),('girl','happy',K(t=(120,850),k='pinch',b=1,a=62),K(t=(480,850),k='pinch',b=-1,a=118)),
+('kuya','happy',K(t=(-10,905),k='grip',b=1,a=60),K(t=(600,905),k='grip',b=-1,a=120)),('girl','shock',K(t=(60,690),k='point',b=1,a=-160),K(t=(540,690),k='point',b=-1,a=-20))]
+for i,(w,m,l,r) in enumerate(A):fig(c,0,w,260+i%4*490,260+i//4*740,.68,m,L=l,R=r,h=560,alive=False)
 s.makeImageSnapshot().save('people.jpg',skia.kJPEG,88)
