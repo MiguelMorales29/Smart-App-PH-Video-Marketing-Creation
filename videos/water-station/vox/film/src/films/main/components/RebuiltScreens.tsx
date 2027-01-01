@@ -524,7 +524,9 @@ const ALERT_DATA = {
 
 export const RebuiltLockScreen: React.FC<{
   variant: keyof typeof ALERT_DATA;
-}> = ({ variant }) => {
+  /** Hide the inline card when an enlarged pulled-out alert floats off the glass */
+  hideAlert?: boolean;
+}> = ({ variant, hideAlert = false }) => {
   const a = ALERT_DATA[variant];
   const ink = a.darkClock ? '#1E293B' : '#FFFFFF';
   return (
@@ -550,6 +552,7 @@ export const RebuiltLockScreen: React.FC<{
       </div>
 
       {/* Big, readable iPhone-style notification card (matching 14-suki-notification-iphone.jpg shape) */}
+      {!hideAlert && (
       <div style={{ padding: '0 14px', marginTop: 36 }}>
         <div
           style={{
@@ -604,6 +607,7 @@ export const RebuiltLockScreen: React.FC<{
           </div>
         </div>
       </div>
+      )}
 
       {/* Home bar */}
       <div style={{ marginTop: 'auto', paddingBottom: 14, display: 'flex', justifyContent: 'center' }}>
