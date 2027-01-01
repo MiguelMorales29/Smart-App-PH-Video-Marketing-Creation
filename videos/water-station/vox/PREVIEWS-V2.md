@@ -1,5 +1,7 @@
 # Previews, round 2
 
+> **Old round.** `V3-BRIEF.md` replaces this. Where the two differ, follow V3-BRIEF.md.
+
 Juan's verdict on round 1 (Jan 2): needs improvement. Make the scenes more engaging, and bring back the torn paper characters, now with real arms and hands.
 
 ## What was weak in round 1
@@ -44,7 +46,7 @@ See `ref/characters-v2.jpg`. Top rows: keep this face, grain and color. Bottom r
 - Every scene has a different camera: from above, very close, low angle, over the shoulder, split, wide.
 - Yellow strip: black Inter ExtraBold on bright yellow, real torn edges, 5 words or fewer, 2 lines at most. Move it around. It does not always sit on top.
 - Caption: white, centered, dark pill, near y 1545, 3 to 7 words.
-- Labels "kita ng customer" and "hawak mo" stay on every app scene.
+- Labels: icon + "Owner" and icon + "Customer". Never "hawak mo" or "kita ng customer".
 
 ## Scenes: a starting point, beat it if you can
 | # | Caption (exact words) | Main action | Camera |

@@ -7,7 +7,7 @@ Branch `video/water-station`. Two videos for water station owners. Both scripts 
 | Vox | `vox/` | "May water station business ka ba?" | about 1:40 |
 | 2027 tips | `2027-tips/` | "Kung may water station ako ngayong 2027..." | about 2 minutes |
 
-**Where it stands:** scripts locked. Vox first: its plan and 29 app screens are in `vox/`. The tips video has a first draft plan only. No voice yet. Round 1 previews are in `vox/previews`. Round 2 follows `vox/PREVIEWS-V2.md`, read that first.
+**Where it stands:** scripts locked. Vox first: its plan and 29 app screens are in `vox/`. The tips video has a first draft plan only. Variant 1 is finished on its own branch. Variant 2 is made here: **read `vox/V3-BRIEF.md` first**, it replaces the older round 1 and 2 notes.
 
 ## App screens
 
@@ -15,9 +15,9 @@ The sample shop is AquaLinis, with bigas, itlog and leche flan on the menu. Its 
 
 ## Juan's rules for these videos
 
-- The system is clear in every part: storefront and dashboard, with the labels **"kita ng customer"** and **"hawak mo"**. Big phones, thin frames, whole screens.
+- The system is clear in every part: storefront and dashboard, with the labels icon + **"Owner"** and icon + **"Customer"** (never "hawak mo", never mint). Big phones, thin frames, whole screens.
 - White captions on a dark pill, centered. No blue or mint highlights.
-- Yellow box: black Inter ExtraBold on bright yellow, two lines at most.
+- Yellow box: thick black Archivo Expanded Black on bright yellow, two lines at most.
 - People are characters with faces, clear gestures and both arms visible. Arms start at the shoulder and never look compressed.
 - Objects look like the real thing. No plain color scenes.
 - Nothing important in the bottom fifth or at the far right.

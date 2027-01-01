@@ -1,0 +1,1349 @@
+{
+ "voice": "voice/voice-variant2.mp3",
+ "seconds": 87.64,
+ "film_seconds": 89.0,
+ "fps": 30,
+ "note": "start second of every word, measured from the recording (about 0.1 s accurate). Captions show the locked script exactly.",
+ "lines": [
+  {
+   "start": 0.05,
+   "text": "May water station business ka ba?",
+   "words": [
+    [
+     "May",
+     0.05
+    ],
+    [
+     "water",
+     0.1
+    ],
+    [
+     "station",
+     0.34
+    ],
+    [
+     "business",
+     0.66
+    ],
+    [
+     "ka",
+     1.08
+    ],
+    [
+     "ba?",
+     1.34
+    ]
+   ]
+  },
+  {
+   "start": 1.8,
+   "text": "Manual pa rin ba ang workflow mo?",
+   "words": [
+    [
+     "Manual",
+     1.8
+    ],
+    [
+     "pa",
+     2.28
+    ],
+    [
+     "rin",
+     2.48
+    ],
+    [
+     "ba",
+     2.68
+    ],
+    [
+     "ang",
+     2.82
+    ],
+    [
+     "workflow",
+     2.98
+    ],
+    [
+     "mo?",
+     3.26
+    ]
+   ]
+  },
+  {
+   "start": 3.84,
+   "text": "Sa Smart App PH,",
+   "words": [
+    [
+     "Sa",
+     3.84
+    ],
+    [
+     "Smart",
+     4.2
+    ],
+    [
+     "App",
+     4.48
+    ],
+    [
+     "PH,",
+     4.74
+    ]
+   ]
+  },
+  {
+   "start": 5.36,
+   "text": "hindi mo na kailangang isulat ang sales mo sa notebook.",
+   "words": [
+    [
+     "hindi",
+     5.36
+    ],
+    [
+     "mo",
+     5.74
+    ],
+    [
+     "na",
+     5.96
+    ],
+    [
+     "kailangang",
+     6.06
+    ],
+    [
+     "isulat",
+     6.5
+    ],
+    [
+     "ang",
+     6.96
+    ],
+    [
+     "sales",
+     7.06
+    ],
+    [
+     "mo",
+     7.3
+    ],
+    [
+     "sa",
+     7.52
+    ],
+    [
+     "notebook.",
+     7.64
+    ]
+   ]
+  },
+  {
+   "start": 8.28,
+   "text": "May POS and sales dashboard ka na,",
+   "words": [
+    [
+     "May",
+     8.28
+    ],
+    [
+     "POS",
+     8.68
+    ],
+    [
+     "and",
+     9.26
+    ],
+    [
+     "sales",
+     9.5
+    ],
+    [
+     "dashboard",
+     9.84
+    ],
+    [
+     "ka",
+     10.24
+    ],
+    [
+     "na,",
+     10.52
+    ]
+   ]
+  },
+  {
+   "start": 10.7,
+   "text": "kaya automatic na ang computation.",
+   "words": [
+    [
+     "kaya",
+     10.7
+    ],
+    [
+     "automatic",
+     11.12
+    ],
+    [
+     "na",
+     11.56
+    ],
+    [
+     "ang",
+     11.92
+    ],
+    [
+     "computation.",
+     12.04
+    ]
+   ]
+  },
+  {
+   "start": 12.94,
+   "text": "I-print mo ang QR mo,",
+   "words": [
+    [
+     "I-print",
+     12.94
+    ],
+    [
+     "mo",
+     13.5
+    ],
+    [
+     "ang",
+     13.66
+    ],
+    [
+     "QR",
+     13.82
+    ],
+    [
+     "mo,",
+     14.06
+    ]
+   ]
+  },
+  {
+   "start": 14.38,
+   "text": "at idikit sa bawat galon.",
+   "words": [
+    [
+     "at",
+     14.38
+    ],
+    [
+     "idikit",
+     14.72
+    ],
+    [
+     "sa",
+     15.1
+    ],
+    [
+     "bawat",
+     15.28
+    ],
+    [
+     "galon.",
+     15.6
+    ]
+   ]
+  },
+  {
+   "start": 16.12,
+   "text": "Pag naubos ang tubig,",
+   "words": [
+    [
+     "Pag",
+     16.12
+    ],
+    [
+     "naubos",
+     16.5
+    ],
+    [
+     "ang",
+     16.9
+    ],
+    [
+     "tubig,",
+     16.96
+    ]
+   ]
+  },
+  {
+   "start": 17.48,
+   "text": "scan lang,",
+   "words": [
+    [
+     "scan",
+     17.48
+    ],
+    [
+     "lang,",
+     17.92
+    ]
+   ]
+  },
+  {
+   "start": 18.4,
+   "text": "order na.",
+   "words": [
+    [
+     "order",
+     18.4
+    ],
+    [
+     "na.",
+     18.82
+    ]
+   ]
+  },
+  {
+   "start": 19.24,
+   "text": "Hindi na need tumawag ng customers mo every time na mag-oorder.",
+   "words": [
+    [
+     "Hindi",
+     19.24
+    ],
+    [
+     "na",
+     19.7
+    ],
+    [
+     "need",
+     19.9
+    ],
+    [
+     "tumawag",
+     20.1
+    ],
+    [
+     "ng",
+     20.64
+    ],
+    [
+     "customers",
+     20.7
+    ],
+    [
+     "mo",
+     21.06
+    ],
+    [
+     "every",
+     21.4
+    ],
+    [
+     "time",
+     21.76
+    ],
+    [
+     "na",
+     22.14
+    ],
+    [
+     "mag-oorder.",
+     22.3
+    ]
+   ]
+  },
+  {
+   "start": 23.04,
+   "text": "Pwede rin nilang i-install ang water station mo as an app.",
+   "words": [
+    [
+     "Pwede",
+     23.04
+    ],
+    [
+     "rin",
+     23.46
+    ],
+    [
+     "nilang",
+     23.66
+    ],
+    [
+     "i-install",
+     23.88
+    ],
+    [
+     "ang",
+     24.28
+    ],
+    [
+     "water",
+     24.5
+    ],
+    [
+     "station",
+     24.72
+    ],
+    [
+     "mo",
+     25.06
+    ],
+    [
+     "as",
+     25.38
+    ],
+    [
+     "an",
+     25.6
+    ],
+    [
+     "app.",
+     25.72
+    ]
+   ]
+  },
+  {
+   "start": 26.16,
+   "text": "Naka-save na ang address nila,",
+   "words": [
+    [
+     "Naka-save",
+     26.16
+    ],
+    [
+     "na",
+     26.86
+    ],
+    [
+     "ang",
+     26.9
+    ],
+    [
+     "address",
+     27.04
+    ],
+    [
+     "nila,",
+     27.32
+    ]
+   ]
+  },
+  {
+   "start": 27.74,
+   "text": "kaya isang tap lang ang next order.",
+   "words": [
+    [
+     "kaya",
+     27.74
+    ],
+    [
+     "isang",
+     28.1
+    ],
+    [
+     "tap",
+     28.42
+    ],
+    [
+     "lang",
+     28.66
+    ],
+    [
+     "ang",
+     28.9
+    ],
+    [
+     "next",
+     29.12
+    ],
+    [
+     "order.",
+     29.32
+    ]
+   ]
+  },
+  {
+   "start": 30.0,
+   "text": "Flexible din ang payment.",
+   "words": [
+    [
+     "Flexible",
+     30.0
+    ],
+    [
+     "din",
+     30.54
+    ],
+    [
+     "ang",
+     30.78
+    ],
+    [
+     "payment.",
+     30.88
+    ]
+   ]
+  },
+  {
+   "start": 31.76,
+   "text": "GCash,",
+   "words": [
+    [
+     "GCash,",
+     31.76
+    ]
+   ]
+  },
+  {
+   "start": 32.44,
+   "text": "Maya,",
+   "words": [
+    [
+     "Maya,",
+     32.44
+    ]
+   ]
+  },
+  {
+   "start": 33.08,
+   "text": "bank transfer,",
+   "words": [
+    [
+     "bank",
+     33.08
+    ],
+    [
+     "transfer,",
+     33.52
+    ]
+   ]
+  },
+  {
+   "start": 33.96,
+   "text": "or COD.",
+   "words": [
+    [
+     "or",
+     33.96
+    ],
+    [
+     "COD.",
+     34.3
+    ]
+   ]
+  },
+  {
+   "start": 35.06,
+   "text": "Diretso sa ’yo ang bayad,",
+   "words": [
+    [
+     "Diretso",
+     35.06
+    ],
+    [
+     "sa",
+     35.58
+    ],
+    [
+     "’yo",
+     35.78
+    ],
+    [
+     "ang",
+     35.88
+    ],
+    [
+     "bayad,",
+     35.98
+    ]
+   ]
+  },
+  {
+   "start": 36.5,
+   "text": "at ise-send lang nila ang receipt.",
+   "words": [
+    [
+     "at",
+     36.5
+    ],
+    [
+     "ise-send",
+     36.72
+    ],
+    [
+     "lang",
+     37.18
+    ],
+    [
+     "nila",
+     37.34
+    ],
+    [
+     "ang",
+     37.62
+    ],
+    [
+     "receipt.",
+     37.72
+    ]
+   ]
+  },
+  {
+   "start": 38.28,
+   "text": "May bagong order?",
+   "words": [
+    [
+     "May",
+     38.28
+    ],
+    [
+     "bagong",
+     38.54
+    ],
+    [
+     "order?",
+     38.88
+    ]
+   ]
+  },
+  {
+   "start": 39.36,
+   "text": "May notification ka agad.",
+   "words": [
+    [
+     "May",
+     39.36
+    ],
+    [
+     "notification",
+     39.72
+    ],
+    [
+     "ka",
+     40.12
+    ],
+    [
+     "agad.",
+     40.54
+    ]
+   ]
+  },
+  {
+   "start": 41.04,
+   "text": "On the way na ang delivery?",
+   "words": [
+    [
+     "On",
+     41.04
+    ],
+    [
+     "the",
+     41.32
+    ],
+    [
+     "way",
+     41.46
+    ],
+    [
+     "na",
+     41.64
+    ],
+    [
+     "ang",
+     41.74
+    ],
+    [
+     "delivery?",
+     41.84
+    ]
+   ]
+  },
+  {
+   "start": 42.62,
+   "text": "Makikita rin ’yan ng customers mo.",
+   "words": [
+    [
+     "Makikita",
+     42.62
+    ],
+    [
+     "rin",
+     43.14
+    ],
+    [
+     "’yan",
+     43.28
+    ],
+    [
+     "ng",
+     43.49
+    ],
+    [
+     "customers",
+     43.58
+    ],
+    [
+     "mo.",
+     43.94
+    ]
+   ]
+  },
+  {
+   "start": 44.3,
+   "text": "Gusto mo pang palakihin ang benta mo?",
+   "words": [
+    [
+     "Gusto",
+     44.3
+    ],
+    [
+     "mo",
+     44.96
+    ],
+    [
+     "pang",
+     45.02
+    ],
+    [
+     "palakihin",
+     45.22
+    ],
+    [
+     "ang",
+     45.64
+    ],
+    [
+     "benta",
+     45.86
+    ],
+    [
+     "mo?",
+     46.16
+    ]
+   ]
+  },
+  {
+   "start": 46.46,
+   "text": "Gawin mong tindahan ang water station mo.",
+   "words": [
+    [
+     "Gawin",
+     46.46
+    ],
+    [
+     "mong",
+     46.98
+    ],
+    [
+     "tindahan",
+     47.18
+    ],
+    [
+     "ang",
+     47.78
+    ],
+    [
+     "water",
+     48.02
+    ],
+    [
+     "station",
+     48.28
+    ],
+    [
+     "mo.",
+     48.58
+    ]
+   ]
+  },
+  {
+   "start": 49.12,
+   "text": "Tube ice,",
+   "words": [
+    [
+     "Tube",
+     49.12
+    ],
+    [
+     "ice,",
+     49.5
+    ]
+   ]
+  },
+  {
+   "start": 50.04,
+   "text": "bigas,",
+   "words": [
+    [
+     "bigas,",
+     50.04
+    ]
+   ]
+  },
+  {
+   "start": 50.72,
+   "text": "itlog,",
+   "words": [
+    [
+     "itlog,",
+     50.72
+    ]
+   ]
+  },
+  {
+   "start": 51.38,
+   "text": "pati homemade leche flan,",
+   "words": [
+    [
+     "pati",
+     51.38
+    ],
+    [
+     "homemade",
+     51.8
+    ],
+    [
+     "leche",
+     52.08
+    ],
+    [
+     "flan,",
+     52.44
+    ]
+   ]
+  },
+  {
+   "start": 52.88,
+   "text": "pwede mong idagdag sa menu mo anytime.",
+   "words": [
+    [
+     "pwede",
+     52.88
+    ],
+    [
+     "mong",
+     53.24
+    ],
+    [
+     "idagdag",
+     53.46
+    ],
+    [
+     "sa",
+     53.8
+    ],
+    [
+     "menu",
+     53.98
+    ],
+    [
+     "mo",
+     54.2
+    ],
+    [
+     "anytime.",
+     54.4
+    ]
+   ]
+  },
+  {
+   "start": 55.26,
+   "text": "Kaya sa isang delivery,",
+   "words": [
+    [
+     "Kaya",
+     55.26
+    ],
+    [
+     "sa",
+     55.6
+    ],
+    [
+     "isang",
+     55.72
+    ],
+    [
+     "delivery,",
+     55.98
+    ]
+   ]
+  },
+  {
+   "start": 56.56,
+   "text": "mas marami silang mabibili sa ’yo.",
+   "words": [
+    [
+     "mas",
+     56.56
+    ],
+    [
+     "marami",
+     56.8
+    ],
+    [
+     "silang",
+     57.32
+    ],
+    [
+     "mabibili",
+     57.58
+    ],
+    [
+     "sa",
+     58.06
+    ],
+    [
+     "’yo.",
+     58.2
+    ]
+   ]
+  },
+  {
+   "start": 58.44,
+   "text": "Para bumalik ang customers mo,",
+   "words": [
+    [
+     "Para",
+     58.44
+    ],
+    [
+     "bumalik",
+     58.76
+    ],
+    [
+     "ang",
+     59.22
+    ],
+    [
+     "customers",
+     59.32
+    ],
+    [
+     "mo,",
+     59.66
+    ]
+   ]
+  },
+  {
+   "start": 60.14,
+   "text": "may digital stamp card ka rin.",
+   "words": [
+    [
+     "may",
+     60.14
+    ],
+    [
+     "digital",
+     60.38
+    ],
+    [
+     "stamp",
+     60.74
+    ],
+    [
+     "card",
+     61.12
+    ],
+    [
+     "ka",
+     61.44
+    ],
+    [
+     "rin.",
+     61.62
+    ]
+   ]
+  },
+  {
+   "start": 61.96,
+   "text": "Every order,",
+   "words": [
+    [
+     "Every",
+     61.96
+    ],
+    [
+     "order,",
+     62.32
+    ]
+   ]
+  },
+  {
+   "start": 62.84,
+   "text": "may stamp.",
+   "words": [
+    [
+     "may",
+     62.84
+    ],
+    [
+     "stamp.",
+     63.12
+    ]
+   ]
+  },
+  {
+   "start": 63.68,
+   "text": "Pag napuno,",
+   "words": [
+    [
+     "Pag",
+     63.68
+    ],
+    [
+     "napuno,",
+     63.94
+    ]
+   ]
+  },
+  {
+   "start": 64.4,
+   "text": "may free tube ice.",
+   "words": [
+    [
+     "may",
+     64.4
+    ],
+    [
+     "free",
+     64.7
+    ],
+    [
+     "tube",
+     65.04
+    ],
+    [
+     "ice.",
+     65.32
+    ]
+   ]
+  },
+  {
+   "start": 65.88,
+   "text": "Pwede mo rin silang i-notify:",
+   "words": [
+    [
+     "Pwede",
+     65.88
+    ],
+    [
+     "mo",
+     66.22
+    ],
+    [
+     "rin",
+     66.4
+    ],
+    [
+     "silang",
+     66.54
+    ],
+    [
+     "i-notify:",
+     66.78
+    ]
+   ]
+  },
+  {
+   "start": 67.54,
+   "text": "“Suki,",
+   "words": [
+    [
+     "“Suki,",
+     67.54
+    ]
+   ]
+  },
+  {
+   "start": 68.14,
+   "text": "paubos na ba ang tubig niyo?”",
+   "words": [
+    [
+     "paubos",
+     68.14
+    ],
+    [
+     "na",
+     68.72
+    ],
+    [
+     "ba",
+     68.8
+    ],
+    [
+     "ang",
+     68.9
+    ],
+    [
+     "tubig",
+     68.98
+    ],
+    [
+     "niyo?”",
+     69.32
+    ]
+   ]
+  },
+  {
+   "start": 69.6,
+   "text": "For only ₱399 a month,",
+   "words": [
+    [
+     "For",
+     69.6
+    ],
+    [
+     "only",
+     69.9
+    ],
+    [
+     "₱399",
+     70.31
+    ],
+    [
+     "a",
+     71.3
+    ],
+    [
+     "month,",
+     71.46
+    ]
+   ]
+  },
+  {
+   "start": 71.9,
+   "text": "may POS ka na,",
+   "words": [
+    [
+     "may",
+     71.9
+    ],
+    [
+     "POS",
+     72.08
+    ],
+    [
+     "ka",
+     72.64
+    ],
+    [
+     "na,",
+     72.84
+    ]
+   ]
+  },
+  {
+   "start": 72.98,
+   "text": "plus sarili mong website at app.",
+   "words": [
+    [
+     "plus",
+     72.98
+    ],
+    [
+     "sarili",
+     73.4
+    ],
+    [
+     "mong",
+     73.92
+    ],
+    [
+     "website",
+     74.1
+    ],
+    [
+     "at",
+     74.38
+    ],
+    [
+     "app.",
+     74.74
+    ]
+   ]
+  },
+  {
+   "start": 75.14,
+   "text": "Gusto mo ng ganitong system para sa water station mo?",
+   "words": [
+    [
+     "Gusto",
+     75.14
+    ],
+    [
+     "mo",
+     75.62
+    ],
+    [
+     "ng",
+     75.65
+    ],
+    [
+     "ganitong",
+     75.76
+    ],
+    [
+     "system",
+     76.12
+    ],
+    [
+     "para",
+     76.4
+    ],
+    [
+     "sa",
+     76.8
+    ],
+    [
+     "water",
+     76.96
+    ],
+    [
+     "station",
+     77.16
+    ],
+    [
+     "mo?",
+     77.46
+    ]
+   ]
+  },
+  {
+   "start": 77.92,
+   "text": "I-comment ang SMART APP o i-message kami,",
+   "words": [
+    [
+     "I-comment",
+     77.92
+    ],
+    [
+     "ang",
+     78.62
+    ],
+    [
+     "SMART",
+     78.7
+    ],
+    [
+     "APP",
+     78.96
+    ],
+    [
+     "o",
+     79.24
+    ],
+    [
+     "i-message",
+     79.44
+    ],
+    [
+     "kami,",
+     79.98
+    ]
+   ]
+  },
+  {
+   "start": 80.14,
+   "text": "at ipapakita namin kung paano.",
+   "words": [
+    [
+     "at",
+     80.14
+    ],
+    [
+     "ipapakita",
+     80.54
+    ],
+    [
+     "namin",
+     81.2
+    ],
+    [
+     "kung",
+     81.52
+    ],
+    [
+     "paano.",
+     81.66
+    ]
+   ]
+  },
+  {
+   "start": 82.24,
+   "text": "May 7 days Free Trial,",
+   "words": [
+    [
+     "May",
+     82.24
+    ],
+    [
+     "7",
+     82.52
+    ],
+    [
+     "days",
+     82.8
+    ],
+    [
+     "Free",
+     83.12
+    ],
+    [
+     "Trial,",
+     83.4
+    ]
+   ]
+  },
+  {
+   "start": 83.8,
+   "text": "para makita mo muna ang website at app mo bago ka magbayad.",
+   "words": [
+    [
+     "para",
+     83.8
+    ],
+    [
+     "makita",
+     84.24
+    ],
+    [
+     "mo",
+     84.72
+    ],
+    [
+     "muna",
+     84.8
+    ],
+    [
+     "ang",
+     85.12
+    ],
+    [
+     "website",
+     85.18
+    ],
+    [
+     "at",
+     85.5
+    ],
+    [
+     "app",
+     85.78
+    ],
+    [
+     "mo",
+     86.0
+    ],
+    [
+     "bago",
+     86.18
+    ],
+    [
+     "ka",
+     86.66
+    ],
+    [
+     "magbayad.",
+     86.7
+    ]
+   ]
+  }
+ ]
+}

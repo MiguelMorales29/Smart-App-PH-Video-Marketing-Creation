@@ -1,0 +1,40 @@
+ROLE
+You are the lead motion designer and builder for a Filipino small business Reel. Work carefully like a senior: look, build, check with your own eyes, fix, then go on. Finish the whole job in one run.
+
+GOAL
+Make the full preview VIDEO of water station Vox, variant 2, round 3: 1080x1920 design, 30 fps, 89 seconds, with my recorded voice, moving real app screens, moving paper people, 3D phones and sound effects. No background music, I add it myself. Round 2 looked ugly to me. Only the tilted 3D phones were good, keep those.
+
+START (in the repo Smart-App-PH-Video-Marketing-Creation)
+1. git checkout video/water-station && git pull
+2. Unzip my pack:  unzip -o ~/Downloads/variant-2-pack*.zip -d videos/water-station/vox/film/public/
+   Check that film/public/v3/voice/voice-variant2.mp3 exists. If the zip is not in Downloads, stop and ask me where it is.
+3. Read fully: videos/water-station/vox/V3-BRIEF.md. It replaces every older note, label and font rule. Then look at the 3 pictures in vox/v3-sheets/ and read vox/voice2-timing.json.
+4. Read these skills in .agents/skills and use them: cinetic, ui-perspective-shots, motion-effects, shot-director, music-and-sfx (effects only), taglish-captions.
+
+BUILD
+5. Run "npm run check" in vox/film and fix components/KitV3.tsx if it reports anything.
+6. Create src/films/main/FilmV3.tsx and a folder ScenesV3/ with one file per shot of the 23 shot list. Register it as "v3" in films.ts: 2670 frames, 1080x1920, 30 fps. Put the voice at frame 0. Take every start time from voice2-timing.json, never by guess.
+7. People, arms, hands, props and labels come ONLY from public/v3 (Person, HeldPhone, TapArm, Prop). Do not draw, generate or repaint any person or hand. Do not use paper_rig.py or assets/paper people.
+8. App screens are ScreenClip videos from public/v3/recordings and public/v3/screens. A phone may never show an empty or frozen screen while the voice talks about it.
+9. Build in 4 groups: shots 1-6, 7-12, 13-18, 19-23. After each group render 3 stills per shot (start, middle, end), open every one at full size, compare it with the check list in section 8 of the brief, fix, and look again. Only then start the next group.
+10. Add camera moves and joins between shots, then the sound effects from public/v3/sfx, each on the exact frame of its action.
+
+QUALITY BAR
+- In one second I must understand what the scene is about.
+- Real people: normal neck, low elbows, straight wrists, correct thumbs, hand stays on the phone.
+- One main thing per moment, big. No clutter, no floating stickers, no empty areas.
+- Something always moves, and no two neighbor scenes share a layout or camera move.
+- Never: dots texture, mint color, "hawak mo", "kita ng customer", ₱100 off, thin yellow letters, invented screens, words that are not in the script.
+
+RENDER (this is a slow MacBook Air 2017)
+11. Use the installed Google Chrome the way scripts/previews-v2.mjs does. No new packages, no Blender, no app-3d-video.
+12. Render the preview at 720x1280 (scale 0.6667), concurrency 2, in 6 parts of about 15 seconds, then join the parts and add the sound once. If one part fails, redo only that part.
+13. Save it as vox/film/out/variant-2-preview.mp4 and watch a contact sheet of the joined video (1 picture per second). Fix what looks wrong and render that part again.
+
+RULES
+- The repo is public. Never commit public/v3, out/, mp3, mp4, webm, .env or node_modules. Commit only code and a contact sheet JPG, then push to video/water-station.
+- Do not render the 1080p final. That waits for my OK.
+- Do not stop to ask me about small choices: pick the better looking one and note it.
+
+WHEN DONE, REPORT SHORTLY
+The path of the preview video, the contact sheet, what you changed from the shot list and why, and an honest list of the 3 weakest shots with how you would fix them.
