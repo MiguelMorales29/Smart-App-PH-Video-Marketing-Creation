@@ -6,7 +6,7 @@ import timing from '../../../../../voice2-timing.json';
 import { Phone3D } from './Chrome';
 
 const lastIndex = <T,>(a: readonly T[], ok: (v: T) => boolean) => a.reduce((n, v, i) => (ok(v) ? i : n), -1);
-const V3 = (p: string) => staticFile(`v3/${p}`);
+export const V3 = (p: string) => staticFile(`v3/${p}`);
 
 /** Every app clip: size and length in 30 fps frames. */
 export const CLIPS = {
@@ -31,14 +31,39 @@ export const CLIPS = {
 } as const;
 export type ClipName = keyof typeof CLIPS;
 
-/** A moving app screen. Plays from `from` (film frame), skips `skip` clip frames, then holds its last frame. */
-export const ScreenClip: React.FC<{ clip: ClipName; from?: number; skip?: number; speed?: number }> = ({ clip, from = 0, skip = 0, speed = 1 }) => {
+/** A moving app screen. Plays from `from` (shot-local frame inside a Sequence), skips `skip` clip frames, then holds its last frame (or loops if `loop`). */
+export const ScreenClip: React.FC<{
+  clip: ClipName;
+  from?: number;
+  skip?: number;
+  speed?: number;
+  loop?: boolean;
+  objectFit?: 'cover' | 'contain';
+  objectPosition?: string;
+  style?: React.CSSProperties;
+}> = ({
+  clip,
+  from = 0,
+  skip = 0,
+  speed = 1,
+  loop = false,
+  objectFit = 'cover',
+  objectPosition = 'top',
+  style,
+}) => {
   const frame = useCurrentFrame();
-  const last = CLIPS[clip].frames - 2;
-  const at = Math.round(Math.min(last, Math.max(0, (frame - from) * speed + skip)));
+  const last = Math.max(1, CLIPS[clip].frames - 2);
+  const raw = (frame - from) * speed + skip;
+  const at = loop
+    ? Math.round((((raw - skip) % Math.max(1, last - skip)) + Math.max(1, last - skip)) % Math.max(1, last - skip) + skip)
+    : Math.round(Math.min(last, Math.max(0, raw)));
   return (
     <Freeze frame={at}>
-      <OffthreadVideo muted src={V3(clip)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
+      <OffthreadVideo
+        muted
+        src={V3(clip)}
+        style={{ width: '100%', height: '100%', objectFit, objectPosition, ...style }}
+      />
     </Freeze>
   );
 };
@@ -51,17 +76,57 @@ export const HeldPhone: React.FC<{
   tiltY?: number;
   tiltZ?: number;
   hold?: { who: 'girl' | 'ate'; thumb: 'left' | 'right' } | null;
+  showIsland?: boolean;
+  screenStatusBar?: { bg?: string; dark?: boolean; time?: string };
+  frameColor?: string;
   children: React.ReactNode;
   style?: React.CSSProperties;
-}> = ({ width, tiltX = 0, tiltY = 0, tiltZ = 0, hold = null, children, style }) => {
+}> = ({
+  width,
+  tiltX = 0,
+  tiltY = 0,
+  tiltZ = 0,
+  hold = null,
+  showIsland = true,
+  screenStatusBar,
+  frameColor,
+  children,
+  style,
+}) => {
   const k = width / 640;
   const height = Math.round(width * 2.045);
-  const layer: React.CSSProperties = { position: 'absolute', width: 1400 * k, height: 2100 * k, left: width / 2 - 700 * k, top: height / 2 - 900 * k, maxWidth: 'none' };
+  const layer: React.CSSProperties = {
+    position: 'absolute',
+    width: 1400 * k,
+    height: 2100 * k,
+    left: width / 2 - 700 * k,
+    top: height / 2 - 900 * k,
+    maxWidth: 'none',
+    pointerEvents: 'none',
+  };
   const src = (n: string) => V3(`props/phone-hold-${hold?.who}-thumb-${hold?.thumb}-${n}.png`);
+  const baseTransform = `perspective(1400px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotateZ(${tiltZ}deg)`;
+  const { transform: extraTransform, ...restStyle } = style ?? {};
   return (
-    <div style={{ position: 'absolute', width, height, transform: `perspective(1400px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotateZ(${tiltZ}deg)`, ...style }}>
+    <div
+      style={{
+        position: 'absolute',
+        width,
+        height,
+        transformStyle: 'preserve-3d',
+        ...restStyle,
+        transform: extraTransform ? `${extraTransform} ${baseTransform}` : baseTransform,
+      }}
+    >
       {hold && <Img src={src('1-behind-phone')} style={layer} />}
-      <Phone3D width={width}>{children}</Phone3D>
+      <Phone3D
+        width={width}
+        showIsland={showIsland}
+        screenStatusBar={screenStatusBar}
+        frameColor={frameColor}
+      >
+        {children}
+      </Phone3D>
       {hold && <Img src={src('2-fingers-over-phone')} style={layer} />}
     </div>
   );
@@ -75,7 +140,7 @@ export type PersonName =
 /** A moving person (blinks, sways, moves the hands), 1000x1200, 4 second loop. They are cut flat at the waist:
  *  always put a table, counter, phone or card over the bottom edge. */
 export const Person: React.FC<{ name: PersonName; width: number; style?: React.CSSProperties }> = ({ name, width, style }) => (
-  <div style={{ position: 'absolute', width, height: width * 1.2, ...style }}>
+  <div style={{ position: 'absolute', width, height: width * 1.2, pointerEvents: 'none', ...style }}>
     <Loop durationInFrames={120}>
       <OffthreadVideo muted transparent src={V3(`people/${name}.webm`)} style={{ width: '100%', height: '100%' }} />
     </Loop>
@@ -88,25 +153,78 @@ export const Prop: React.FC<{ name: string; width: number; style?: React.CSSProp
 );
 
 /** Our own arm that taps. x, y = where the finger tip touches. from = the side it comes from. press 0..1 = pressed down. */
-export const TapArm: React.FC<{ who: 'girl' | 'ate'; from: 'left' | 'right'; x: number; y: number; scale?: number; press?: number }> = ({ who, from, x, y, scale = 1, press = 0 }) => {
+export const TapArm: React.FC<{
+  who: 'girl' | 'ate';
+  from: 'left' | 'right';
+  x: number;
+  y: number;
+  scale?: number;
+  press?: number;
+  style?: React.CSSProperties;
+}> = ({ who, from, x, y, scale = 1, press = 0, style }) => {
   const tipX = from === 'left' ? 1135 : 268;
   const tipY = 104;
-  const back = 18 * (1 - press) * scale;
-  return <Prop name={`finger-tap-${who}-from-lower-${from}`} width={1400 * scale} style={{ left: x - tipX * scale + (from === 'left' ? -back : back), top: y - tipY * scale + back }} />;
+  const back = 22 * (1 - press) * scale;
+  return (
+    <Prop
+      name={`finger-tap-${who}-from-lower-${from}`}
+      width={1400 * scale}
+      style={{
+        left: x - tipX * scale + (from === 'left' ? -back : back),
+        top: y - tipY * scale + back,
+        pointerEvents: 'none',
+        ...style,
+      }}
+    />
+  );
 };
 
-/** Captions on the voice, exact locked script. The word being said is yellow, later words are dim. */
-export const VoiceCaption: React.FC<{ bottom?: number }> = ({ bottom = 470 }) => {
+/** Captions on the voice, exact locked script. The word being said is yellow, later words are dim.
+ *  Stays inside x 60..905 below y 1060 and above y 1455. Mount ONCE at the top level of FilmV3. */
+export const VoiceCaption: React.FC<{ bottom?: number }> = ({ bottom = 472 }) => {
   const t = useCurrentFrame() / 30;
   const i = Math.max(0, lastIndex(timing.lines, (l) => l.start - 0.07 <= t));
   const words = timing.lines[i].words as unknown as [string, number][];
   const now = lastIndex(words, ([, s]) => s - 0.05 <= t);
-  const size = Math.min(62, 1500 / Math.max(14, words.map(([w]) => w).join(' ').length) + 18);
+  const fullLen = words.map(([w]) => w).join(' ').length;
+  const size = Math.min(54, Math.max(34, 1340 / Math.max(14, fullLen) + 14));
   return (
-    <div style={{ position: 'absolute', bottom, left: 70, right: 70, display: 'flex', justifyContent: 'center', zIndex: 90 }}>
-      <div style={{ background: 'rgba(12,16,26,0.96)', padding: '18px 34px', borderRadius: 30, maxWidth: 900, textAlign: 'center', fontFamily: "'Archivo V3', 'Inter Variable', sans-serif", fontSize: size, lineHeight: 1.12, boxShadow: '0 16px 34px rgba(0,0,0,0.45)' }}>
+    <div
+      style={{
+        position: 'absolute',
+        bottom,
+        left: 60,
+        right: 175,
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 90,
+        pointerEvents: 'none',
+      }}
+    >
+      <div
+        style={{
+          background: 'rgba(12,16,26,0.95)',
+          padding: '15px 28px',
+          borderRadius: 26,
+          maxWidth: 830,
+          textAlign: 'center',
+          fontFamily: "'Archivo V3', 'Inter Variable', sans-serif",
+          fontSize: size,
+          lineHeight: 1.12,
+          letterSpacing: '0.005em',
+          boxShadow: '0 14px 32px rgba(0,0,0,0.44)',
+          border: '2px solid rgba(255,255,255,0.14)',
+        }}
+      >
         {words.map(([w], n) => (
-          <span key={n} style={{ color: n === now ? '#FFD60A' : n < now ? '#FFFFFF' : 'rgba(255,255,255,0.45)' }}>{w}{' '}</span>
+          <span
+            key={n}
+            style={{
+              color: n === now ? '#FFD60A' : n < now ? '#FFFFFF' : 'rgba(255,255,255,0.48)',
+            }}
+          >
+            {w}{' '}
+          </span>
         ))}
       </div>
     </div>
